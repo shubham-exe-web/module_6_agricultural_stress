@@ -215,7 +215,7 @@ def generate_all() -> None:
         out_f.write("# Earth One Module 6: Complete Nature Climate Change Submission Dossier\n\n")
         out_f.write("**Status:** Accept for Peer Review — Ready for Submission  \n")
         out_f.write("**Authors:** Earth One Planetary Intelligence Consortium  \n")
-        out_f.write("**Repository:** https://github.com/earth-one/module_6_agricultural_stress  \n\n")
+        out_f.write("**Repository:** https://github.com/shubham-exe-web/module_6_agricultural_stress (release `v1.2.0`, commit `8c030ab779e143c07126f36c11ed5e25a41d89b6`)  \n\n")
         out_f.write("---\n\n")
         out_f.write("## PART I: MAIN ARTICLE MANUSCRIPT\n\n")
         with open(md_main, "r", encoding="utf-8") as in_f:

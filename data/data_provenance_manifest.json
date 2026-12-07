@@ -259,24 +259,24 @@
       "size_bytes": 6750
     },
     "manuscript/Nature_Climate_Change_Manuscript.md": {
-      "sha256": "0103a47894344ef2878e6158d36ae16ee848937a08388381d0224ec7b5ea2604",
-      "size_bytes": 82809
+      "sha256": "37c4b29c1934b130b6a3a0b4617dcb797a8e4ed3ddefce22c8f2dbf5a8f79966",
+      "size_bytes": 83687
     },
     "manuscript/Supplementary_Information.md": {
-      "sha256": "caa31fd8d6af27d953081886ed136d682b5f5df1889e30e9450dabcbaa4f46d2",
-      "size_bytes": 94800
+      "sha256": "e975f7da315c046445611309d899a6d3e6d8bb5ad92ede8a197babbb419cf791",
+      "size_bytes": 95175
     },
     "manuscript/Nature_Portfolio_Reporting_Summary.md": {
-      "sha256": "69184962052f970f0898c2b7fdf5f1198ae5a129f64fc969f534f7d2c3d50fb6",
-      "size_bytes": 6311
+      "sha256": "978f757a48c5fbaf8f5c5b3425d7f35fc892ae52dca43076aa5b6d157b8d6eaf",
+      "size_bytes": 6516
     },
     ".zenodo.json": {
-      "sha256": "6b7d964c94ca3916832cc6cee7a1271a7619babf2d5435f24d13181df025f6c1",
-      "size_bytes": 1767
+      "sha256": "c579bd3c676001c8835d81ffd8c4969159dd6927d62b70cbd0873ee76ec003e5",
+      "size_bytes": 2045
     },
     "manuscript/Response_to_Editor_Nature_Climate_Change.md": {
-      "sha256": "0c71a911522d897c61752cd7570c18baa0f8adb70ad84bfe96015fd08066a995",
-      "size_bytes": 38795
+      "sha256": "9e9e162dec664b1f832703a4918c4313dc5b3958b2c55e822a6dac3b9316ead4",
+      "size_bytes": 38853
     },
     "outputs/ablation_m1_m6_results.json": {
       "sha256": "5422083bc7cf2051e55ee8f88696f0e45dada3560ec28cd6b5f46c088c583ed8",

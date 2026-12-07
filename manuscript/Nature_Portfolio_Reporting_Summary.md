@@ -41,7 +41,7 @@
 
 ### Software Environment
 - Computational workflows were implemented in Python 3.14 / 3.11 with core scientific packages: `numpy` (v2.x), `scipy` (v1.14), `scikit-learn` (v1.6), and `dataclasses`.
-- Software architecture, test suites, and model decoders are open-sourced under an Apache 2.0 license at GitHub (`https://github.com/earth-one/module_6_agricultural_stress`).
+- Software architecture, test suites, and model decoders are open-sourced under an Apache 2.0 license at GitHub (`https://github.com/shubham-exe-web/module_6_agricultural_stress`, release `v1.2.0`, commit `8c030ab779e143c07126f36c11ed5e25a41d89b6`).
 - The reference deep learning baseline (spatiotemporal LSTM-CNN, 294,626 trainable parameters) is fully documented with layer-by-layer formulas in Supplementary Note 6.
 - The computational environment is fully containerized via Docker (`earthone/agricultural-stress:v1.0`).
 
@@ -66,5 +66,5 @@
 
 ## 4. Code Availability
 
-- All source code, biophysical prior algorithms, Bayesian attribution models, and empirical benchmark execution scripts are publicly available on GitHub at `https://github.com/earth-one/module_6_agricultural_stress`.
+- All source code, biophysical prior algorithms, Bayesian attribution models, and empirical benchmark execution scripts are publicly available on GitHub at `https://github.com/shubham-exe-web/module_6_agricultural_stress` (release `v1.2.0`, commit `8c030ab779e143c07126f36c11ed5e25a41d89b6`, 91-test report in `outputs/pytest_v1.2.0_report.txt`).
 - The repository includes comprehensive unit and integration tests (`python3 -m unittest discover -s tests/`), an operational CLI orchestrator (`src/orchestrator.py`), and interactive visualization dashboards (`outputs/earth_one_dashboard.html`).

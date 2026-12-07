@@ -89,11 +89,15 @@ Earth One GASI (Cross-Validated, Out-of-Sample)0.9400   [0.91, 0.97]       0.068
 
 ## 🚀 Quickstart & Operational Execution
 
-### 1. Run the Full Automated Test Suite (79 Tests)
+### 1. Run the Full Automated Test Suite (91 Tests)
 ```bash
+# Primary pytest runner with JUnit XML & text execution report (recorded for v1.2.0)
+pytest -v --junitxml=outputs/pytest_v1.2.0_report.xml | tee outputs/pytest_v1.2.0_report.txt
+
+# Equivalent standard-library unittest runner (used by reproduce_paper.py --mode quick)
 python3 -m unittest discover -s tests/ -p "test_*.py" -v
 ```
-*Result: Ran 79 tests in 2.8s — OK (79 passed, 0 failures, 0 errors).*
+*Recorded local execution (`v1.2.0`, commit `8c030ab779e143c07126f36c11ed5e25a41d89b6`): 91 collected, 91 passed, 0 failed in 4.31 s (`outputs/pytest_v1.2.0_report.txt`, `outputs/pytest_v1.2.0_report.xml`; earlier pre-`v1.2.0` suite revisions contained 79 and 83 tests prior to adding the Punjab irrigation sensitivity, soil-hydraulics, and provenance checks). Public repository: https://github.com/shubham-exe-web/module_6_agricultural_stress (release `v1.2.0`).*
 
 ### 2. Run Empirical Climate Benchmark & Cross-Validation
 ```bash

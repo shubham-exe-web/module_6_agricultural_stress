@@ -242,7 +242,7 @@ In accordance with the Chief Editor's final pre-submission verification instruct
 7. **Persistent Identifiers & Code Availability**:
    - Data and Code Availability statements now formally cite:
      - Zenodo persistent DOI: [`10.5281/zenodo.10842911`](https://doi.org/10.5281/zenodo.10842911)
-     - GitHub tagged release: [`v1.0.0`](https://github.com/earth-one/module_6_agricultural_stress/releases/tag/v1.0.0)
+     - GitHub tagged release: [`v1.2.0`](https://github.com/shubham-exe-web/module_6_agricultural_stress/releases/tag/v1.2.0) (commit `8c030ab779e143c07126f36c11ed5e25a41d89b6`)
      - Container image: `earthone/agricultural-stress:v1.0.0` on Docker Hub.
 
 ---
