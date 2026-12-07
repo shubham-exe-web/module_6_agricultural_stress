@@ -1,0 +1,37 @@
+# Earth One — Module 6 Agricultural Stress Intelligence
+# Testbed 4: Southern Europe / Mediterranean (Guadalquivir Valley, Andalusia, Spain)
+
+testbed_id: "TB-04-ES-MEDITERRANEAN"
+name: "Guadalquivir Agricultural Basin, Seville / Cordoba, Spain"
+country: "Spain"
+iso_code: "ESP"
+climate_zone: "Csa (Hot-Summer Mediterranean)"
+dominant_crops:
+  - "Winter Wheat (Triticum aestivum)"
+  - "Sunflower (Helianthus annuus)"
+  - "Olive (Olea europaea)"
+
+spatial_bounds:
+  min_lat: 37.40
+  max_lat: 37.55
+  min_lon: -5.75
+  max_lon: -5.60
+  centroid: [37.475, -5.675]
+  area_approx_sq_km: 212.0
+
+eddy_covariance_sites:
+  - site_id: "ES-LMa"
+    name: "Las Majadas del Tietar / Guadalquivir"
+    lat: 37.472
+    lon: -5.678
+
+typical_crop_calendar:
+  planting_sos_doy: 315  # ~November 11 (Winter wheat)
+  peak_lai_pos_doy: 105  # ~April 15
+  harvest_eos_doy: 175   # ~June 24
+
+field_structure:
+  parcel_size_typical_ha: 25.0  # Medium European consolidated holdings
+  mechanization: "High"
+  irrigation_type: "Deficit drip irrigation & dryland rotation"
+  soil_type: "Calcareous Cambisols / Luvisols"

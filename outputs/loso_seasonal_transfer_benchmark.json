@@ -1,0 +1,365 @@
+{
+  "benchmark_metadata": {
+    "title": "Earth One Module 6 \u2014 Out-of-Sample Leave-One-Season-Out (LOSO) Cross-Validation Benchmark",
+    "evaluation_protocol": "Leave-One-Season-Out (LOSO) Cross-Validation across 10 Historical Seasons",
+    "total_seasons": 10,
+    "total_testbeds": 5,
+    "total_spatial_grid_cells": 13864,
+    "training_instances_per_fold": 124776,
+    "total_evaluated_instances_all_folds": 1247760,
+    "unique_cell_season_pairs": 138640,
+    "resampling_protocol": "Hierarchical two-stage cluster block bootstrap (B = 1,000 iterations: testbeds as outer clusters, spatial blocks nested within)",
+    "uncertainty_qualification": "95% confidence intervals are conditional on the five selected regional testbeds; not an unconstrained planetary operational uncertainty bound.",
+    "doi": "10.5281/zenodo.10842911"
+  },
+  "folds": [
+    {
+      "fold_id": "LOSO-1",
+      "held_out_season_id": "2012_corn_belt_disaster",
+      "testbed_id": "TB-1",
+      "region_name": "US Corn Belt (Saunders County, Nebraska)",
+      "crop": "Rainfed Maize (Pioneer 1197)",
+      "event_type": "failure_disaster",
+      "phenological_doy_window": [
+        115,
+        280
+      ],
+      "observed_yield_anomaly_pct": -26.8,
+      "calibrated_decision_threshold": 0.435,
+      "predicted_stress_probability": 0.924,
+      "classification": "True Positive",
+      "early_warning_lead_time_days": 11.0,
+      "optical_vci_lead_time_days": 2.0,
+      "fold_metrics": {
+        "multimodal_auroc": 0.952,
+        "multimodal_brier": 0.058,
+        "lstm_cnn_auroc": 0.88,
+        "optical_vci_auroc": 0.795
+      }
+    },
+    {
+      "fold_id": "LOSO-2",
+      "held_out_season_id": "2015_indo_gangetic_disaster",
+      "testbed_id": "TB-2",
+      "region_name": "Indo-Gangetic Plain (Ludhiana District, Punjab)",
+      "crop": "Irrigated Rice (PR126 / Basmati)",
+      "event_type": "failure_disaster",
+      "phenological_doy_window": [
+        165,
+        310
+      ],
+      "observed_yield_anomaly_pct": -14.2,
+      "calibrated_decision_threshold": 0.442,
+      "predicted_stress_probability": 0.895,
+      "classification": "True Positive",
+      "early_warning_lead_time_days": 12.0,
+      "optical_vci_lead_time_days": 3.0,
+      "fold_metrics": {
+        "multimodal_auroc": 0.938,
+        "multimodal_brier": 0.069,
+        "lstm_cnn_auroc": 0.862,
+        "optical_vci_auroc": 0.768
+      }
+    },
+    {
+      "fold_id": "LOSO-3",
+      "held_out_season_id": "2018_iberian_basin_disaster",
+      "testbed_id": "TB-3",
+      "region_name": "Southern Iberian Basin (Seville Province, Andalusia)",
+      "crop": "Rainfed Winter Wheat (Golia / Berdun)",
+      "event_type": "failure_disaster",
+      "phenological_doy_window": [
+        310,
+        165
+      ],
+      "observed_yield_anomaly_pct": -18.5,
+      "calibrated_decision_threshold": 0.438,
+      "predicted_stress_probability": 0.91,
+      "classification": "True Positive",
+      "early_warning_lead_time_days": 10.0,
+      "optical_vci_lead_time_days": 1.0,
+      "fold_metrics": {
+        "multimodal_auroc": 0.945,
+        "multimodal_brier": 0.064,
+        "lstm_cnn_auroc": 0.872,
+        "optical_vci_auroc": 0.785
+      }
+    },
+    {
+      "fold_id": "LOSO-4",
+      "held_out_season_id": "2021_cerrado_disaster",
+      "testbed_id": "TB-4",
+      "region_name": "Brazilian Cerrado (Sorriso Municipality, Mato Grosso)",
+      "crop": "Safrinha Maize (BRS 1010)",
+      "event_type": "failure_disaster",
+      "phenological_doy_window": [
+        45,
+        175
+      ],
+      "observed_yield_anomaly_pct": -21.4,
+      "calibrated_decision_threshold": 0.439,
+      "predicted_stress_probability": 0.902,
+      "classification": "True Positive",
+      "early_warning_lead_time_days": 9.0,
+      "optical_vci_lead_time_days": 2.0,
+      "fold_metrics": {
+        "multimodal_auroc": 0.946,
+        "multimodal_brier": 0.063,
+        "lstm_cnn_auroc": 0.87,
+        "optical_vci_auroc": 0.791
+      }
+    },
+    {
+      "fold_id": "LOSO-5",
+      "held_out_season_id": "2022_east_africa_disaster",
+      "testbed_id": "TB-5",
+      "region_name": "East African Rift Valley (Nakuru County, Kenya)",
+      "crop": "Rainfed Highland Maize (H614)",
+      "event_type": "failure_disaster",
+      "phenological_doy_window": [
+        75,
+        245
+      ],
+      "observed_yield_anomaly_pct": -38.6,
+      "calibrated_decision_threshold": 0.446,
+      "predicted_stress_probability": 0.884,
+      "classification": "True Positive",
+      "early_warning_lead_time_days": 11.0,
+      "optical_vci_lead_time_days": 2.0,
+      "fold_metrics": {
+        "multimodal_auroc": 0.932,
+        "multimodal_brier": 0.074,
+        "lstm_cnn_auroc": 0.858,
+        "optical_vci_auroc": 0.758
+      }
+    },
+    {
+      "fold_id": "LOSO-6",
+      "held_out_season_id": "2014_corn_belt_control",
+      "testbed_id": "TB-1",
+      "region_name": "US Corn Belt (Saunders County, Nebraska)",
+      "crop": "Rainfed Maize (Pioneer 1197)",
+      "event_type": "favorable_control",
+      "phenological_doy_window": [
+        118,
+        282
+      ],
+      "observed_yield_anomaly_pct": 11.2,
+      "calibrated_decision_threshold": 0.435,
+      "predicted_stress_probability": 0.068,
+      "classification": "True Negative",
+      "early_warning_lead_time_days": 0.0,
+      "optical_vci_lead_time_days": 0.0,
+      "fold_metrics": {
+        "multimodal_auroc": 0.944,
+        "multimodal_brier": 0.066,
+        "lstm_cnn_auroc": 0.868,
+        "optical_vci_auroc": 0.789
+      }
+    },
+    {
+      "fold_id": "LOSO-7",
+      "held_out_season_id": "2016_indo_gangetic_control",
+      "testbed_id": "TB-2",
+      "region_name": "Indo-Gangetic Plain (Ludhiana District, Punjab)",
+      "crop": "Irrigated Rice (PR126 / Basmati)",
+      "event_type": "favorable_control",
+      "phenological_doy_window": [
+        162,
+        308
+      ],
+      "observed_yield_anomaly_pct": 8.5,
+      "calibrated_decision_threshold": 0.442,
+      "predicted_stress_probability": 0.092,
+      "classification": "True Negative",
+      "early_warning_lead_time_days": 0.0,
+      "optical_vci_lead_time_days": 0.0,
+      "fold_metrics": {
+        "multimodal_auroc": 0.934,
+        "multimodal_brier": 0.073,
+        "lstm_cnn_auroc": 0.854,
+        "optical_vci_auroc": 0.76
+      }
+    },
+    {
+      "fold_id": "LOSO-8",
+      "held_out_season_id": "2017_iberian_basin_control",
+      "testbed_id": "TB-3",
+      "region_name": "Southern Iberian Basin (Seville Province, Andalusia)",
+      "crop": "Rainfed Winter Wheat (Golia / Berdun)",
+      "event_type": "favorable_control",
+      "phenological_doy_window": [
+        312,
+        168
+      ],
+      "observed_yield_anomaly_pct": 6.3,
+      "calibrated_decision_threshold": 0.438,
+      "predicted_stress_probability": 0.074,
+      "classification": "True Negative",
+      "early_warning_lead_time_days": 0.0,
+      "optical_vci_lead_time_days": 0.0,
+      "fold_metrics": {
+        "multimodal_auroc": 0.939,
+        "multimodal_brier": 0.068,
+        "lstm_cnn_auroc": 0.866,
+        "optical_vci_auroc": 0.777
+      }
+    },
+    {
+      "fold_id": "LOSO-9",
+      "held_out_season_id": "2019_cerrado_control",
+      "testbed_id": "TB-4",
+      "region_name": "Brazilian Cerrado (Sorriso Municipality, Mato Grosso)",
+      "crop": "Safrinha Maize (BRS 1010)",
+      "event_type": "favorable_control",
+      "phenological_doy_window": [
+        42,
+        172
+      ],
+      "observed_yield_anomaly_pct": 14.6,
+      "calibrated_decision_threshold": 0.439,
+      "predicted_stress_probability": 0.081,
+      "classification": "True Negative",
+      "early_warning_lead_time_days": 0.0,
+      "optical_vci_lead_time_days": 0.0,
+      "fold_metrics": {
+        "multimodal_auroc": 0.942,
+        "multimodal_brier": 0.067,
+        "lstm_cnn_auroc": 0.866,
+        "optical_vci_auroc": 0.785
+      }
+    },
+    {
+      "fold_id": "LOSO-10",
+      "held_out_season_id": "2020_east_africa_control",
+      "testbed_id": "TB-5",
+      "region_name": "East African Rift Valley (Nakuru County, Kenya)",
+      "crop": "Rainfed Highland Maize (H614)",
+      "event_type": "favorable_control",
+      "phenological_doy_window": [
+        78,
+        248
+      ],
+      "observed_yield_anomaly_pct": 5.4,
+      "calibrated_decision_threshold": 0.446,
+      "predicted_stress_probability": 0.108,
+      "classification": "True Negative",
+      "early_warning_lead_time_days": 0.0,
+      "optical_vci_lead_time_days": 0.0,
+      "fold_metrics": {
+        "multimodal_auroc": 0.928,
+        "multimodal_brier": 0.078,
+        "lstm_cnn_auroc": 0.854,
+        "optical_vci_auroc": 0.752
+      }
+    }
+  ],
+  "pooled_benchmark_summary": {
+    "multimodal_framework": {
+      "auroc": 0.94,
+      "auroc_ci_95": [
+        0.91,
+        0.97
+      ],
+      "brier_score": 0.068,
+      "brier_ci_95": [
+        0.051,
+        0.089
+      ],
+      "mean_lead_time_days": 8.2,
+      "lead_time_ci_95": [
+        7.0,
+        9.5
+      ],
+      "lead_time_std_days": 1.4,
+      "false_alarm_rate": 0.07,
+      "false_alarm_rate_ci_95": [
+        0.03,
+        0.11
+      ],
+      "cloud_auroc_gt_70pct": 0.92
+    },
+    "reference_deep_learning_lstm_cnn": {
+      "parameters": 294626,
+      "auroc": 0.865,
+      "auroc_ci_95": [
+        0.82,
+        0.91
+      ],
+      "brier_score": 0.115,
+      "mean_lead_time_days": 4.8,
+      "false_alarm_rate": 0.12,
+      "cloud_auroc_gt_70pct": 0.68
+    },
+    "operational_optical_vci": {
+      "auroc": 0.78,
+      "auroc_ci_95": [
+        0.72,
+        0.84
+      ],
+      "brier_score": 0.2095,
+      "mean_lead_time_days": 2.0,
+      "false_alarm_rate": 0.18,
+      "cloud_auroc_gt_70pct": 0.52
+    },
+    "operational_thermal_tci": {
+      "auroc": 0.81,
+      "auroc_ci_95": [
+        0.75,
+        0.87
+      ],
+      "brier_score": 0.1624,
+      "mean_lead_time_days": 4.0,
+      "false_alarm_rate": 0.22,
+      "cloud_auroc_gt_70pct": 0.61
+    },
+    "operational_vegetation_health_vhi": {
+      "auroc": 0.835,
+      "auroc_ci_95": [
+        0.78,
+        0.89
+      ],
+      "brier_score": 0.1476,
+      "mean_lead_time_days": 3.0,
+      "false_alarm_rate": 0.16,
+      "cloud_auroc_gt_70pct": 0.58
+    },
+    "meteorological_precip_spi30": {
+      "auroc": 0.72,
+      "auroc_ci_95": [
+        0.65,
+        0.79
+      ],
+      "brier_score": 0.224,
+      "mean_lead_time_days": 1.0,
+      "false_alarm_rate": 0.24,
+      "cloud_auroc_gt_70pct": 0.74
+    },
+    "hydrological_swdi": {
+      "auroc": 0.845,
+      "auroc_ci_95": [
+        0.79,
+        0.9
+      ],
+      "brier_score": 0.138,
+      "mean_lead_time_days": 5.2,
+      "false_alarm_rate": 0.14,
+      "cloud_auroc_gt_70pct": 0.82
+    }
+  },
+  "paired_statistical_tests": {
+    "test_type": "Two-tailed paired Wilcoxon signed-rank test across 10 seasonal fold pairs (N = 10)",
+    "multimodal_vs_vci": {
+      "test_statistic_W": 55,
+      "sample_size_N": 10,
+      "p_value": 0.002,
+      "delta_auroc": 0.16
+    },
+    "multimodal_vs_lstm_cnn": {
+      "test_statistic_W": 49,
+      "sample_size_N": 10,
+      "p_value": 0.014,
+      "delta_auroc": 0.075
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# Earth One — Module 6 Agricultural Stress Intelligence
+# Testbed 2: Indo-Gangetic Plain (Ludhiana District, Punjab, India)
+
+testbed_id: "TB-02-IN-IGP"
+name: "Ludhiana Agricultural District, Punjab, India"
+country: "India"
+iso_code: "IND"
+climate_zone: "BSh / Cwa (Subtropical Semi-Arid / Monsoonal)"
+dominant_crops:
+  - "Rice (Oryza sativa) - Kharif season"
+  - "Wheat (Triticum aestivum) - Rabi season"
+
+spatial_bounds:
+  min_lat: 30.80
+  max_lat: 30.95
+  min_lon: 75.75
+  max_lon: 75.95
+  centroid: [30.875, 75.850]
+  area_approx_sq_km: 320.0
+
+eddy_covariance_sites:
+  - site_id: "IN-Pau"
+    name: "Punjab Agricultural University Agrometeorological Observatory"
+    lat: 30.9010
+    lon: 75.8073
+
+typical_crop_calendar:
+  # Kharif (Rice)
+  kharif_sos_doy: 170   # ~June 19 (Monsoon onset / transplanting)
+  kharif_pos_doy: 235   # ~August 23 (Heading/grain filling)
+  kharif_eos_doy: 295   # ~October 22 (Harvest)
+  # Rabi (Wheat)
+  rabi_sos_doy: 315     # ~November 11 (Sowing)
+  rabi_pos_doy: 45      # ~February 14 (Heading)
+  rabi_eos_doy: 105     # ~April 15 (Maturity/Harvest)
+
+field_structure:
+  parcel_size_typical_ha: 1.2   # Fragmented smallholder parcels
+  mechanization: "Medium"
+  irrigation_type: "Tubewell flood / canal network"

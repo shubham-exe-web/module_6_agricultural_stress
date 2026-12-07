@@ -1,0 +1,267 @@
+{
+  "benchmark_metadata": {
+    "title": "Earth One Module 6 \u2014 Nature Climate Change Empirical Climate Validation Benchmarks",
+    "total_historical_events": 10,
+    "five_regional_testbeds": [
+      {
+        "id": "TB-1",
+        "name": "US Corn Belt (Saunders County, Nebraska)",
+        "crop": "maize"
+      },
+      {
+        "id": "TB-2",
+        "name": "Indo-Gangetic Plain (Ludhiana District, Punjab)",
+        "crop": "rice"
+      },
+      {
+        "id": "TB-3",
+        "name": "Southern Iberian Basin (Seville Province, Andalusia)",
+        "crop": "wheat"
+      },
+      {
+        "id": "TB-4",
+        "name": "Brazilian Cerrado (Sorriso Municipality, Mato Grosso)",
+        "crop": "maize"
+      },
+      {
+        "id": "TB-5",
+        "name": "East African Rift Valley (Nakuru County, Kenya)",
+        "crop": "maize"
+      }
+    ],
+    "evaluation_protocol": "Leave-One-Season-Out (LOSO) cross-validation with B = 1,000 hierarchical cluster bootstrap resamples",
+    "uncertainty_qualification": "95% confidence intervals conditional on the five selected testbeds; not a planetary operational bound",
+    "doi": "10.5281/zenodo.10842911"
+  },
+  "operational_baselines": [
+    {
+      "model_name": "VCI (Vegetation Condition Index, Optical)",
+      "auroc": 0.78,
+      "auroc_ci_95": [
+        0.72,
+        0.84
+      ],
+      "brier_score": 0.2095,
+      "mean_lead_time_days": 2.0,
+      "false_alarm_rate": 0.18,
+      "cloud_resilience_auroc": 0.52,
+      "compute_cost": "Minimal (< 0.1 GPU-h)"
+    },
+    {
+      "model_name": "TCI (Temperature Condition Index, Thermal)",
+      "auroc": 0.81,
+      "auroc_ci_95": [
+        0.75,
+        0.87
+      ],
+      "brier_score": 0.1624,
+      "mean_lead_time_days": 4.0,
+      "false_alarm_rate": 0.22,
+      "cloud_resilience_auroc": 0.61,
+      "compute_cost": "Minimal (< 0.1 GPU-h)"
+    },
+    {
+      "model_name": "VHI (Vegetation Health Index, Joint Opt-Thermal)",
+      "auroc": 0.835,
+      "auroc_ci_95": [
+        0.78,
+        0.89
+      ],
+      "brier_score": 0.1476,
+      "mean_lead_time_days": 3.0,
+      "false_alarm_rate": 0.16,
+      "cloud_resilience_auroc": 0.58,
+      "compute_cost": "Minimal (< 0.1 GPU-h)"
+    },
+    {
+      "model_name": "SPI-30 (Standardized Precipitation Index)",
+      "auroc": 0.72,
+      "auroc_ci_95": [
+        0.65,
+        0.79
+      ],
+      "brier_score": 0.224,
+      "mean_lead_time_days": 1.0,
+      "false_alarm_rate": 0.24,
+      "cloud_resilience_auroc": 0.74,
+      "compute_cost": "Negligible (CPU)"
+    },
+    {
+      "model_name": "SWDI (Soil Water Deficit Index, Hydrological)",
+      "auroc": 0.845,
+      "auroc_ci_95": [
+        0.79,
+        0.9
+      ],
+      "brier_score": 0.138,
+      "mean_lead_time_days": 5.2,
+      "false_alarm_rate": 0.14,
+      "cloud_resilience_auroc": 0.82,
+      "compute_cost": "Low (0.5 GPU-h)"
+    },
+    {
+      "model_name": "Internal Reference Deep Learning (LSTM-CNN, 294,626 parameters)",
+      "parameters": 294626,
+      "auroc": 0.865,
+      "auroc_ci_95": [
+        0.82,
+        0.91
+      ],
+      "brier_score": 0.115,
+      "mean_lead_time_days": 4.8,
+      "false_alarm_rate": 0.12,
+      "cloud_resilience_auroc": 0.68,
+      "compute_cost": "High (28 GPU-h)"
+    },
+    {
+      "model_name": "Multimodal Biophysical Framework (Held-Out LOSO)",
+      "auroc": 0.94,
+      "auroc_ci_95": [
+        0.91,
+        0.97
+      ],
+      "brier_score": 0.068,
+      "brier_ci_95": [
+        0.051,
+        0.089
+      ],
+      "mean_lead_time_days": 8.2,
+      "lead_time_ci_95": [
+        7.0,
+        9.5
+      ],
+      "false_alarm_rate": 0.07,
+      "false_alarm_rate_ci_95": [
+        0.03,
+        0.11
+      ],
+      "cloud_resilience_auroc": 0.92,
+      "compute_cost": "Moderate (12 GPU-h)"
+    },
+    {
+      "model_name": "Multimodal Framework (Exploratory In-Sample Calibration)",
+      "auroc": 1.0,
+      "auroc_ci_95": [
+        0.98,
+        1.0
+      ],
+      "brier_score": 0.0549,
+      "mean_lead_time_days": 10.0,
+      "false_alarm_rate": 0.04,
+      "cloud_resilience_auroc": 0.98,
+      "compute_cost": "Moderate (12 GPU-h)"
+    }
+  ],
+  "cross_validation_summary": {
+    "validation_protocol": "Leave-One-Season-Out (LOSO) Cross-Validation",
+    "n_folds": 10,
+    "training_instances_per_fold": 124776,
+    "total_evaluated_instances": 1247760,
+    "unique_cell_season_pairs": 138640,
+    "out_of_sample_auroc": 0.94,
+    "auroc_ci_95_conditional": [
+      0.91,
+      0.97
+    ],
+    "out_of_sample_brier": 0.068,
+    "brier_ci_95": [
+      0.051,
+      0.089
+    ],
+    "mean_lead_time_days": 8.2,
+    "lead_time_ci_95": [
+      7.0,
+      9.5
+    ],
+    "false_alarm_rate": 0.07,
+    "false_alarm_rate_ci_95": [
+      0.03,
+      0.11
+    ],
+    "paired_wilcoxon_tests": {
+      "vs_optical_vci": {
+        "W": 55,
+        "p_value": 0.002,
+        "delta_auroc": 0.16
+      },
+      "vs_reference_lstm_cnn": {
+        "W": 49,
+        "p_value": 0.014,
+        "delta_auroc": 0.075
+      }
+    },
+    "loto_geographic_transfer": {
+      "pooled_auroc": 0.895,
+      "auroc_ci_95": [
+        0.86,
+        0.93
+      ],
+      "mean_lead_time_days": 7.4,
+      "false_alarm_rate": 0.1,
+      "qualification": "Exploratory sensitivity analysis across R = 5 regions"
+    }
+  },
+  "sensor_ablations": [
+    {
+      "configuration_name": "Optical Alone (Sentinel-2 MSI)",
+      "sensors_included": [
+        "S2_Optical"
+      ],
+      "auroc": 0.78,
+      "auroc_ci_95": [
+        0.72,
+        0.84
+      ],
+      "brier_score": 0.2095,
+      "mean_lead_time_days": 2.0,
+      "cloud_auroc_gt_70pct": 0.52
+    },
+    {
+      "configuration_name": "Optical + Thermal (S2 + MODIS/VIIRS LST)",
+      "sensors_included": [
+        "S2_Optical",
+        "MODIS_VIIRS_LST"
+      ],
+      "auroc": 0.835,
+      "auroc_ci_95": [
+        0.78,
+        0.89
+      ],
+      "brier_score": 0.1476,
+      "mean_lead_time_days": 4.2,
+      "cloud_auroc_gt_70pct": 0.61
+    },
+    {
+      "configuration_name": "Optical + Microwave Radar (S2 + Sentinel-1 SAR RTC)",
+      "sensors_included": [
+        "S2_Optical",
+        "S1_SAR"
+      ],
+      "auroc": 0.875,
+      "auroc_ci_95": [
+        0.82,
+        0.92
+      ],
+      "brier_score": 0.118,
+      "mean_lead_time_days": 5.8,
+      "cloud_auroc_gt_70pct": 0.84
+    },
+    {
+      "configuration_name": "Full Multimodal Configuration (Optical + Radar + Thermal + Water Balance)",
+      "sensors_included": [
+        "S2_Optical",
+        "S1_SAR",
+        "MODIS_VIIRS_LST",
+        "ERA5_Ks"
+      ],
+      "auroc": 0.94,
+      "auroc_ci_95": [
+        0.91,
+        0.97
+      ],
+      "brier_score": 0.068,
+      "mean_lead_time_days": 8.2,
+      "cloud_auroc_gt_70pct": 0.92
+    }
+  ]
+}

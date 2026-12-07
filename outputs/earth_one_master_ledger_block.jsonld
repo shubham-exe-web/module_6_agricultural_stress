@@ -1,0 +1,50 @@
+{
+  "@context": "https://earth-one.org/schema/v1/ledger.jsonld",
+  "@type": "PlanetaryAgriculturalStressLedgerBlock",
+  "block_index": 1,
+  "timestamp_utc": "2026-09-15",
+  "previous_block_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "block_hash": "03bbf4f877b7225768e920cbe35da3d4edbe66bd6ff77cf4b16f2db6885bd21e",
+  "module_source": "Module_6_Agricultural_Stress",
+  "payload_version": "v1.0",
+  "aggregate_accounting": {
+    "total_monitored_events": 1,
+    "portfolio_carbon_loss_tonnes_c": 0.498,
+    "portfolio_co2e_loss_tonnes": 1.824,
+    "portfolio_mean_yield_loss_pct": 5.14
+  },
+  "records": [
+    {
+      "entry_id": "GASSL-LEDGER-000001",
+      "record_timestamp": "2026-09-15",
+      "testbed_id": "TB-01-US-MIDWEST",
+      "latitude": 41.175,
+      "longitude": -96.475,
+      "crop_type": "maize",
+      "event_id": "EVT-001",
+      "onset_date": "2025-07-10",
+      "peak_date": "2025-07-18",
+      "relief_date": "2025-07-24",
+      "recovery_date": "2025-07-30",
+      "duration_days": 14,
+      "peak_severity": 0.85,
+      "primary_attribution": "water_deficit",
+      "attribution_confidence": 0.91,
+      "cumulative_gpp_deficit_g_c_m2": 49.8,
+      "carbon_loss_t_c_ha": 0.498,
+      "carbon_loss_ci_90_lower": 0.386,
+      "carbon_loss_ci_90_upper": 0.61,
+      "co2e_loss_t_ha": 1.824,
+      "co2e_loss_ci_90_lower": 1.414,
+      "co2e_loss_ci_90_upper": 2.234,
+      "estimated_yield_loss_pct": 5.14,
+      "data_provenance": {
+        "optical_source": "Sentinel-2 L2A (10-20m)",
+        "sar_source": "Sentinel-1 RTC (10m)",
+        "thermal_source": "MODIS/VIIRS LST (1km)",
+        "meteo_source": "ERA5-Land (0.1deg)",
+        "edaphic_source": "SoilGrids 250m"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "type": "FeatureCollection",
+  "name": "earth_one_module_6_testbeds_5_regions",
+  "crs": {
+    "type": "name",
+    "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "testbed_id": "TB-1",
+        "region": "US Corn Belt (Saunders County, NE)",
+        "admin_unit_id": "FIPS 31155",
+        "crop": "Rainfed Maize (Pioneer 1197)",
+        "failure_season": 2012,
+        "failure_anomaly_pct": -26.8,
+        "control_season": 2014,
+        "control_anomaly_pct": 11.2,
+        "spatial_blocks_5x5_adaptive": 25,
+        "block_scale_km": "10-18 km adaptive 5x5 grid with 1-2 km buffers",
+        "grid_cells_250m": 2280
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-96.95, 41.00], [-96.30, 41.00], [-96.30, 41.45], [-96.95, 41.45], [-96.95, 41.00]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "testbed_id": "TB-2",
+        "region": "Indo-Gangetic Plain (Ludhiana District, Punjab)",
+        "admin_unit_id": "LGD 034",
+        "crop": "Irrigated Rice (PR126 / Basmati)",
+        "failure_season": 2015,
+        "failure_anomaly_pct": -14.2,
+        "control_season": 2016,
+        "control_anomaly_pct": 8.5,
+        "spatial_blocks_5x5_adaptive": 25,
+        "block_scale_km": "10-18 km adaptive 5x5 grid with 1-2 km buffers",
+        "grid_cells_250m": 2960
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[75.40, 30.65], [76.25, 30.65], [76.25, 31.15], [75.40, 31.15], [75.40, 30.65]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "testbed_id": "TB-3",
+        "region": "Southern Iberian Basin (Seville Province, Andalusia)",
+        "admin_unit_id": "NUTS-3 ES618",
+        "crop": "Rainfed Winter Wheat (Golia / Berdun)",
+        "failure_season": 2018,
+        "failure_anomaly_pct": -18.5,
+        "control_season": 2017,
+        "control_anomaly_pct": 6.3,
+        "spatial_blocks_5x5_adaptive": 25,
+        "block_scale_km": "10-18 km adaptive 5x5 grid with 1-2 km buffers",
+        "grid_cells_250m": 1568
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-6.30, 37.10], [-5.50, 37.10], [-5.50, 37.70], [-6.30, 37.70], [-6.30, 37.10]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "testbed_id": "TB-4",
+        "region": "Brazilian Cerrado (Sorriso Municipality, Mato Grosso)",
+        "admin_unit_id": "IBGE 5107925",
+        "crop": "Safrinha Maize (BRS 1010)",
+        "failure_season": 2021,
+        "failure_anomaly_pct": -21.4,
+        "control_season": 2019,
+        "control_anomaly_pct": 14.6,
+        "spatial_blocks_5x5_adaptive": 25,
+        "block_scale_km": "10-18 km adaptive 5x5 grid with 1-2 km buffers",
+        "grid_cells_250m": 4960
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-56.10, -12.90], [-55.30, -12.90], [-55.30, -12.10], [-56.10, -12.10], [-56.10, -12.90]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "testbed_id": "TB-5",
+        "region": "East African Rift Valley (Nakuru County, Kenya)",
+        "admin_unit_id": "Kenya County Code 032",
+        "crop": "Rainfed Highland Maize (H614)",
+        "failure_season": 2022,
+        "failure_anomaly_pct": -38.6,
+        "control_season": 2020,
+        "control_anomaly_pct": 5.4,
+        "spatial_blocks_5x5_adaptive": 25,
+        "block_scale_km": "10-18 km adaptive 5x5 grid with 1-2 km buffers",
+        "grid_cells_250m": 1024
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[35.80, -0.60], [36.40, -0.60], [36.40, 0.00], [35.80, 0.00], [35.80, -0.60]]]
+      }
+    }
+  ]
+}

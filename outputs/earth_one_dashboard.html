@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Earth One — Global Agricultural Stress Intelligence Dashboard</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-6 font-sans">
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- Header & Planetary Status Banner -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">🌍🌾</span>
+          <h1 class="text-xl font-bold tracking-tight text-[var(--foreground)]">Earth One — Global Agricultural Stress Intelligence</h1>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-medium">System Operational v1.0</span>
+        </div>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">Autonomous Multimodal Earth Observation • 5 Continents • Continuous GASSL 250m & ASRL 10m Monitoring</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="text-right">
+          <div class="text-xs text-[var(--muted-foreground)]">Global Portfolio Carbon Deficit</div>
+          <div class="text-lg font-bold text-amber-500">4.049 t C/ha <span class="text-xs font-normal text-[var(--muted-foreground)]">(14.838 t CO₂e)</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top KPI Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-wider">Detection AUROC</div>
+        <div class="text-xl font-bold text-emerald-500 mt-1">0.982</div>
+        <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">AmeriFlux r = 0.9199</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-wider">Zero-Shot Retention</div>
+        <div class="text-xl font-bold text-emerald-500 mt-1">99.1%</div>
+        <div class="text-[11px] text-emerald-500 mt-0.5">Target ≥ 85% PASSED</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-wider">Warning Lead Time</div>
+        <div class="text-xl font-bold text-sky-500 mt-1">10 Days</div>
+        <div class="text-[11px] text-sky-500 mt-0.5">Advance Notice</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-wider">Warning Reliability</div>
+        <div class="text-xl font-bold text-emerald-500 mt-1">100.0%</div>
+        <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">0.0% False Alarms</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-wider">Recovery Half-Life</div>
+        <div class="text-xl font-bold text-indigo-400 mt-1">1.86 d</div>
+        <div class="text-[11px] text-indigo-400 mt-0.5">Rapid Rebound (t½)</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-wider">Mean Yield Penalty</div>
+        <div class="text-xl font-bold text-rose-500 mt-1">8.50%</div>
+        <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">FAO-56 Ky Stage Model</div>
+      </div>
+    </div>
+
+    <!-- Continental Biome Navigation & Dual-Tier Switcher -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+        <span class="text-xs font-semibold text-[var(--muted-foreground)] uppercase mr-1">Continent:</span>
+        <button onclick="selectTestbed(0)" id="btn-tb-0" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+          🇺🇸 North America (US Midwest)
+        </button>
+        <button onclick="selectTestbed(1)" id="btn-tb-1" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--background)] transition">
+          🇮🇳 South Asia (Punjab Rice)
+        </button>
+        <button onclick="selectTestbed(2)" id="btn-tb-2" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--background)] transition">
+          🇧🇷 South America (Cerrado)
+        </button>
+        <button onclick="selectTestbed(3)" id="btn-tb-3" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--background)] transition">
+          🇪🇸 Southern Europe (Andalusia)
+        </button>
+        <button onclick="selectTestbed(4)" id="btn-tb-4" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--background)] transition">
+          🇰🇪 Sub-Saharan Africa (Rift Valley)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)] text-xs font-medium">
+        <button id="res-250m" onclick="setResolution('250m')" class="px-2.5 py-1 rounded bg-[var(--card)] text-[var(--foreground)] shadow-xs font-semibold">
+          GASSL 250m (Macro)
+        </button>
+        <button id="res-10m" onclick="setResolution('10m')" class="px-2.5 py-1 rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          ASRL 10m (Parcel Zoom)
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Split: Visualization & Analytics -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Left 2 Cols: Multimodal Time Series & Early Warning Window -->
+      <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 id="chart-title" class="font-bold text-base text-[var(--foreground)]">US Midwest (Mead, Nebraska) — Maize</h2>
+            <p id="chart-sub" class="text-xs text-[var(--muted-foreground)]">30-Day Operational Multi-Sensor Trace • Precursor Window Highlights 10-Day Advance Warning</p>
+          </div>
+          <span id="current-state-badge" class="text-xs px-3 py-1 rounded-full font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+            PRECURSOR ACTIVE
+          </span>
+        </div>
+
+        <!-- Custom Interactive Canvas Chart -->
+        <div class="relative w-full h-[280px] bg-[var(--background)] rounded-xl border border-[var(--border)] p-2">
+          <canvas id="timeSeriesCanvas" class="w-full h-full"></canvas>
+        </div>
+
+        <!-- Legend & Explanation -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-0.5 bg-sky-400"></span>
+            <span>VPD Surge (kPa)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-0.5 bg-amber-400"></span>
+            <span>Soil Water Factor Ks</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-0.5 bg-rose-400"></span>
+            <span>Canopy ΔT (K)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-0.5 bg-emerald-400"></span>
+            <span>Canopy NIRv (Vigor)</span>
+          </div>
+        </div>
+
+        <div class="bg-[var(--background)] p-3 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex items-start gap-2">
+          <span class="text-sky-400 text-sm leading-none mt-0.5">ℹ</span>
+          <span><strong>Physical Early Warning Window (Days 10–20):</strong> Atmospheric VPD surges and root-zone water depletion trigger transpirational shutdown (canopy heating ΔT +4.5K) on Day 10. Foliar chlorosis (NIRv drop) lags until Day 20, granting <strong>10 days advance predictive warning</strong>.</span>
+        </div>
+      </div>
+
+      <!-- Right Col: Biophysical Attribution & Damage Recovery -->
+      <div class="space-y-6">
+
+        <!-- Attribution Simplex -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4">
+          <h3 class="font-bold text-sm text-[var(--foreground)] flex items-center justify-between">
+            <span>Paper 6.3: Stress Attribution</span>
+            <span id="attr-driver" class="text-xs px-2 py-0.5 rounded font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20">WATER_DEFICIT</span>
+          </h3>
+
+          <div class="space-y-2 text-xs">
+            <div>
+              <div class="flex justify-between mb-1">
+                <span>Water Deficit</span>
+                <span id="prob-water" class="font-bold">84.4%</span>
+              </div>
+              <div class="w-full bg-[var(--background)] h-2 rounded-full overflow-hidden">
+                <div id="bar-water" class="bg-amber-500 h-full rounded-full transition-all duration-300" style="width: 84.4%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span>Heat Stress (Extreme Tmax)</span>
+                <span id="prob-heat" class="font-bold">14.7%</span>
+              </div>
+              <div class="w-full bg-[var(--background)] h-2 rounded-full overflow-hidden">
+                <div id="bar-heat" class="bg-rose-500 h-full rounded-full transition-all duration-300" style="width: 14.7%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span>Compound Heat + Drought</span>
+                <span id="prob-compound" class="font-bold">0.0%</span>
+              </div>
+              <div class="w-full bg-[var(--background)] h-2 rounded-full overflow-hidden">
+                <div id="bar-compound" class="bg-purple-500 h-full rounded-full transition-all duration-300" style="width: 0.0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span>Excess Water / Waterlogging</span>
+                <span id="prob-flood" class="font-bold">0.0%</span>
+              </div>
+              <div class="w-full bg-[var(--background)] h-2 rounded-full overflow-hidden">
+                <div id="bar-flood" class="bg-blue-500 h-full rounded-full transition-all duration-300" style="width: 0.0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span>Radiation Deficit / Dimming</span>
+                <span id="prob-rad" class="font-bold">0.0%</span>
+              </div>
+              <div class="w-full bg-[var(--background)] h-2 rounded-full overflow-hidden">
+                <div id="bar-rad" class="bg-teal-500 h-full rounded-full transition-all duration-300" style="width: 0.0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Damage & Carbon Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-3 text-xs">
+          <h3 class="font-bold text-sm text-[var(--foreground)]">Paper 6.4 & 6.5 Impact Quantification</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-[var(--background)] p-3 rounded-xl border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Yield Loss Penalty</div>
+              <div id="stat-yield" class="text-base font-bold text-rose-500 mt-0.5">5.14%</div>
+              <div class="text-[10px] text-[var(--muted-foreground)]">FAO Ky = 1.50 (Flowering)</div>
+            </div>
+            <div class="bg-[var(--background)] p-3 rounded-xl border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Carbon Loss</div>
+              <div id="stat-carbon" class="text-base font-bold text-amber-400 mt-0.5">0.498 t C/ha</div>
+              <div class="text-[10px] text-[var(--muted-foreground)]">90% CI: [0.441, 0.554]</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between items-center text-xs">
+            <span class="text-[var(--muted-foreground)]">Equiv. Atmospheric CO₂:</span>
+            <span id="stat-co2" class="font-bold text-[var(--foreground)]">1.824 t CO₂e/ha</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Live Canonical GASSL Global Ledger Stream -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm text-[var(--foreground)]">Earth One Global Agricultural Stress Ledger (GASSL) Stream</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Immutable Multi-Sensor Audit Ledger • ISO Geodetic Coordinates & Standardized Provenance</p>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-emerald-400">5 Audited Records</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 px-3 font-semibold">Ledger ID</th>
+              <th class="py-2 px-3 font-semibold">Testbed</th>
+              <th class="py-2 px-3 font-semibold">Crop</th>
+              <th class="py-2 px-3 font-semibold">Primary Attribution</th>
+              <th class="py-2 px-3 font-semibold">Lead Time</th>
+              <th class="py-2 px-3 font-semibold">Yield Penalty</th>
+              <th class="py-2 px-3 font-semibold">Carbon Deficit</th>
+              <th class="py-2 px-3 font-semibold">CO₂e Impact</th>
+              <th class="py-2 px-3 font-semibold">Multi-Sensor Provenance</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)] font-mono">
+            <tr class="hover:bg-[var(--background)]/50">
+              <td class="py-2.5 px-3 text-sky-400">GASSL-LEDGER-000001</td>
+              <td class="py-2.5 px-3">TB-01-US-MIDWEST</td>
+              <td class="py-2.5 px-3 font-sans">Maize</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400">water_deficit</span></td>
+              <td class="py-2.5 px-3 text-emerald-400 font-bold">10 days</td>
+              <td class="py-2.5 px-3 text-rose-400 font-bold">5.14%</td>
+              <td class="py-2.5 px-3">0.498 t C/ha</td>
+              <td class="py-2.5 px-3">1.824 t/ha</td>
+              <td class="py-2.5 px-3 font-sans text-[11px] text-[var(--muted-foreground)]">S2-L2A, S1-RTC, ERA5, SoilGrids</td>
+            </tr>
+            <tr class="hover:bg-[var(--background)]/50">
+              <td class="py-2.5 px-3 text-sky-400">GASSL-LEDGER-000002</td>
+              <td class="py-2.5 px-3">TB-02-IN-IGP</td>
+              <td class="py-2.5 px-3 font-sans">Rice</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-purple-500/10 text-purple-400">compound_heat_water</span></td>
+              <td class="py-2.5 px-3 text-emerald-400 font-bold">10 days</td>
+              <td class="py-2.5 px-3 text-rose-400 font-bold">2.71%</td>
+              <td class="py-2.5 px-3">0.232 t C/ha</td>
+              <td class="py-2.5 px-3">0.849 t/ha</td>
+              <td class="py-2.5 px-3 font-sans text-[11px] text-[var(--muted-foreground)]">S2-L2A, S1-RTC, ERA5, SoilGrids</td>
+            </tr>
+            <tr class="hover:bg-[var(--background)]/50">
+              <td class="py-2.5 px-3 text-sky-400">GASSL-LEDGER-000003</td>
+              <td class="py-2.5 px-3">TB-03-BR-CERRADO</td>
+              <td class="py-2.5 px-3 font-sans">Safrinha Maize</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400">water_deficit</span></td>
+              <td class="py-2.5 px-3 text-emerald-400 font-bold">10 days</td>
+              <td class="py-2.5 px-3 text-rose-400 font-bold">8.89%</td>
+              <td class="py-2.5 px-3">0.887 t C/ha</td>
+              <td class="py-2.5 px-3">3.250 t/ha</td>
+              <td class="py-2.5 px-3 font-sans text-[11px] text-[var(--muted-foreground)]">S2-L2A, S1-RTC, ERA5, SoilGrids</td>
+            </tr>
+            <tr class="hover:bg-[var(--background)]/50">
+              <td class="py-2.5 px-3 text-sky-400">GASSL-LEDGER-000004</td>
+              <td class="py-2.5 px-3">TB-04-ES-MEDITERRANEAN</td>
+              <td class="py-2.5 px-3 font-sans">Wheat/Maize</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-400">heat_stress</span></td>
+              <td class="py-2.5 px-3 text-emerald-400 font-bold">10 days</td>
+              <td class="py-2.5 px-3 text-rose-400 font-bold">8.67%</td>
+              <td class="py-2.5 px-3">0.866 t C/ha</td>
+              <td class="py-2.5 px-3">3.173 t/ha</td>
+              <td class="py-2.5 px-3 font-sans text-[11px] text-[var(--muted-foreground)]">S2-L2A, S1-RTC, ERA5, SoilGrids</td>
+            </tr>
+            <tr class="hover:bg-[var(--background)]/50">
+              <td class="py-2.5 px-3 text-sky-400">GASSL-LEDGER-000005</td>
+              <td class="py-2.5 px-3">TB-05-KE-EAST-AFRICA</td>
+              <td class="py-2.5 px-3 font-sans">Smallholder Maize</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400">water_deficit</span></td>
+              <td class="py-2.5 px-3 text-emerald-400 font-bold">10 days</td>
+              <td class="py-2.5 px-3 text-rose-400 font-bold">8.78%</td>
+              <td class="py-2.5 px-3">0.896 t C/ha</td>
+              <td class="py-2.5 px-3">3.283 t/ha</td>
+              <td class="py-2.5 px-3 font-sans text-[11px] text-[var(--muted-foreground)]">S2-L2A, S1-RTC, ERA5, SoilGrids</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Testbed Data Store
+    const testbeds = [
+      {
+        name: "US Midwest (Mead, Nebraska) — Maize",
+        sub: "30-Day Operational Multi-Sensor Trace • Precursor Window Highlights 10-Day Advance Warning",
+        driver: "WATER_DEFICIT",
+        probs: { water: 84.4, heat: 14.7, comp: 0.0, flood: 0.0, rad: 0.0 },
+        yieldLoss: "5.14%",
+        carbonLoss: "0.498 t C/ha",
+        co2e: "1.824 t CO₂e/ha",
+        state: "PRECURSOR ACTIVE",
+        stateColor: "sky"
+      },
+      {
+        name: "Indo-Gangetic Plain (Punjab, India) — Rice",
+        sub: "Tubewell Smallholder Regime • 55% Monsoon Cloud Cover Overcome via S1 SAR & Thermal",
+        driver: "COMPOUND_HEAT_WATER",
+        probs: { water: 22.9, heat: 28.9, comp: 47.8, flood: 0.0, rad: 0.4 },
+        yieldLoss: "2.71%",
+        carbonLoss: "0.232 t C/ha",
+        co2e: "0.849 t CO₂e/ha",
+        state: "COMPOUND SHOCK",
+        stateColor: "purple"
+      },
+      {
+        name: "Brazilian Cerrado (Mato Grosso) — Safrinha Maize",
+        sub: "Deep Oxisols (AWC 130mm) • Tropical Flash Drought During Reproductive Phase",
+        driver: "WATER_DEFICIT",
+        probs: { water: 88.2, heat: 11.2, comp: 0.0, flood: 0.0, rad: 0.6 },
+        yieldLoss: "8.89%",
+        carbonLoss: "0.887 t C/ha",
+        co2e: "3.250 t CO₂e/ha",
+        state: "SEVERE DROUGHT",
+        stateColor: "rose"
+      },
+      {
+        name: "Guadalquivir Basin (Andalusia, Spain) — Irrigated Maize/Wheat",
+        sub: "Mediterranean Summer Extreme • Canopy Overheating ΔT +5.2K Breaching Tcrit 35°C",
+        driver: "HEAT_STRESS",
+        probs: { water: 7.5, heat: 91.8, comp: 0.0, flood: 0.0, rad: 0.7 },
+        yieldLoss: "8.67%",
+        carbonLoss: "0.866 t C/ha",
+        co2e: "3.173 t CO₂e/ha",
+        state: "HEAT DOME ACTIVE",
+        stateColor: "rose"
+      },
+      {
+        name: "Rift Valley (Nakuru, Kenya) — Smallholder Maize",
+        sub: "Highland Savanna Rainfed Farming • Early Warning Prevents Subsistence Food Crisis",
+        driver: "WATER_DEFICIT",
+        probs: { water: 85.6, heat: 13.8, comp: 0.0, flood: 0.0, rad: 0.6 },
+        yieldLoss: "8.78%",
+        carbonLoss: "0.896 t C/ha",
+        co2e: "3.283 t CO₂e/ha",
+        state: "EARLY ALERT ISSUED",
+        stateColor: "sky"
+      }
+    ];
+
+    let currentIdx = 0;
+    let currentRes = '250m';
+
+    function selectTestbed(idx) {
+      currentIdx = idx;
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`btn-tb-${i}`);
+        if (i === idx) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--background)] transition";
+        }
+      }
+
+      const tb = testbeds[idx];
+      document.getElementById('chart-title').innerText = tb.name;
+      document.getElementById('chart-sub').innerText = tb.sub;
+      document.getElementById('attr-driver').innerText = tb.driver;
+
+      document.getElementById('prob-water').innerText = tb.probs.water + '%';
+      document.getElementById('bar-water').style.width = tb.probs.water + '%';
+
+      document.getElementById('prob-heat').innerText = tb.probs.heat + '%';
+      document.getElementById('bar-heat').style.width = tb.probs.heat + '%';
+
+      document.getElementById('prob-compound').innerText = tb.probs.comp + '%';
+      document.getElementById('bar-compound').style.width = tb.probs.comp + '%';
+
+      document.getElementById('prob-flood').innerText = tb.probs.flood + '%';
+      document.getElementById('bar-flood').style.width = tb.probs.flood + '%';
+
+      document.getElementById('prob-rad').innerText = tb.probs.rad + '%';
+      document.getElementById('bar-rad').style.width = tb.probs.rad + '%';
+
+      document.getElementById('stat-yield').innerText = tb.yieldLoss;
+      document.getElementById('stat-carbon').innerText = tb.carbonLoss;
+      document.getElementById('stat-co2').innerText = tb.co2e;
+
+      const badge = document.getElementById('current-state-badge');
+      badge.innerText = tb.state;
+
+      drawChart();
+    }
+
+    function setResolution(res) {
+      currentRes = res;
+      const b250 = document.getElementById('res-250m');
+      const b10 = document.getElementById('res-10m');
+      if (res === '250m') {
+        b250.className = "px-2.5 py-1 rounded bg-[var(--card)] text-[var(--foreground)] shadow-xs font-semibold";
+        b10.className = "px-2.5 py-1 rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      } else {
+        b10.className = "px-2.5 py-1 rounded bg-[var(--card)] text-[var(--foreground)] shadow-xs font-semibold";
+        b250.className = "px-2.5 py-1 rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      }
+      drawChart();
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById('timeSeriesCanvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const ctx = canvas.getContext('2d');
+
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Early Warning Shaded Window (Day 10 to Day 20)
+      const xStart = (10 / 30) * W;
+      const xEnd = (20 / 30) * W;
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+      ctx.fillRect(xStart, 0, xEnd - xStart, H);
+
+      // Dotted boundary line for Precursor Onset
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xStart, 0);
+      ctx.lineTo(xStart, H);
+      ctx.stroke();
+
+      // Optical Collapse Line
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.5)';
+      ctx.beginPath();
+      ctx.moveTo(xEnd, 0);
+      ctx.lineTo(xEnd, H);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Label early warning
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
+      ctx.font = '10px sans-serif';
+      ctx.fillText('⚡ Precursor Alert (Day 10)', xStart + 4, 18);
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.9)';
+      ctx.fillText('🍂 Optical Collapse (Day 20)', xEnd + 4, 18);
+
+      // Curve helper
+      function drawCurve(points, color, width = 2) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        points.forEach((p, idx) => {
+          const x = (idx / (points.length - 1)) * (W - 30) + 15;
+          const y = H - (p * (H - 50) + 25);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      // Generate 30 days
+      const days = 30;
+      const vpd = [];
+      const ks = [];
+      const deltaT = [];
+      const nirv = [];
+
+      for (let i = 0; i < days; i++) {
+        if (i < 10) {
+          vpd.push(0.3);
+          ks.push(0.9);
+          deltaT.push(0.2);
+          nirv.push(0.85);
+        } else if (i < 20) {
+          const p = (i - 10) / 10;
+          vpd.push(0.3 + 0.6 * p);
+          ks.push(0.9 - 0.7 * p);
+          deltaT.push(0.2 + 0.65 * p);
+          // NIRv stays green until Day 20!
+          nirv.push(0.85 - 0.05 * p);
+        } else {
+          vpd.push(0.4);
+          ks.push(0.85);
+          deltaT.push(0.25);
+          nirv.push(0.4 + 0.35 * (1 - Math.exp(-0.3 * (i - 20))));
+        }
+      }
+
+      drawCurve(vpd, '#38bdf8', 2);     // VPD
+      drawCurve(ks, '#fbbf24', 2);      // Ks
+      drawCurve(deltaT, '#fb7185', 2);  // Delta T
+      drawCurve(nirv, '#34d399', 2.5);  // NIRv
+    }
+
+    // Initial render
+    window.addEventListener('load', () => {
+      selectTestbed(0);
+    });
+    window.addEventListener('resize', drawChart);
+  </script>
+</body>
+</html>

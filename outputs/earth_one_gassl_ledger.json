@@ -1,0 +1,80 @@
+{
+  "ledger_name": "Earth_One_GASSL_Global_Ledger_v1_0",
+  "export_date": "2026-09-15",
+  "summary": {
+    "total_events": 2,
+    "total_carbon_loss_t_c_ha": 0.73,
+    "total_co2e_loss_t_ha": 2.673,
+    "mean_yield_loss_pct": 3.92,
+    "entries_by_driver": {
+      "water_deficit": 1,
+      "compound_heat_water": 1
+    }
+  },
+  "records": [
+    {
+      "entry_id": "GASSL-LEDGER-000001",
+      "record_timestamp": "2026-09-15",
+      "testbed_id": "TB-01-US-MIDWEST",
+      "latitude": 41.175,
+      "longitude": -96.475,
+      "crop_type": "maize",
+      "event_id": "EVT-TB-01-2025",
+      "onset_date": "2025-07-09",
+      "peak_date": "2025-07-19",
+      "relief_date": "2025-07-20",
+      "recovery_date": "2025-07-26",
+      "duration_days": 12,
+      "peak_severity": 0.88,
+      "primary_attribution": "water_deficit",
+      "attribution_confidence": 0.88,
+      "cumulative_gpp_deficit_g_c_m2": 49.78,
+      "carbon_loss_t_c_ha": 0.498,
+      "carbon_loss_ci_90_lower": 0.441,
+      "carbon_loss_ci_90_upper": 0.554,
+      "co2e_loss_t_ha": 1.824,
+      "co2e_loss_ci_90_lower": 1.617,
+      "co2e_loss_ci_90_upper": 2.031,
+      "estimated_yield_loss_pct": 5.14,
+      "data_provenance": {
+        "optical_source": "Sentinel-2 L2A (10-20m)",
+        "sar_source": "Sentinel-1 RTC (10m)",
+        "thermal_source": "MODIS/VIIRS LST (1km)",
+        "meteo_source": "ERA5-Land (0.1deg)",
+        "edaphic_source": "SoilGrids 250m"
+      }
+    },
+    {
+      "entry_id": "GASSL-LEDGER-000002",
+      "record_timestamp": "2026-09-15",
+      "testbed_id": "TB-02-IN-IGP",
+      "latitude": 30.875,
+      "longitude": 75.85,
+      "crop_type": "rice",
+      "event_id": "EVT-TB-02-2025",
+      "onset_date": "2025-07-11",
+      "peak_date": "2025-07-21",
+      "relief_date": "2025-07-22",
+      "recovery_date": "2025-07-28",
+      "duration_days": 12,
+      "peak_severity": 0.88,
+      "primary_attribution": "compound_heat_water",
+      "attribution_confidence": 0.88,
+      "cumulative_gpp_deficit_g_c_m2": 23.17,
+      "carbon_loss_t_c_ha": 0.232,
+      "carbon_loss_ci_90_lower": 0.204,
+      "carbon_loss_ci_90_upper": 0.259,
+      "co2e_loss_t_ha": 0.849,
+      "co2e_loss_ci_90_lower": 0.749,
+      "co2e_loss_ci_90_upper": 0.949,
+      "estimated_yield_loss_pct": 2.71,
+      "data_provenance": {
+        "optical_source": "Sentinel-2 L2A (10-20m)",
+        "sar_source": "Sentinel-1 RTC (10m)",
+        "thermal_source": "MODIS/VIIRS LST (1km)",
+        "meteo_source": "ERA5-Land (0.1deg)",
+        "edaphic_source": "SoilGrids 250m"
+      }
+    }
+  ]
+}

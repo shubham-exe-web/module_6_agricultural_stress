@@ -1,0 +1,37 @@
+# Earth One — Module 6 Agricultural Stress Intelligence
+# Testbed 5: Sub-Saharan Africa / Sahelian-East African Savanna (Nakuru / Rift Valley, Kenya)
+
+testbed_id: "TB-05-KE-EAST-AFRICA"
+name: "Rift Valley Mixed Agricultural Zone, Nakuru / Uasin Gishu, Kenya"
+country: "Kenya"
+iso_code: "KEN"
+climate_zone: "Cwb / BSh (Highland Subtropical & Semi-Arid Savanna)"
+dominant_crops:
+  - "Maize (Zea mays) - Long Rains"
+  - "Sorghum (Sorghum bicolor)"
+  - "Common Bean (Phaseolus vulgaris)"
+
+spatial_bounds:
+  min_lat: -0.35
+  max_lat: -0.20
+  min_lon: 35.95
+  max_lon: 36.10
+  centroid: [-0.275, 36.025]
+  area_approx_sq_km: 214.0
+
+eddy_covariance_sites:
+  - site_id: "KE-Rift-1"
+    name: "Nakuru Highland Agroforestry Site"
+    lat: -0.272
+    lon: 36.028
+
+typical_crop_calendar:
+  planting_sos_doy: 80   # ~March 21 (Onset of Long Rains)
+  peak_lai_pos_doy: 175  # ~June 24
+  harvest_eos_doy: 260   # ~September 17
+
+field_structure:
+  parcel_size_typical_ha: 1.2   # Fragmented smallholder subsistence holdings (< 2 ha)
+  mechanization: "Low to Moderate"
+  irrigation_type: "Strictly rainfed (highly vulnerable to monsoon delay)"
+  soil_type: "Volcanic Andosols / Nitisols"

@@ -1,0 +1,44 @@
+# Earth One — Module 6 Agricultural Stress Intelligence
+# Testbed 1: US Midwest / High Plains (Mead / Saunders County, Nebraska)
+
+testbed_id: "TB-01-US-MIDWEST"
+name: "Mead Agricultural Research Station & Saunders County, Nebraska"
+country: "USA"
+iso_code: "USA"
+climate_zone: "Dfa (Humid Continental, Hot Summer)"
+dominant_crops:
+  - "Maize (Zea mays)"
+  - "Soybean (Glycine max)"
+  - "Winter Wheat (Triticum aestivum)"
+
+spatial_bounds:
+  min_lat: 41.10
+  max_lat: 41.25
+  min_lon: -96.55
+  max_lon: -96.40
+  centroid: [41.175, -96.475]
+  area_approx_sq_km: 210.0
+
+eddy_covariance_sites:
+  - site_id: "US-Ne1"
+    name: "Mead - irrigated continuous maize"
+    lat: 41.16506
+    lon: -96.47664
+  - site_id: "US-Ne2"
+    name: "Mead - irrigated maize-soybean rotation"
+    lat: 41.16487
+    lon: -96.47009
+  - site_id: "US-Ne3"
+    name: "Mead - rainfed maize-soybean rotation"
+    lat: 41.17986
+    lon: -96.43965
+
+typical_crop_calendar:
+  planting_sos_doy: 120  # ~April 30
+  peak_lai_pos_doy: 200  # ~July 19
+  harvest_eos_doy: 285   # ~October 12
+
+field_structure:
+  parcel_size_typical_ha: 65.0  # Quarter-section center pivots & rainfed parcels
+  mechanization: "High"
+  irrigation_type: "Center-pivot / Rainfed"

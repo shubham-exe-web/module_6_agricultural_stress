@@ -1,0 +1,37 @@
+# Earth One — Module 6 Agricultural Stress Intelligence
+# Testbed 3: Brazilian Cerrado / Mato Grosso (Sorriso / Sinop)
+
+testbed_id: "TB-03-BR-CERRADO"
+name: "Sorriso / Sinop Agricultural Core, Mato Grosso, Brazil"
+country: "Brazil"
+iso_code: "BRA"
+climate_zone: "Aw (Tropical Wet & Dry / Savanna)"
+dominant_crops:
+  - "Soybean (Glycine max) - Safra"
+  - "Maize (Zea mays) - Safrinha"
+  - "Cotton (Gossypium hirsutum)"
+
+spatial_bounds:
+  min_lat: -12.60
+  max_lat: -12.45
+  min_lon: -55.80
+  max_lon: -55.65
+  centroid: [-12.525, -55.725]
+  area_approx_sq_km: 215.0
+
+eddy_covariance_sites:
+  - site_id: "BR-Cerrado-1"
+    name: "Tanguro Experimental Farm / Mato Grosso"
+    lat: -12.528
+    lon: -55.721
+
+typical_crop_calendar:
+  planting_sos_doy: 290  # ~October 17 (Safra Soybean)
+  peak_lai_pos_doy: 360  # ~December 26
+  harvest_eos_doy: 60    # ~March 1 (Transition to Safrinha Maize)
+
+field_structure:
+  parcel_size_typical_ha: 150.0  # Ultra-large broadacre commercial fields
+  mechanization: "Very High"
+  irrigation_type: "Rainfed with emerging supplementary center-pivot"
+  soil_type: "Deep Oxisols / Ferralsols (high infiltration, low nutrient holding)"

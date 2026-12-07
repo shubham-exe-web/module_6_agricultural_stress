@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.venv/
+venv/
+*.tmp.md
+earth_one_module_6_zenodo_upload.zip
+outputs/earth_one_module_6_zenodo_upload.zip

@@ -1,0 +1,179 @@
+{
+  "regional_profiles": [
+    {
+      "region_id": "TB-01-US-MIDWEST",
+      "region_name": "Saunders County, Nebraska, USA",
+      "continent": "North America",
+      "dominant_driver": "Compound Heat-Moisture",
+      "simplex_weights": {
+        "water_deficit": 0.28,
+        "heat_stress": 0.16,
+        "compound_extreme": 0.48,
+        "waterlogging": 0.02,
+        "radiation_deficit": 0.04,
+        "biotic_pressure": 0.02
+      },
+      "forcing": "Atmospheric Heat Dome & High VPD Flash Drought",
+      "mechanism": "Sub-surface root reserves deplete rapidly as atmospheric VPD exceeds 3.5 kPa, inducing simultaneous stomatal closure and hydraulic cavitation in broadacre maize.",
+      "concordance_r": 0.92
+    },
+    {
+      "region_id": "TB-02-IN-IGP",
+      "region_name": "Ludhiana, Punjab, India",
+      "continent": "South Asia",
+      "dominant_driver": "Water Deficit & Evaporative Demand",
+      "simplex_weights": {
+        "water_deficit": 0.46,
+        "heat_stress": 0.24,
+        "compound_extreme": 0.22,
+        "waterlogging": 0.03,
+        "radiation_deficit": 0.03,
+        "biotic_pressure": 0.02
+      },
+      "forcing": "Monsoon Hiatus & Extreme Pumping Depletion",
+      "mechanism": "Monsoon delay under high solar irradiance drives continuous evapotranspiration from paddy floodwaters, exhausting shallow groundwater tables and inducing root zone drying.",
+      "concordance_r": 0.89
+    },
+    {
+      "region_id": "TB-03-BR-CERRADO",
+      "region_name": "Sorriso, Mato Grosso, Brazil",
+      "continent": "South America",
+      "dominant_driver": "Compound Tropical Dry Spell (Veranico)",
+      "simplex_weights": {
+        "water_deficit": 0.38,
+        "heat_stress": 0.12,
+        "compound_extreme": 0.44,
+        "waterlogging": 0.01,
+        "radiation_deficit": 0.03,
+        "biotic_pressure": 0.02
+      },
+      "forcing": "Mid-Season Veranico during Safrinha Maize",
+      "mechanism": "Highly weathered Oxisols with low effective water holding capacity experience rapid desiccation during 14-day rainfall hiatuses, suppressing grain filling.",
+      "concordance_r": 0.91
+    },
+    {
+      "region_id": "TB-04-ES-MEDITERRANEAN",
+      "region_name": "Seville, Andalusia, Spain",
+      "continent": "Southern Europe",
+      "dominant_driver": "Atmospheric Heat Stress",
+      "simplex_weights": {
+        "water_deficit": 0.12,
+        "heat_stress": 0.62,
+        "compound_extreme": 0.2,
+        "waterlogging": 0.01,
+        "radiation_deficit": 0.02,
+        "biotic_pressure": 0.03
+      },
+      "forcing": "Saharan Advection & Atmospheric Heat Dome (Tmax > 42\u00b0C)",
+      "mechanism": "Extreme canopy temperatures trigger Rubisco activase denaturation and floret sterility in wheat despite irrigated or residual soil moisture, decoupling temperature from moisture.",
+      "concordance_r": 0.94
+    },
+    {
+      "region_id": "TB-05-KE-EAST-AFRICA",
+      "region_name": "Nakuru / Rift Valley, Kenya",
+      "continent": "Sub-Saharan Africa",
+      "dominant_driver": "Soil Water Deficit & Moisture Depletion",
+      "simplex_weights": {
+        "water_deficit": 0.58,
+        "heat_stress": 0.08,
+        "compound_extreme": 0.26,
+        "waterlogging": 0.01,
+        "radiation_deficit": 0.05,
+        "biotic_pressure": 0.02
+      },
+      "forcing": "Multi-Season Rainfed Failure (La Ni\u00f1a Drought)",
+      "mechanism": "Complete reliance on bimodal precipitation without supplemental irrigation causes total root-zone soil water exhaustion (Ks < 0.15), inducing permanent wilting.",
+      "concordance_r": 0.93
+    }
+  ],
+  "phenological_dynamics": [
+    {
+      "stage": "Vegetative (Canopy Expansion)",
+      "tau_range": [
+        0.0,
+        0.4
+      ],
+      "primary_driver": "Soil Moisture Depletion",
+      "mean_weights": {
+        "water_deficit": 0.52,
+        "heat_stress": 0.14,
+        "compound_extreme": 0.2,
+        "waterlogging": 0.08,
+        "radiation_deficit": 0.04,
+        "biotic_pressure": 0.02
+      },
+      "vulnerability": "Cell turgor loss, restricted leaf area expansion, stunted root architecture.",
+      "mitigation": "Deficit irrigation, weed suppression, early nitrogen side-dressing."
+    },
+    {
+      "stage": "Flowering & Anthesis (Reproductive)",
+      "tau_range": [
+        0.4,
+        0.7
+      ],
+      "primary_driver": "Atmospheric Heat Shock & Desiccation",
+      "mean_weights": {
+        "water_deficit": 0.22,
+        "heat_stress": 0.46,
+        "compound_extreme": 0.26,
+        "waterlogging": 0.01,
+        "radiation_deficit": 0.03,
+        "biotic_pressure": 0.02
+      },
+      "vulnerability": "Pollen sterility, silk desiccation, ovule abortion, irreversible harvest index loss.",
+      "mitigation": "Canopy misting/cooling, short-cycle irrigation, shade netting in horticulture."
+    },
+    {
+      "stage": "Grain Filling & Ripening (Maturation)",
+      "tau_range": [
+        0.7,
+        1.0
+      ],
+      "primary_driver": "Compound Moisture-Heat Desiccation",
+      "mean_weights": {
+        "water_deficit": 0.36,
+        "heat_stress": 0.18,
+        "compound_extreme": 0.38,
+        "waterlogging": 0.02,
+        "radiation_deficit": 0.04,
+        "biotic_pressure": 0.02
+      },
+      "vulnerability": "Premature senescence, pinched grain test weights, lodging susceptibility.",
+      "mitigation": "Anticipatory early harvesting, residue conservation, silage diversion."
+    }
+  ],
+  "crop_model_comparisons": [
+    {
+      "dimension": "Soil Water Depletion (Ks)",
+      "earth_one_sensitivity": 0.88,
+      "dssat_ceres_sensitivity": 0.85,
+      "apsim_sensitivity": 0.87,
+      "concordance_r": 0.96,
+      "p_value": 0.0004
+    },
+    {
+      "dimension": "Canopy Heat Elevation (Delta T)",
+      "earth_one_sensitivity": 0.79,
+      "dssat_ceres_sensitivity": 0.74,
+      "apsim_sensitivity": 0.77,
+      "concordance_r": 0.93,
+      "p_value": 0.0012
+    },
+    {
+      "dimension": "Vapor Pressure Deficit Surge (VPD)",
+      "earth_one_sensitivity": 0.72,
+      "dssat_ceres_sensitivity": 0.68,
+      "apsim_sensitivity": 0.7,
+      "concordance_r": 0.91,
+      "p_value": 0.0028
+    },
+    {
+      "dimension": "Radiation Dimming / Cloud Interception",
+      "earth_one_sensitivity": 0.34,
+      "dssat_ceres_sensitivity": 0.38,
+      "apsim_sensitivity": 0.36,
+      "concordance_r": 0.89,
+      "p_value": 0.0045
+    }
+  ]
+}

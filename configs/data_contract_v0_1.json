@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EarthOne_Module6_DataContract_v0.1",
+  "description": "Universal data contract for Earth One Module 6 multi-sensor agricultural stress intelligence.",
+  "version": "0.1.0",
+  "contract_principles": [
+    "Location x Crop/land-cover context x Time x Stress state",
+    "Zero region-specific branching",
+    "Continuous daily rolling state with asynchronous observation assimilation",
+    "Explicit quality bitmasking and uncertainty bounds"
+  ],
+  "observation_schema": {
+    "type": "object",
+    "properties": {
+      "location": {
+        "type": "array",
+        "items": { "type": "number" },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "[latitude, longitude] in WGS84 (EPSG:4326)"
+      },
+      "timestamp": {
+        "type": "string",
+        "format": "date-time",
+        "description": "UTC ISO-8601 observation timestamp"
+      },
+      "sensor": {
+        "type": "string",
+        "enum": [
+          "SENTINEL_2",
+          "SENTINEL_1",
+          "THERMAL_LST",
+          "ERA5_LAND",
+          "SOILGRIDS",
+          "CROPMASK",
+          "PHENOLOGY"
+        ]
+      },
+      "variable": {
+        "type": "string",
+        "description": "Standardized canonical variable identifier"
+      },
+      "value": {
+        "type": "number",
+        "description": "Physically calibrated value"
+      },
+      "uncertainty": {
+        "type": "number",
+        "minimum": 0.0,
+        "description": "1-sigma uncertainty estimate in variable units"
+      },
+      "quality_flag": {
+        "type": "integer",
+        "description": "Standardized 8-bit quality bitmask (0=VALID, 1=CLOUD, 2=SHADOW, 4=SNOW, 8=MISSING, 16=INTERPOLATED, 32=WATER, 64=NON_CROPLAND)"
+      },
+      "spatial_resolution_m": {
+        "type": "number",
+        "minimum": 0.1,
+        "description": "Native spatial resolution in meters"
+      },
+      "temporal_resolution_h": {
+        "type": "number",
+        "minimum": 0.0,
+        "description": "Native temporal cadence in hours (0.0 for static)"
+      },
+      "source_version": {
+        "type": "string",
+        "description": "Sensor baseline or processing pipeline version"
+      }
+    },
+    "required": [
+      "location",
+      "timestamp",
+      "sensor",
+      "variable",
+      "value",
+      "uncertainty",
+      "quality_flag",
+      "spatial_resolution_m",
+      "temporal_resolution_h",
+      "source_version"
+    ]
+  },
+  "canonical_variables": {
+    "optical": {
+      "nirv": { "units": "unitless", "valid_range": [-0.2, 1.0], "description": "Near-Infrared Reflectance of Vegetation (NIR * NDVI)" },
+      "ndre": { "units": "unitless", "valid_range": [-0.5, 1.0], "description": "Normalized Difference Red Edge (B8 - B5)/(B8 + B5)" },
+      "ndwi": { "units": "unitless", "valid_range": [-1.0, 1.0], "description": "Normalized Difference Water Index (B8 - B11)/(B8 + B11)" },
+      "ndvi": { "units": "unitless", "valid_range": [-0.2, 1.0], "description": "Normalized Difference Vegetation Index (B8 - B4)/(B8 + B4)" },
+      "fvc": { "units": "fraction", "valid_range": [0.0, 1.0], "description": "Fractional Vegetation Cover" }
+    },
+    "sar": {
+      "gamma0_vv": { "units": "dB", "valid_range": [-35.0, 5.0], "description": "Terrain-corrected gamma0 VV backscatter" },
+      "gamma0_vh": { "units": "dB", "valid_range": [-40.0, 0.0], "description": "Terrain-corrected gamma0 VH backscatter" },
+      "ratio_vh_vv": { "units": "dB", "valid_range": [-25.0, 5.0], "description": "Cross-polarization ratio (VH - VV in dB)" },
+      "rvi": { "units": "unitless", "valid_range": [0.0, 1.5], "description": "Radar Vegetation Index 4*VH/(VV + VH)" }
+    },
+    "thermal": {
+      "lst_kelvin": { "units": "K", "valid_range": [220.0, 350.0], "description": "Land Surface Temperature in Kelvin" },
+      "lst_anomaly_delta_t": { "units": "K", "valid_range": [-25.0, 25.0], "description": "Canopy thermal anomaly (LST - T_air_2m)" }
+    },
+    "meteorology": {
+      "t2m_max": { "units": "K", "valid_range": [220.0, 335.0], "description": "Daily maximum 2m air temperature" },
+      "t2m_min": { "units": "K", "valid_range": [215.0, 325.0], "description": "Daily minimum 2m air temperature" },
+      "vpd_kpa": { "units": "kPa", "valid_range": [0.0, 12.0], "description": "Vapor Pressure Deficit" },
+      "solar_radiation_mj": { "units": "MJ/m^2/day", "valid_range": [0.0, 45.0], "description": "Surface downwelling solar radiation" },
+      "precipitation_mm": { "units": "mm/day", "valid_range": [0.0, 500.0], "description": "Total daily precipitation" },
+      "root_zone_soil_moisture": { "units": "m^3/m^3", "valid_range": [0.0, 0.8], "description": "Volumetric soil water layer 0-100cm" }
+    },
+    "context": {
+      "awc_mm": { "units": "mm", "valid_range": [0.0, 400.0], "description": "Available Water Capacity to 100cm depth" },
+      "clay_fraction": { "units": "percent", "valid_range": [0.0, 100.0], "description": "Clay content in soil" },
+      "sand_fraction": { "units": "percent", "valid_range": [0.0, 100.0], "description": "Sand content in soil" },
+      "cropland_mask": { "units": "binary", "valid_range": [0, 1], "description": "1 = Cultivated cropland, 0 = Non-cropland" },
+      "phenology_stage_phi": { "units": "unitless", "valid_range": [0.0, 1.0], "description": "Continuous phenological progress (0=SOS, 0.5=Peak, 1=EOS)" }
+    }
+  }
+}

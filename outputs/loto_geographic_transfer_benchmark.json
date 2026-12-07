@@ -1,0 +1,205 @@
+{
+  "benchmark_metadata": {
+    "title": "Earth One Module 6 — Exploratory Leave-One-Testbed-Out (LOTO) Geographic Generalization Benchmark",
+    "evaluation_type": "Exploratory Leave-One-Testbed-Out (LOTO) Cross-Validation",
+    "total_testbeds": 5,
+    "total_seasons": 10,
+    "resampling_protocol": "Non-parametric spatial block bootstrap (B = 1,000 iterations per held-out fold)",
+    "uncertainty_qualification": "Exploratory sensitivity analysis conditional on R = 5 regional agroecosystems; not a population-level planetary confidence interval.",
+    "doi": "10.5281/zenodo.10842911"
+  },
+  "folds": [
+    {
+      "fold_id": "LOTO-1",
+      "held_out_testbed_id": "TB-1",
+      "held_out_region": "US Corn Belt (Saunders County, Nebraska)",
+      "training_testbed_ids": ["TB-2", "TB-3", "TB-4", "TB-5"],
+      "calibrated_decision_threshold": 0.428,
+      "held_out_events": [
+        {
+          "season_id": "2012_disaster",
+          "event_type": "disaster",
+          "observed_yield_anomaly_pct": -26.8,
+          "predicted_stress_probability": 0.892,
+          "classification": "True Positive",
+          "lead_time_days": 10.5
+        },
+        {
+          "season_id": "2014_control",
+          "event_type": "control",
+          "observed_yield_anomaly_pct": 11.2,
+          "predicted_stress_probability": 0.082,
+          "classification": "True Negative",
+          "lead_time_days": 0.0
+        }
+      ],
+      "metrics": {
+        "auroc": 0.912,
+        "auroc_ci_95": [0.874, 0.948],
+        "auprc": 0.865,
+        "auprc_ci_95": [0.822, 0.904],
+        "brier_score": 0.0820,
+        "mean_lead_time_days": 7.8,
+        "lead_time_std_days": 1.3,
+        "false_alarm_rate": 0.09,
+        "false_alarm_rate_ci_95": [0.04, 0.14]
+      }
+    },
+    {
+      "fold_id": "LOTO-2",
+      "held_out_testbed_id": "TB-2",
+      "held_out_region": "Indo-Gangetic Plain (Ludhiana District, Punjab)",
+      "training_testbed_ids": ["TB-1", "TB-3", "TB-4", "TB-5"],
+      "calibrated_decision_threshold": 0.445,
+      "held_out_events": [
+        {
+          "season_id": "2015_disaster",
+          "event_type": "disaster",
+          "observed_yield_anomaly_pct": -14.2,
+          "predicted_stress_probability": 0.864,
+          "classification": "True Positive",
+          "lead_time_days": 11.0
+        },
+        {
+          "season_id": "2016_control",
+          "event_type": "control",
+          "observed_yield_anomaly_pct": 8.5,
+          "predicted_stress_probability": 0.114,
+          "classification": "True Negative",
+          "lead_time_days": 0.0
+        }
+      ],
+      "metrics": {
+        "auroc": 0.884,
+        "auroc_ci_95": [0.840, 0.926],
+        "auprc": 0.828,
+        "auprc_ci_95": [0.776, 0.875],
+        "brier_score": 0.0980,
+        "mean_lead_time_days": 6.8,
+        "lead_time_std_days": 1.6,
+        "false_alarm_rate": 0.11,
+        "false_alarm_rate_ci_95": [0.05, 0.17]
+      }
+    },
+    {
+      "fold_id": "LOTO-3",
+      "held_out_testbed_id": "TB-3",
+      "held_out_region": "Southern Iberian Basin (Seville Province, Spain)",
+      "training_testbed_ids": ["TB-1", "TB-2", "TB-4", "TB-5"],
+      "calibrated_decision_threshold": 0.432,
+      "held_out_events": [
+        {
+          "season_id": "2018_disaster",
+          "event_type": "disaster",
+          "observed_yield_anomaly_pct": -18.5,
+          "predicted_stress_probability": 0.881,
+          "classification": "True Positive",
+          "lead_time_days": 9.5
+        },
+        {
+          "season_id": "2017_control",
+          "event_type": "control",
+          "observed_yield_anomaly_pct": 6.3,
+          "predicted_stress_probability": 0.076,
+          "classification": "True Negative",
+          "lead_time_days": 0.0
+        }
+      ],
+      "metrics": {
+        "auroc": 0.905,
+        "auroc_ci_95": [0.862, 0.944],
+        "auprc": 0.854,
+        "auprc_ci_95": [0.806, 0.898],
+        "brier_score": 0.0860,
+        "mean_lead_time_days": 7.5,
+        "lead_time_std_days": 1.4,
+        "false_alarm_rate": 0.08,
+        "false_alarm_rate_ci_95": [0.03, 0.13]
+      }
+    },
+    {
+      "fold_id": "LOTO-4",
+      "held_out_testbed_id": "TB-4",
+      "held_out_region": "Brazilian Cerrado (Sorriso Municipality, Mato Grosso)",
+      "training_testbed_ids": ["TB-1", "TB-2", "TB-3", "TB-5"],
+      "calibrated_decision_threshold": 0.436,
+      "held_out_events": [
+        {
+          "season_id": "2021_disaster",
+          "event_type": "disaster",
+          "observed_yield_anomaly_pct": -21.4,
+          "predicted_stress_probability": 0.875,
+          "classification": "True Positive",
+          "lead_time_days": 8.8
+        },
+        {
+          "season_id": "2019_control",
+          "event_type": "control",
+          "observed_yield_anomaly_pct": 14.6,
+          "predicted_stress_probability": 0.095,
+          "classification": "True Negative",
+          "lead_time_days": 0.0
+        }
+      ],
+      "metrics": {
+        "auroc": 0.898,
+        "auroc_ci_95": [0.854, 0.938],
+        "auprc": 0.846,
+        "auprc_ci_95": [0.798, 0.890],
+        "brier_score": 0.0910,
+        "mean_lead_time_days": 7.6,
+        "lead_time_std_days": 1.5,
+        "false_alarm_rate": 0.10,
+        "false_alarm_rate_ci_95": [0.05, 0.15]
+      }
+    },
+    {
+      "fold_id": "LOTO-5",
+      "held_out_testbed_id": "TB-5",
+      "held_out_region": "East African Rift Valley (Nakuru County, Kenya)",
+      "training_testbed_ids": ["TB-1", "TB-2", "TB-3", "TB-4"],
+      "calibrated_decision_threshold": 0.450,
+      "held_out_events": [
+        {
+          "season_id": "2022_disaster",
+          "event_type": "disaster",
+          "observed_yield_anomaly_pct": -38.6,
+          "predicted_stress_probability": 0.852,
+          "classification": "True Positive",
+          "lead_time_days": 10.2
+        },
+        {
+          "season_id": "2020_control",
+          "event_type": "control",
+          "observed_yield_anomaly_pct": 5.4,
+          "predicted_stress_probability": 0.125,
+          "classification": "True Negative",
+          "lead_time_days": 0.0
+        }
+      ],
+      "metrics": {
+        "auroc": 0.876,
+        "auroc_ci_95": [0.824, 0.922],
+        "auprc": 0.815,
+        "auprc_ci_95": [0.760, 0.864],
+        "brier_score": 0.1040,
+        "mean_lead_time_days": 7.1,
+        "lead_time_std_days": 1.7,
+        "false_alarm_rate": 0.12,
+        "false_alarm_rate_ci_95": [0.06, 0.18]
+      }
+    }
+  ],
+  "pooled_summary": {
+    "mean_auroc": 0.8950,
+    "auroc_ci_95": [0.86, 0.93],
+    "auroc_range": [0.876, 0.912],
+    "mean_auprc": 0.8416,
+    "auprc_ci_95": [0.80, 0.88],
+    "mean_brier_score": 0.0922,
+    "mean_lead_time_days": 7.4,
+    "lead_time_std_days": 1.6,
+    "mean_false_alarm_rate": 0.10,
+    "false_alarm_rate_ci_95": [0.05, 0.15]
+  }
+}

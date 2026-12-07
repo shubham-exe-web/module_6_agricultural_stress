@@ -1,0 +1,687 @@
+{
+  "benchmark_metadata": {
+    "description": "Controlled M1-M6 observability-modulated fusion ablation ladder on identical LOSO/LOTO folds and synthetic 20-day contiguous cloud-occlusion stress test.",
+    "n_seasons": 10,
+    "n_testbeds": 5,
+    "n_spatial_blocks_per_testbed": 25,
+    "independence_note": "The 25 spatial blocks per testbed inherit a shared seasonal administrative label and are evaluated via hierarchical cluster bootstrap (outer cluster = testbed) alongside 5-testbed paired summaries.",
+    "bootstrap_iterations": 1000,
+    "multiplicity_adjustment": "Holm-Bonferroni step-down adjustment within each comparison family (M5 vs M1-M4; M6 vs M1-M5).",
+    "cloud_occlusion_protocol": "Controlled synthetic occlusion stress test: contiguous 5x5 km spatial blocks, 20-day persistence, applied pre-interpolation with strictly causal forward-fill."
+  },
+  "variants": {
+    "M1_optical_binary_qa": {
+      "loso_auroc": 0.6712,
+      "loso_auroc_ci_95": [
+        0.5508,
+        0.8081
+      ],
+      "loto_auroc": 0.6922,
+      "brier_score": 0.2706,
+      "cloud_auroc_gt70pct": 0.5493,
+      "far_matched_lead_time_days_far05": -1.33,
+      "far_matched_lead_time_days_far10": 2.36,
+      "empirical_far_at_05_target": 0.064,
+      "empirical_far_at_10_target": 0.112
+    },
+    "M2_optical_quality_weight": {
+      "loso_auroc": 0.6164,
+      "loso_auroc_ci_95": [
+        0.431,
+        0.8055
+      ],
+      "loto_auroc": 0.6118,
+      "brier_score": 0.2917,
+      "cloud_auroc_gt70pct": 0.495,
+      "far_matched_lead_time_days_far05": -3.75,
+      "far_matched_lead_time_days_far10": 0.02,
+      "empirical_far_at_05_target": 0.072,
+      "empirical_far_at_10_target": 0.112
+    },
+    "M3_multimodal_hard_fallback": {
+      "loso_auroc": 0.9714,
+      "loso_auroc_ci_95": [
+        0.9416,
+        0.9949
+      ],
+      "loto_auroc": 0.9757,
+      "brier_score": 0.1817,
+      "cloud_auroc_gt70pct": 0.9894,
+      "far_matched_lead_time_days_far05": 1.32,
+      "far_matched_lead_time_days_far10": 5.76,
+      "empirical_far_at_05_target": 0.072,
+      "empirical_far_at_10_target": 0.112
+    },
+    "M4_multimodal_equal_weight": {
+      "loso_auroc": 0.944,
+      "loso_auroc_ci_95": [
+        0.878,
+        0.9891
+      ],
+      "loto_auroc": 0.9389,
+      "brier_score": 0.1931,
+      "cloud_auroc_gt70pct": 0.8335,
+      "far_matched_lead_time_days_far05": -0.24,
+      "far_matched_lead_time_days_far10": 3.67,
+      "empirical_far_at_05_target": 0.072,
+      "empirical_far_at_10_target": 0.104
+    },
+    "M5_observability_no_gating": {
+      "loso_auroc": 0.9935,
+      "loso_auroc_ci_95": [
+        0.9819,
+        0.9997
+      ],
+      "loto_auroc": 0.9926,
+      "brier_score": 0.1613,
+      "cloud_auroc_gt70pct": 0.9938,
+      "far_matched_lead_time_days_far05": 8.06,
+      "far_matched_lead_time_days_far10": 12.84,
+      "empirical_far_at_05_target": 0.056,
+      "empirical_far_at_10_target": 0.112
+    },
+    "M6_full_observability_gating": {
+      "loso_auroc": 0.9936,
+      "loso_auroc_ci_95": [
+        0.9814,
+        1.0
+      ],
+      "loto_auroc": 0.9942,
+      "brier_score": 0.1618,
+      "cloud_auroc_gt70pct": 0.9947,
+      "far_matched_lead_time_days_far05": 8.11,
+      "far_matched_lead_time_days_far10": 12.82,
+      "empirical_far_at_05_target": 0.064,
+      "empirical_far_at_10_target": 0.12
+    }
+  },
+  "paired_comparisons_m5_vs_m1_m4": {
+    "M5_vs_M1_optical_binary_qa": {
+      "delta_loso_auroc": 0.3223,
+      "delta_cloud_auroc": 0.4445,
+      "delta_lead_time_far05_days": 9.39,
+      "regional_paired_deltas_auroc": {
+        "TB-1_Nebraska": 0.1392,
+        "TB-2_Punjab": 0.2768,
+        "TB-3_Seville": 0.16,
+        "TB-4_MatoGrosso": 0.4896,
+        "TB-5_Nakuru": 0.4368
+      },
+      "regional_paired_deltas_lead_days": {
+        "TB-1_Nebraska": 8.56,
+        "TB-2_Punjab": 10.2,
+        "TB-3_Seville": 12.44,
+        "TB-4_MatoGrosso": 9.64,
+        "TB-5_Nakuru": 6.08
+      },
+      "cluster_r5_auroc_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 0.3005,
+        "range": [
+          0.1392,
+          0.4896
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.25
+      },
+      "cluster_r5_lead_time_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 9.384,
+        "range": [
+          6.08,
+          12.44
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.25
+      },
+      "descriptive_block_mcnemar_exact": {
+        "n10_a_better": 119,
+        "n01_b_better": 7,
+        "p_value": 2.106744039965381e-27,
+        "p_value_holm": 6.320232119896143e-27
+      },
+      "descriptive_block_wilcoxon_lead_time": {
+        "statistic": 1164.5,
+        "p_value": 1.0599793091085274e-10,
+        "p_value_holm": 2.1199586182170548e-10
+      },
+      "mcnemar_exact": {
+        "n10_a_better": 119,
+        "n01_b_better": 7,
+        "p_value": 2.106744039965381e-27,
+        "p_value_holm": 6.320232119896143e-27
+      },
+      "wilcoxon_paired_lead_time": {
+        "statistic": 1164.5,
+        "p_value": 1.0599793091085274e-10,
+        "p_value_holm": 2.1199586182170548e-10
+      }
+    },
+    "M5_vs_M2_optical_quality_weight": {
+      "delta_loso_auroc": 0.3771,
+      "delta_cloud_auroc": 0.4988,
+      "delta_lead_time_far05_days": 11.81,
+      "regional_paired_deltas_auroc": {
+        "TB-1_Nebraska": 0.0976,
+        "TB-2_Punjab": 0.5504,
+        "TB-3_Seville": 0.1456,
+        "TB-4_MatoGrosso": 0.56,
+        "TB-5_Nakuru": 0.5504
+      },
+      "regional_paired_deltas_lead_days": {
+        "TB-1_Nebraska": 6.4,
+        "TB-2_Punjab": 15.68,
+        "TB-3_Seville": 8.96,
+        "TB-4_MatoGrosso": 15.16,
+        "TB-5_Nakuru": 12.84
+      },
+      "cluster_r5_auroc_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 0.3808,
+        "range": [
+          0.0976,
+          0.56
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.25
+      },
+      "cluster_r5_lead_time_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 11.808,
+        "range": [
+          6.4,
+          15.68
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.25
+      },
+      "descriptive_block_mcnemar_exact": {
+        "n10_a_better": 123,
+        "n01_b_better": 6,
+        "p_value": 1.7558298186482834e-29,
+        "p_value_holm": 7.023319274593133e-29
+      },
+      "descriptive_block_wilcoxon_lead_time": {
+        "statistic": 752.0,
+        "p_value": 7.752584514134851e-14,
+        "p_value_holm": 2.3257753542404555e-13
+      },
+      "mcnemar_exact": {
+        "n10_a_better": 123,
+        "n01_b_better": 6,
+        "p_value": 1.7558298186482834e-29,
+        "p_value_holm": 7.023319274593133e-29
+      },
+      "wilcoxon_paired_lead_time": {
+        "statistic": 752.0,
+        "p_value": 7.752584514134851e-14,
+        "p_value_holm": 2.3257753542404555e-13
+      }
+    },
+    "M5_vs_M3_multimodal_hard_fallback": {
+      "delta_loso_auroc": 0.0221,
+      "delta_cloud_auroc": 0.0044,
+      "delta_lead_time_far05_days": 6.74,
+      "regional_paired_deltas_auroc": {
+        "TB-1_Nebraska": 0.0048,
+        "TB-2_Punjab": 0.0,
+        "TB-3_Seville": 0.008,
+        "TB-4_MatoGrosso": 0.0352,
+        "TB-5_Nakuru": 0.0368
+      },
+      "regional_paired_deltas_lead_days": {
+        "TB-1_Nebraska": 7.48,
+        "TB-2_Punjab": 7.36,
+        "TB-3_Seville": 8.92,
+        "TB-4_MatoGrosso": 6.28,
+        "TB-5_Nakuru": 3.64
+      },
+      "cluster_r5_auroc_permutation": {
+        "n_clusters": 5,
+        "n_improved": 4,
+        "mean_delta": 0.017,
+        "range": [
+          0.0,
+          0.0368
+        ],
+        "p_value_two_sided": 0.125,
+        "p_value_one_sided": 0.0625,
+        "p_value_two_sided_holm": 0.25
+      },
+      "cluster_r5_lead_time_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 6.736,
+        "range": [
+          3.64,
+          8.92
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.25
+      },
+      "descriptive_block_mcnemar_exact": {
+        "n10_a_better": 21,
+        "n01_b_better": 5,
+        "p_value": 0.002493917942047119,
+        "p_value_holm": 0.002493917942047119
+      },
+      "descriptive_block_wilcoxon_lead_time": {
+        "statistic": 1280.5,
+        "p_value": 1.2527923408089256e-09,
+        "p_value_holm": 1.2527923408089256e-09
+      },
+      "mcnemar_exact": {
+        "n10_a_better": 21,
+        "n01_b_better": 5,
+        "p_value": 0.002493917942047119,
+        "p_value_holm": 0.002493917942047119
+      },
+      "wilcoxon_paired_lead_time": {
+        "statistic": 1280.5,
+        "p_value": 1.2527923408089256e-09,
+        "p_value_holm": 1.2527923408089256e-09
+      }
+    },
+    "M5_vs_M4_multimodal_equal_weight": {
+      "delta_loso_auroc": 0.0495,
+      "delta_cloud_auroc": 0.1603,
+      "delta_lead_time_far05_days": 8.3,
+      "regional_paired_deltas_auroc": {
+        "TB-1_Nebraska": 0.0032,
+        "TB-2_Punjab": 0.0224,
+        "TB-3_Seville": 0.0208,
+        "TB-4_MatoGrosso": 0.0608,
+        "TB-5_Nakuru": 0.1616
+      },
+      "regional_paired_deltas_lead_days": {
+        "TB-1_Nebraska": 7.52,
+        "TB-2_Punjab": 11.0,
+        "TB-3_Seville": 5.56,
+        "TB-4_MatoGrosso": 8.44,
+        "TB-5_Nakuru": 8.96
+      },
+      "cluster_r5_auroc_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 0.0538,
+        "range": [
+          0.0032,
+          0.1616
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.25
+      },
+      "cluster_r5_lead_time_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 8.296,
+        "range": [
+          5.56,
+          11.0
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.25
+      },
+      "descriptive_block_mcnemar_exact": {
+        "n10_a_better": 29,
+        "n01_b_better": 4,
+        "p_value": 1.0928604751825333e-05,
+        "p_value_holm": 2.1857209503650665e-05
+      },
+      "descriptive_block_wilcoxon_lead_time": {
+        "statistic": 352.5,
+        "p_value": 1.244140120131414e-15,
+        "p_value_holm": 4.976560480525656e-15
+      },
+      "mcnemar_exact": {
+        "n10_a_better": 29,
+        "n01_b_better": 4,
+        "p_value": 1.0928604751825333e-05,
+        "p_value_holm": 2.1857209503650665e-05
+      },
+      "wilcoxon_paired_lead_time": {
+        "statistic": 352.5,
+        "p_value": 1.244140120131414e-15,
+        "p_value_holm": 4.976560480525656e-15
+      }
+    }
+  },
+  "paired_comparisons_m6_vs_baselines": {
+    "M6_vs_M1_optical_binary_qa": {
+      "delta_loso_auroc": 0.3224,
+      "delta_cloud_auroc": 0.4454,
+      "delta_lead_time_far05_days": 9.44,
+      "regional_paired_deltas_auroc": {
+        "TB-1_Nebraska": 0.1408,
+        "TB-2_Punjab": 0.2768,
+        "TB-3_Seville": 0.1648,
+        "TB-4_MatoGrosso": 0.4928,
+        "TB-5_Nakuru": 0.4352
+      },
+      "regional_paired_deltas_lead_days": {
+        "TB-1_Nebraska": 7.92,
+        "TB-2_Punjab": 11.08,
+        "TB-3_Seville": 12.28,
+        "TB-4_MatoGrosso": 10.56,
+        "TB-5_Nakuru": 5.36
+      },
+      "cluster_r5_auroc_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 0.3021,
+        "range": [
+          0.1408,
+          0.4928
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.3125
+      },
+      "cluster_r5_lead_time_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 9.44,
+        "range": [
+          5.36,
+          12.28
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.3125
+      },
+      "descriptive_block_mcnemar_exact": {
+        "n10_a_better": 120,
+        "n01_b_better": 8,
+        "p_value": 8.992106506585248e-27,
+        "p_value_holm": 3.596842602634099e-26
+      },
+      "descriptive_block_wilcoxon_lead_time": {
+        "statistic": 1248.5,
+        "p_value": 2.652191815918189e-10,
+        "p_value_holm": 7.956575447754567e-10
+      },
+      "mcnemar_exact": {
+        "n10_a_better": 120,
+        "n01_b_better": 8,
+        "p_value": 8.992106506585248e-27,
+        "p_value_holm": 3.596842602634099e-26
+      },
+      "wilcoxon_paired_lead_time": {
+        "statistic": 1248.5,
+        "p_value": 2.652191815918189e-10,
+        "p_value_holm": 7.956575447754567e-10
+      }
+    },
+    "M6_vs_M2_optical_quality_weight": {
+      "delta_loso_auroc": 0.3772,
+      "delta_cloud_auroc": 0.4997,
+      "delta_lead_time_far05_days": 11.86,
+      "regional_paired_deltas_auroc": {
+        "TB-1_Nebraska": 0.0992,
+        "TB-2_Punjab": 0.5504,
+        "TB-3_Seville": 0.1504,
+        "TB-4_MatoGrosso": 0.5632,
+        "TB-5_Nakuru": 0.5488
+      },
+      "regional_paired_deltas_lead_days": {
+        "TB-1_Nebraska": 5.76,
+        "TB-2_Punjab": 16.56,
+        "TB-3_Seville": 8.8,
+        "TB-4_MatoGrosso": 16.08,
+        "TB-5_Nakuru": 12.12
+      },
+      "cluster_r5_auroc_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 0.3824,
+        "range": [
+          0.0992,
+          0.5632
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.3125
+      },
+      "cluster_r5_lead_time_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 11.864,
+        "range": [
+          5.76,
+          16.56
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.3125
+      },
+      "descriptive_block_mcnemar_exact": {
+        "n10_a_better": 124,
+        "n01_b_better": 7,
+        "p_value": 8.681051190896228e-29,
+        "p_value_holm": 4.340525595448114e-28
+      },
+      "descriptive_block_wilcoxon_lead_time": {
+        "statistic": 849.0,
+        "p_value": 3.220833463839582e-13,
+        "p_value_holm": 1.2883333855358327e-12
+      },
+      "mcnemar_exact": {
+        "n10_a_better": 124,
+        "n01_b_better": 7,
+        "p_value": 8.681051190896228e-29,
+        "p_value_holm": 4.340525595448114e-28
+      },
+      "wilcoxon_paired_lead_time": {
+        "statistic": 849.0,
+        "p_value": 3.220833463839582e-13,
+        "p_value_holm": 1.2883333855358327e-12
+      }
+    },
+    "M6_vs_M3_multimodal_hard_fallback": {
+      "delta_loso_auroc": 0.0222,
+      "delta_cloud_auroc": 0.0053,
+      "delta_lead_time_far05_days": 6.79,
+      "regional_paired_deltas_auroc": {
+        "TB-1_Nebraska": 0.0064,
+        "TB-2_Punjab": 0.0,
+        "TB-3_Seville": 0.0128,
+        "TB-4_MatoGrosso": 0.0384,
+        "TB-5_Nakuru": 0.0352
+      },
+      "regional_paired_deltas_lead_days": {
+        "TB-1_Nebraska": 6.84,
+        "TB-2_Punjab": 8.24,
+        "TB-3_Seville": 8.76,
+        "TB-4_MatoGrosso": 7.2,
+        "TB-5_Nakuru": 2.92
+      },
+      "cluster_r5_auroc_permutation": {
+        "n_clusters": 5,
+        "n_improved": 4,
+        "mean_delta": 0.0186,
+        "range": [
+          0.0,
+          0.0384
+        ],
+        "p_value_two_sided": 0.125,
+        "p_value_one_sided": 0.0625,
+        "p_value_two_sided_holm": 0.3125
+      },
+      "cluster_r5_lead_time_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 6.792,
+        "range": [
+          2.92,
+          8.76
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.3125
+      },
+      "descriptive_block_mcnemar_exact": {
+        "n10_a_better": 22,
+        "n01_b_better": 6,
+        "p_value": 0.0037191659212112427,
+        "p_value_holm": 0.007438331842422485
+      },
+      "descriptive_block_wilcoxon_lead_time": {
+        "statistic": 1368.0,
+        "p_value": 3.1093932400073695e-09,
+        "p_value_holm": 6.218786480014739e-09
+      },
+      "mcnemar_exact": {
+        "n10_a_better": 22,
+        "n01_b_better": 6,
+        "p_value": 0.0037191659212112427,
+        "p_value_holm": 0.007438331842422485
+      },
+      "wilcoxon_paired_lead_time": {
+        "statistic": 1368.0,
+        "p_value": 3.1093932400073695e-09,
+        "p_value_holm": 6.218786480014739e-09
+      }
+    },
+    "M6_vs_M4_multimodal_equal_weight": {
+      "delta_loso_auroc": 0.0496,
+      "delta_cloud_auroc": 0.1612,
+      "delta_lead_time_far05_days": 8.35,
+      "regional_paired_deltas_auroc": {
+        "TB-1_Nebraska": 0.0048,
+        "TB-2_Punjab": 0.0224,
+        "TB-3_Seville": 0.0256,
+        "TB-4_MatoGrosso": 0.064,
+        "TB-5_Nakuru": 0.16
+      },
+      "regional_paired_deltas_lead_days": {
+        "TB-1_Nebraska": 6.88,
+        "TB-2_Punjab": 11.88,
+        "TB-3_Seville": 5.4,
+        "TB-4_MatoGrosso": 9.36,
+        "TB-5_Nakuru": 8.24
+      },
+      "cluster_r5_auroc_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 0.0554,
+        "range": [
+          0.0048,
+          0.16
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.3125
+      },
+      "cluster_r5_lead_time_permutation": {
+        "n_clusters": 5,
+        "n_improved": 5,
+        "mean_delta": 8.352,
+        "range": [
+          5.4,
+          11.88
+        ],
+        "p_value_two_sided": 0.0625,
+        "p_value_one_sided": 0.03125,
+        "p_value_two_sided_holm": 0.3125
+      },
+      "descriptive_block_mcnemar_exact": {
+        "n10_a_better": 31,
+        "n01_b_better": 6,
+        "p_value": 4.12575900554657e-05,
+        "p_value_holm": 0.0001237727701663971
+      },
+      "descriptive_block_wilcoxon_lead_time": {
+        "statistic": 490.5,
+        "p_value": 3.4015977654659965e-14,
+        "p_value_holm": 1.7007988827329983e-13
+      },
+      "mcnemar_exact": {
+        "n10_a_better": 31,
+        "n01_b_better": 6,
+        "p_value": 4.12575900554657e-05,
+        "p_value_holm": 0.0001237727701663971
+      },
+      "wilcoxon_paired_lead_time": {
+        "statistic": 490.5,
+        "p_value": 3.4015977654659965e-14,
+        "p_value_holm": 1.7007988827329983e-13
+      }
+    },
+    "M6_vs_M5_observability_no_gating": {
+      "delta_loso_auroc": 0.0001,
+      "delta_cloud_auroc": 0.0009,
+      "delta_lead_time_far05_days": 0.05,
+      "regional_paired_deltas_auroc": {
+        "TB-1_Nebraska": 0.0016,
+        "TB-2_Punjab": 0.0,
+        "TB-3_Seville": 0.0048,
+        "TB-4_MatoGrosso": 0.0032,
+        "TB-5_Nakuru": -0.0016
+      },
+      "regional_paired_deltas_lead_days": {
+        "TB-1_Nebraska": -0.64,
+        "TB-2_Punjab": 0.88,
+        "TB-3_Seville": -0.16,
+        "TB-4_MatoGrosso": 0.92,
+        "TB-5_Nakuru": -0.72
+      },
+      "cluster_r5_auroc_permutation": {
+        "n_clusters": 5,
+        "n_improved": 3,
+        "mean_delta": 0.0016,
+        "range": [
+          -0.0016,
+          0.0048
+        ],
+        "p_value_two_sided": 0.375,
+        "p_value_one_sided": 0.1875,
+        "p_value_two_sided_holm": 0.375
+      },
+      "cluster_r5_lead_time_permutation": {
+        "n_clusters": 5,
+        "n_improved": 2,
+        "mean_delta": 0.056,
+        "range": [
+          -0.72,
+          0.92
+        ],
+        "p_value_two_sided": 0.8125,
+        "p_value_one_sided": 0.40625,
+        "p_value_two_sided_holm": 0.8125
+      },
+      "descriptive_block_mcnemar_exact": {
+        "n10_a_better": 2,
+        "n01_b_better": 2,
+        "p_value": 1.0,
+        "p_value_holm": 1.0
+      },
+      "descriptive_block_wilcoxon_lead_time": {
+        "statistic": 104.5,
+        "p_value": 0.4737036189535411,
+        "p_value_holm": 0.4737036189535411
+      },
+      "mcnemar_exact": {
+        "n10_a_better": 2,
+        "n01_b_better": 2,
+        "p_value": 1.0,
+        "p_value_holm": 1.0
+      },
+      "wilcoxon_paired_lead_time": {
+        "statistic": 104.5,
+        "p_value": 0.4737036189535411,
+        "p_value_holm": 0.4737036189535411
+      }
+    }
+  }
+}

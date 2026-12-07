@@ -1,0 +1,42 @@
+{
+  "title": "Multimodal early detection of agricultural stress preceding optical canopy decline across diverse regional testbeds — Replication Archive and Benchmarks",
+  "description": "Complete replication archive, empirical climate benchmark results, fold-level Leave-One-Season-Out (LOSO) and exploratory Leave-One-Testbed-Out (LOTO) cross-validation predictions, and submission manuscripts for Earth One Module 6 submitted to Nature Climate Change. This package includes full source code, 83 unit tests with 100% pass rate, cross-validation benchmarks across five regional testbeds (10 historical seasons), data provenance manifest with cryptographic SHA-256 checksums, formal Word (.docx) and Markdown (.md) manuscripts, editorial response, and Nature Portfolio Reporting Summary.",
+  "version": "1.2.0",
+  "creators": [
+    {
+      "name": "Earth One Planetary Intelligence Consortium",
+      "affiliation": "Earth One Planetary Computing Initiative"
+    }
+  ],
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agricultural stress",
+    "climate adaptation",
+    "crop yield prediction",
+    "smallholder farming",
+    "earth observation",
+    "nature climate change",
+    "multimodal remote sensing",
+    "hydrometeorological extremes",
+    "machine learning",
+    "sobol sensitivity",
+    "bayesian attribution",
+    "sentinel-1",
+    "sentinel-2"
+  ],
+  "upload_type": "software",
+  "publication_date": "2026-09-22",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.10842911",
+      "relation": "isIdenticalTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/earth-one/module_6_agricultural_stress/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

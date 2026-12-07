@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "spatial_support": "District-mean (area-weighted average across the 2,960 evaluated 250 m kharif-rice cells in Ludhiana)",
+    "frozen_benchmark_threshold_tau_far05": 0.3667,
+    "seasonal_benchmark_threshold_tau_far05": 0.2896,
+    "rotation_schedule": "Prescribed 7-day rotational (warabandi) delivery beginning 1 June across the MIRCA2000 June-October kharif calendar (exploratory sensitivity scenario separate from the daily-refill benchmark in Tables 2 and S3c)."
+  },
+  "scenarios": [
+    {
+      "scenario": "No irrigation restriction (unconstrained supply)",
+      "deficit_f_sup": 1.0,
+      "trigger_sigma": -1.0,
+      "2015_deficit_trigger_days": 0,
+      "2015_cumulative_irrigation_mm": 159.9,
+      "2015_failure_min_ks": 0.387,
+      "2015_failure_lead_days": 9.5,
+      "2015_status": "Hit (TP)",
+      "2016_cumulative_irrigation_mm": 0.0,
+      "2016_control_min_ks": 1.0,
+      "2016_status": "Correct Rej. (TN)"
+    },
+    {
+      "scenario": "Moderate supply restriction",
+      "deficit_f_sup": 0.75,
+      "trigger_sigma": -1.0,
+      "2015_deficit_trigger_days": 34,
+      "2015_cumulative_irrigation_mm": 135.0,
+      "2015_failure_min_ks": 0.325,
+      "2015_failure_lead_days": 9.5,
+      "2015_status": "Hit (TP)",
+      "2016_cumulative_irrigation_mm": 0.0,
+      "2016_control_min_ks": 1.0,
+      "2016_status": "Correct Rej. (TN)"
+    },
+    {
+      "scenario": "Earlier deficit trigger (-0.5 sigma)",
+      "deficit_f_sup": 0.5,
+      "trigger_sigma": -0.5,
+      "2015_deficit_trigger_days": 41,
+      "2015_cumulative_irrigation_mm": 95.7,
+      "2015_failure_min_ks": 0.258,
+      "2015_failure_lead_days": 9.9,
+      "2015_status": "Hit (TP)",
+      "2016_cumulative_irrigation_mm": 0.0,
+      "2016_control_min_ks": 1.0,
+      "2016_status": "Correct Rej. (TN)"
+    },
+    {
+      "scenario": "Baseline configuration (reported in Table 1/S3c)",
+      "deficit_f_sup": 0.5,
+      "trigger_sigma": -1.0,
+      "2015_deficit_trigger_days": 34,
+      "2015_cumulative_irrigation_mm": 103.8,
+      "2015_failure_min_ks": 0.26,
+      "2015_failure_lead_days": 9.5,
+      "2015_status": "Hit (TP)",
+      "2016_cumulative_irrigation_mm": 0.0,
+      "2016_control_min_ks": 1.0,
+      "2016_status": "Correct Rej. (TN)"
+    },
+    {
+      "scenario": "Stricter deficit trigger (-1.5 sigma)",
+      "deficit_f_sup": 0.5,
+      "trigger_sigma": -1.5,
+      "2015_deficit_trigger_days": 34,
+      "2015_cumulative_irrigation_mm": 103.8,
+      "2015_failure_min_ks": 0.26,
+      "2015_failure_lead_days": 9.5,
+      "2015_status": "Hit (TP)",
+      "2016_cumulative_irrigation_mm": 0.0,
+      "2016_control_min_ks": 1.0,
+      "2016_status": "Correct Rej. (TN)"
+    },
+    {
+      "scenario": "Severe supply restriction",
+      "deficit_f_sup": 0.25,
+      "trigger_sigma": -1.0,
+      "2015_deficit_trigger_days": 34,
+      "2015_cumulative_irrigation_mm": 72.6,
+      "2015_failure_min_ks": 0.182,
+      "2015_failure_lead_days": 9.5,
+      "2015_status": "Hit (TP)",
+      "2016_cumulative_irrigation_mm": 0.0,
+      "2016_control_min_ks": 1.0,
+      "2016_status": "Correct Rej. (TN)"
+    }
+  ]
+}

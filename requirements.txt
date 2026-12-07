@@ -1,0 +1,5 @@
+# Pinned core scientific dependencies for Earth One Module 6 (v1.1.0)
+numpy>=1.26.0,<3.0.0
+scipy>=1.11.0,<2.0.0
+python-docx>=1.1.0,<2.0.0
+pyyaml>=6.0.0,<7.0.0
