@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0.0",
-  "generated_date": "2026-09-22",
+  "generated_date": "2026-12-07",
   "project": "Earth One \u2014 Agricultural Stress Detection Benchmark",
   "doi": "10.5281/zenodo.10842911",
   "testbeds": [
@@ -259,19 +259,19 @@
       "size_bytes": 6750
     },
     "manuscript/Nature_Climate_Change_Manuscript.md": {
-      "sha256": "37c4b29c1934b130b6a3a0b4617dcb797a8e4ed3ddefce22c8f2dbf5a8f79966",
-      "size_bytes": 83687
+      "sha256": "5c22dfb1ca96699990d184cb7cc98763ff867b3b2043c452ad0f2ded16375099",
+      "size_bytes": 83739
     },
     "manuscript/Supplementary_Information.md": {
-      "sha256": "e975f7da315c046445611309d899a6d3e6d8bb5ad92ede8a197babbb419cf791",
-      "size_bytes": 95175
+      "sha256": "15f38d6ea8b33a249bdc0276ecb536f80e5826f510ed4a7f18fe6ffc36e2cdf4",
+      "size_bytes": 95227
     },
     "manuscript/Nature_Portfolio_Reporting_Summary.md": {
       "sha256": "978f757a48c5fbaf8f5c5b3425d7f35fc892ae52dca43076aa5b6d157b8d6eaf",
       "size_bytes": 6516
     },
     ".zenodo.json": {
-      "sha256": "c579bd3c676001c8835d81ffd8c4969159dd6927d62b70cbd0873ee76ec003e5",
+      "sha256": "d029499fed514f70176df4674b6875145fc176e3db476363568905c8ce6c0967",
       "size_bytes": 2045
     },
     "manuscript/Response_to_Editor_Nature_Climate_Change.md": {
@@ -317,6 +317,35 @@
     "scripts/lint_md_tables.py": {
       "sha256": "a9c2249092040ff652c916231445feb0fc6512f234d6b321a973e314eebed3d0",
       "size_bytes": 2381
+    },
+    "manuscript/Nature_Climate_Change_Manuscript.docx": {
+      "sha256": "022a2b56abab87c3f425007bedcb144cb4684c8663efe46926ccb704d8316faf",
+      "size_bytes": 59787
+    },
+    "manuscript/Nature_Climate_Change_Manuscript.pdf": {
+      "sha256": "417424cf79c068d27da3f5e4151d61a0f1f3eb224c75f5b846fdb9db2439f4dc",
+      "size_bytes": 600021
+    },
+    "manuscript/Supplementary_Information.docx": {
+      "sha256": "d09fe5a32e4c1a64f5bfa19c6b95c0ba4622ab69327208f7d8084f2d51d5af67",
+      "size_bytes": 80794
+    },
+    "manuscript/Supplementary_Information.pdf": {
+      "sha256": "08f24749dc8fdc47bdf7ca30693e81b533e0e1317424ad05c1768dde6e4a25e1",
+      "size_bytes": 1151602
+    },
+    "manuscript/Nature_Portfolio_Reporting_Summary.docx": {
+      "sha256": "23b1a459d3cfc30eca52090e3b3e101fca7df2a389f70bffe6ac6a48eaf89120",
+      "size_bytes": 14407
+    },
+    "manuscript/Response_to_Editor_Nature_Climate_Change.docx": {
+      "sha256": "c5a630d993c4022e2c7750214e3b6ed894040b19617eeb25e1e3f87bfdd7d391",
+      "size_bytes": 31434
+    },
+    "manuscript/Earth_One_Module_6_Complete_Submission_Package.docx": {
+      "sha256": "36e16b1df6277eb0c316fab55ae5ee9a58c4b507e069ed81118773e33b1d819f",
+      "size_bytes": 153871
     }
-  }
+  },
+  "release_tag": "v1.2.1"
 }

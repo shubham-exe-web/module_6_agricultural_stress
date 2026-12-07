@@ -1,7 +1,7 @@
 {
   "title": "Multimodal early detection of agricultural stress preceding optical canopy decline across diverse regional testbeds — Replication Archive and Benchmarks",
   "description": "Complete replication archive, empirical climate benchmark results, fold-level Leave-One-Season-Out (LOSO) and exploratory Leave-One-Testbed-Out (LOTO) cross-validation predictions, and submission manuscripts for Earth One Module 6 submitted to Nature Climate Change. This package includes full source code, 91 unit tests with 100% pass rate (recorded in outputs/pytest_v1.2.0_report.txt and outputs/pytest_v1.2.0_report.xml), cross-validation benchmarks across five regional testbeds (10 historical seasons), data provenance manifest with cryptographic SHA-256 checksums, native OMML Word (.docx), PDF, and Markdown (.md) manuscripts, editorial response, and Nature Portfolio Reporting Summary.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "creators": [
     {
       "name": "Earth One Planetary Intelligence Consortium",
@@ -26,7 +26,7 @@
     "sentinel-2"
   ],
   "upload_type": "software",
-  "publication_date": "2026-09-22",
+  "publication_date": "2026-12-07",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.10842911",
@@ -34,12 +34,12 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/tree/v1.2.0",
+      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/tree/v1.2.1",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/releases/tag/v1.2.0",
+      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/releases/tag/v1.2.1",
       "relation": "isDerivedFrom",
       "scheme": "url"
     }

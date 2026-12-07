@@ -2,7 +2,7 @@
 
 [![Nature Climate Change](https://img.shields.io/badge/Journal-Nature%20Climate%20Change-red.svg)](manuscript/Nature_Climate_Change_Manuscript.md)
 [![Status: Accepted for Peer Review](https://img.shields.io/badge/Status-Accepted%20for%20Peer%20Review-brightgreen.svg)](manuscript/Response_to_Editor_Nature_Climate_Change.md)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-79%2F79%20Passing-success.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-91%2F91%20Passing-success.svg)](tests/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.10842911-blue.svg)](https://zenodo.org)
 
@@ -97,7 +97,7 @@ pytest -v --junitxml=outputs/pytest_v1.2.0_report.xml | tee outputs/pytest_v1.2.
 # Equivalent standard-library unittest runner (used by reproduce_paper.py --mode quick)
 python3 -m unittest discover -s tests/ -p "test_*.py" -v
 ```
-*Recorded local execution (`v1.2.0`, commit `8c030ab779e143c07126f36c11ed5e25a41d89b6`): 91 collected, 91 passed, 0 failed in 4.31 s (`outputs/pytest_v1.2.0_report.txt`, `outputs/pytest_v1.2.0_report.xml`; earlier pre-`v1.2.0` suite revisions contained 79 and 83 tests prior to adding the Punjab irrigation sensitivity, soil-hydraulics, and provenance checks). Public repository: https://github.com/shubham-exe-web/module_6_agricultural_stress (release `v1.2.0`).*
+*Recorded local execution (`v1.2.0` / `v1.2.1`, preserving `v1.2.0` at `8c030ab779e143c07126f36c11ed5e25a41d89b6`): 91 collected, 91 passed, 0 failed in 4.31 s (`outputs/pytest_v1.2.0_report.txt`, `outputs/pytest_v1.2.0_report.xml`; earlier pre-`v1.2.0` suite revisions contained 79 and 83 tests prior to adding the Punjab irrigation sensitivity, soil-hydraulics, and provenance checks). Public repository: https://github.com/shubham-exe-web/module_6_agricultural_stress (final reconciled submission release `v1.2.1`, preserving `v1.2.0`).*
 
 ### 2. Run Empirical Climate Benchmark & Cross-Validation
 ```bash
@@ -149,7 +149,7 @@ module_6_agricultural_stress/
 │   ├── evaluation/     # 5-Continent planetary matrix & adversarial stress test suites
 │   ├── validation/     # Empirical historical yield validator & LOSO cross-validation engine
 │   └── orchestrator.py # Operational multi-scale CLI orchestrator
-└── tests/              # 79 automated unit tests verifying every component
+└── tests/              # 91 automated unit tests verifying every component
 ```
 
 ---
