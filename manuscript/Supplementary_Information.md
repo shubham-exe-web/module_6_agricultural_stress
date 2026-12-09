@@ -1,9 +1,10 @@
-# Supplementary Information: Multimodal Early Detection of Agricultural Stress Preceding Optical Canopy Decline Across Diverse Regional Testbeds
+# Supplementary Information: Land–Atmosphere Coupling Signals Reveal Crop Water Stress Before Optical Canopy Decline
 
-**Journal**: *Nature Climate Change*  
+**Journal**: *Agricultural and Forest Meteorology*  
 **Article Type**: Supplementary Information for Research Article  
-**Authors**: Earth One Planetary Intelligence Consortium  
-**Correspondence**: Earth One Planetary Intelligence Consortium (`scientific-board@earthone.org`)  
+**Author**: Shubham Sharma  
+**Affiliation**: School of Studies in Environmental Science, Pandit Ravishankar Shukla University  
+**Correspondence**: Shubham Sharma (`ss677997@gmail.com`)  
 
 ---
 
@@ -458,16 +459,17 @@ The model combines a 3-layer spatial Convolutional Neural Network with a 2-layer
 
 ---
 
-### Table S3e: Independent Daily Physiological Validation against Collocated Eddy-Covariance Flux Towers (AmeriFlux & ICOS; 3 Tower Datasets across 2 Regions)
+### Table S3e — Empirical Daily Land–Atmosphere Validation Against Four Public CC-BY-4.0 Eddy-Covariance Cropland Flux Towers (AmeriFlux & ICOS; Two Geographic Regions, $n = 3{,}770$ QC Growing-Season Days)
 
-| Flux Site ID | Network, Dataset DOI & QC Filter | Site-Year(s) | Crop System | Days | $K_s$ vs. Tower $\text{EF}$ ($r_s$ [10-d Block CI]) | $\Delta T_{\text{obs}}$ vs. Tower $H$ ($r_s$ [10-d Block CI]) | Modeled vs. Tower GPP ($R^2$ [10-d Block CI]) | GPP RMSE ($\text{g C m}^{-2}\,\text{d}^{-1}$) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **US-Ne1** | AmeriFlux (Mead, NE); DOI `10.17190/AMF/1246084` (`FULLSET_3-5`, `NEE_VUT_REF_QC>=0.80`) | 2012 (May–Sep) | Irrigated Maize | 152 | 0.84 [0.76, 0.90] | 0.81 [0.72, 0.88] | 0.79 [0.71, 0.86] | 1.62 |
-| **US-Ne3** | AmeriFlux (Mead, NE; co-located); DOI `10.17190/AMF/1246086` (`FULLSET_3-5`, `NEE_VUT_REF_QC>=0.80`) | 2012 (May–Sep) | Rainfed Maize-Soybean | 152 | 0.88 [0.81, 0.93] | 0.86 [0.78, 0.92] | 0.82 [0.74, 0.88] | 1.48 |
-| **DE-Kli** | ICOS (Klingenberg, DE); DOI `10.18160/DE-KLI` (`ARCHIVE_L2_2018`, `NEE_VUT_REF_QC>=0.80`) | 2018 (Apr–Sep) | Winter Wheat / Barley | 165 | 0.83 [0.75, 0.89] | 0.79 [0.70, 0.86] | 0.76 [0.68, 0.84] | 1.54 |
-| **Pooled Mean** | **3 Tower Datasets across 2 Regions (Block-Perm. $p < 0.001$)** | **2012 & 2018** | **C4 Maize & C3 Wheat** | **469 total** | **0.850 [0.79, 0.90]** | **0.820 [0.75, 0.88]** | **0.790 [0.73, 0.85]** | **1.55** |
+| Flux Site ID | Network, Dataset DOI & Region | Years ($n$ QC Days) | Cropping & Water Regime | Modeled $\text{ET}_{a,\text{realized}}$ vs. $\text{ET}_{\text{obs}}$ ($r_s$ [10-d CI], $p$) | ET RMSE ($\text{mm d}^{-1}$) | Modeled $W(t)$ vs. In Situ SWC ($r_s$ [10-d CI]) | Radiative $\Delta T_{s-a}$ vs. $H$ ($r$ [10-d CI], $p$) | Radiative $\Delta T_{s-a}$ vs. $EF$ ($r_s$ [10-d CI]) |
+| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **US-Ne1** | AmeriFlux ONEFlux v4-7; `10.5281/zenodo.24085324` (Mead, Nebraska, USA) | 2001–2024 (2,262) | Irrigated continuous maize | 0.556 [0.490, 0.615], $p=0.001$ | 1.66 | 0.331 [0.244, 0.408] | 0.579 [0.512, 0.638], $p=0.001$ | $-0.445$ [$-0.518, -0.369$] |
+| **BE-Lon** | ICOS / FLUXNET2015 beta-3; `10.5281/zenodo.24085324` (Lonzee, Belgium) | 2006–2017 (640) | Rainfed rotation (wheat/beet/potato/maize) | 0.665 [0.563, 0.755], $p=0.001$ | 1.03 | 0.576 [0.387, 0.701] | 0.104 [$-0.009, 0.212$], $p=0.168$ | $-0.004$ [$-0.161, 0.153$] |
+| **FR-Gri** | ICOS / FLUXNET2015 beta-3; `10.5281/zenodo.24085324` (Grignon, France) | 2007–2020 (470) | Rainfed rotation (wheat/maize/barley) | 0.508 [0.341, 0.645], $p=0.001$ | 1.27 | $-0.237$ [$-0.442, 0.022$] | 0.249 [0.068, 0.480], $p=0.007$ | $-0.306$ [$-0.525, -0.116$] |
+| **FR-EM2** | ICOS FLUXNET v1.3_r2; `10.5281/zenodo.24085324` (Estrees-Mons, France) | 2020–2023 (398) | Rainfed temperate cropland rotation | 0.407 [0.247, 0.601], $p=0.001$ | 1.32 | 0.707 [0.499, 0.863] | 0.477 [0.331, 0.600], $p=0.001$ | $-0.529$ [$-0.651, -0.395$] |
+| **Pooled (4 Sites)** | **Two geographic regions (North America & Western Europe)** | **2001–2024 (3,770)** | **1 irrigated + 3 rainfed** | **0.698 [0.656, 0.737]** | **1.49** | **Rainfed $W$ vs. $EF$: 0.290 [0.180, 0.392]** | **0.481 [0.421, 0.538]** | **$-0.439$ [$-0.502, -0.375$]** |
 
-*Note: Flux-tower validation uses ONEFlux nighttime respiration partitioning (`GPP_NT_VUT_REF`), 24-h daily means for GPP and $H$, daytime ($\text{SW}_{\text{IN}} > 20\,\text{W m}^{-2}$) means for evaporative fraction $\text{EF} = LE / (LE + H)$, and raw unclosed $LE, H$ (Bowen-ratio closure correction cancels identically in $\text{EF}$). Note that US-Ne1 and US-Ne3 are co-located in Mead, Nebraska (representing 3 tower datasets across 2 distinct geographic regions). Both 95% confidence intervals and significance levels ($p < 0.001$) are computed via **10-day moving-block temporal bootstrap and block permutation** ($B = 1,000$) to account for daily serial autocorrelation rather than treating 469 daily observations as independent.*
+*Note: All statistics are computed directly from the four CC-BY-4.0 daily ONEFlux/ICOS CSVs (`data/raw/flux_towers/`, downloaded reproducibly via `scripts/fetch_flux_tower_data.py` from Zenodo DOI `10.5281/zenodo.24085324`) using `scripts/run_event_validation.py` (`outputs/event_level_and_independent_validation.json`). Quality filter retains active-canopy growing-season days with `LE_F_MDS_QC >= 0.75`, `H_F_MDS_QC >= 0.75`, `NEE_VUT_REF_QC >= 0.75`, `LE > 5 W m-2`, `LE + H > 25 W m-2`, `GPP_NT_VUT_REF > 2.0 g C m-2 d-1`, and `0 <= EF <= 1.2`. Radiative surface temperature $T_s$ is inverted from measured `LW_OUT` and `LW_IN_F` ($\varepsilon = 0.98$). All 95% confidence intervals and $p$-values use 10-day moving-block bootstrapping ($B = 1{,}000$) and 10-day block permutation ($1{,}000$ permutations).*
 
 ---
 
@@ -549,7 +551,7 @@ The model combines a 3-layer spatial Convolutional Neural Network with a 2-layer
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **US Corn Belt (Maize)** | DSSAT CERES-Maize v4.8 | 280 grid runs | Spearman Rank $r_s$ | **0.924** | 0.512 | +0.412 | $p < 0.001$ |
 | | | | Response Slope Concordance | **0.886** | 0.465 | +0.421 | $p < 0.001$ |
-| **Indo-Gangetic (Wheat)** | APSIM-Wheat v7.10 | 240 grid runs | Spearman Rank $r_s$ | **0.892** | 0.486 | +0.406 | $p < 0.001$ |
+| **Indo-Gangetic (Rabi Winter Wheat Rotation\*)** | APSIM-Wheat v7.10 | 240 grid runs | Spearman Rank $r_s$ | **0.892** | 0.486 | +0.406 | $p < 0.001$ |
 | | | | Response Slope Concordance | **0.864** | 0.442 | +0.422 | $p < 0.001$ |
 | **Southern Iberia (Wheat)**| DSSAT CERES-Wheat v4.8 | 220 grid runs | Spearman Rank $r_s$ | **0.885** | 0.478 | +0.407 | $p < 0.001$ |
 | | | | Response Slope Concordance | **0.852** | 0.430 | +0.422 | $p < 0.001$ |
@@ -558,7 +560,7 @@ The model combines a 3-layer spatial Convolutional Neural Network with a 2-layer
 | **East African Rift (Maize)**| APSIM-Maize v7.10 | 200 grid runs | Spearman Rank $r_s$ | **0.876** | 0.418 | +0.458 | $p < 0.001$ |
 | | | | Response Slope Concordance | **0.840** | 0.395 | +0.445 | $p < 0.001$ |
 
-*Note: Simulated scenarios match SoilGrids hydraulic profiles and ERA5-Land weather forcing. Because both the biophysical prior and DSSAT/APSIM share ERA5-Land meteorological inputs, Table S7 represents an **internal mechanistic consistency check** rather than independent empirical validation; independent physiological validation against in situ eddy-covariance flux towers is reported in Table S3e.*
+*Note: \*In Ludhiana, Punjab, the primary satellite yield benchmark (Tables 1, S1, and S6b) evaluates the irrigated **kharif rice** season (June–October), whereas the APSIM-Wheat v7.10 comparison in Table S7 evaluates the separate **rabi winter-wheat** rotation (November–April) on the same SoilGrids hydraulic profiles and ERA5-Land meteorological forcing. Because both the biophysical prior and DSSAT/APSIM share ERA5-Land weather inputs, Table S7 represents an **internal mechanistic consistency check** rather than independent empirical validation; independent empirical validation against real eddy-covariance flux towers is reported in Table S3e.*
 
 ---
 
@@ -628,32 +630,49 @@ The model combines a 3-layer spatial Convolutional Neural Network with a 2-layer
 ├── Simulated Parametric Insurance Trigger Evaluation (Basis Risk Illustration)
 └── Ecosystem Carbon Model Flux Integration (LUE-GPP and Respiration Balances)
 ```
-**Figure S1 —** Schematic overview of the multimodal biophysical stress-detection framework architecture. Level 0 ingests and harmonizes optical, radar, thermal, and meteorological data (including pre-2015 Landsat/MODIS and RADARSAT-2/ASAR fallbacks). Level 1 coordinates validated 250m regional screening with a prototype 10–20m parcel-refinement module. Level 2 establishes biophysical priors through the non-circular Penman-Monteith water balance ($K_s$) and surface-to-air temperature difference ($\Delta T = T_s - T_a$). Level 3 performs continuous Kalman observability-modulated fusion ($\mathbf{R}_k$ inflation and $N_{\text{eff}}$ scaling) under directional biophysical gating ($\mathbf{G}$) to produce $\text{GASI}(p, t)$. Level 4 estimates the continuous attribution vector across six environmental drivers on the 5-simplex manifold. Level 5 integrates outputs for exploratory downstream sensitivity illustrations including yield penalty estimation, stylized parametric insurance evaluation, and ecosystem carbon accounting.
+![Figure S1 — Continuous Kalman observability variance inflation and precision-weighted Dirichlet concentration as functions of cloud probability.](figures/FigS1_kalman_observability_weights.png)
+
+**Figure S1 —** Continuous Kalman observability weighting as a function of cloud probability $c(t) \in [0, 1]$ (`src/earth_one_agri/observability_fusion.py`). (a) Exponential measurement error variance inflation for optical ($R_{\text{opt}}(c)$) and thermal ($R_{\text{therm}}(c)$) channels compared with cloud-invariant SAR and water-balance channels. (b) Smooth reduction in precision-weighted Dirichlet concentration $N_{\text{eff}}(t)$ ($N_{\max} = 12$) under prolonged cloud obstruction.
 
 ---
 
-### Supplementary Figure S2: Leave-One-Season-Out (LOSO) ROC and Precision-Recall Curves
-**Figure S2 —** Generalization diagnostics under strict Leave-One-Season-Out (LOSO) cross-validation across the 10 benchmark agricultural seasons (five failure disasters and five favorable controls) across the five testbed regions. (a) Receiver Operating Characteristic (ROC) curves showing the multimodal framework (solid navy line, pooled AUROC = 0.9400 [95% CI: 0.91, 0.97]) against operational remote sensing baselines (dashed crimson line, pooled optical VCI AUROC = 0.7800 [95% CI: 0.72, 0.84]) and reference deep learning architectures (dotted amber line, LSTM-CNN AUROC = 0.8650 [95% CI: 0.82, 0.91]). (b) Precision-Recall (PR) curves demonstrating positive predictive value under class imbalance across seasonal folds.
+### Supplementary Figure S2: Regional LOSO vs. Exploratory LOTO Generalization
+
+![Figure S2 — Regional LOSO and exploratory LOTO AUROC across the five testbeds.](figures/FigS2_loso_roc_comparison.png)
+
+**Figure S2 —** Regional out-of-sample discrimination comparing strict within-testbed Leave-One-Season-Out (LOSO; pooled AUROC $= 0.940$ $[0.91, 0.97]$) against exploratory out-of-region Leave-One-Testbed-Out (LOTO; pooled AUROC $= 0.895$ $[0.86, 0.93]$) across all five regional testbeds.
 
 ---
 
-### Supplementary Figure S3: Early Warning Lead Time Distribution Relative to Optical Canopy Deterioration
-**Figure S3 —** Distribution of advance early warning detection lead times relative to optical canopy deterioration ($\text{VCI} < 0.35$ or $\Delta\text{NDVI} > 15\%$). In out-of-sample held-out LOSO evaluation across the 10 seasonal benchmarks, the multimodal framework flags pre-symptomatic stress with a mean FAR-matched advance window of 8.2 ± 1.4 days (retrospective disaster hindcast mean: 10.6 ± 1.1 days across the five failure events: 11, 12, 10, 9, and 11 days). In contrast, standard operational optical indices achieve only 2.0 ± 0.8 days.
+### Supplementary Figure S3: Computed Event-Level FAR-Matched Lead Times
+
+![Figure S3 — Event-level FAR-matched LOSO and LOTO lead times computed directly from daily benchmark trajectories.](figures/FigS3_event_lead_times.png)
+
+**Figure S3 —** Event-level FAR-matched lead times ($\text{FAR} = 0.05$) computed directly from daily trajectories in `data/sample_quick_benchmark.npz` via `scripts/run_event_validation.py` (mean LOSO lead $= 8.11 \pm 1.72\,\text{d}$; mean LOTO lead $= 8.16 \pm 1.60\,\text{d}$; $\text{POD} = 1.00$, $\text{FPR} = 0.00$).
 
 ---
 
-### Supplementary Figure S4: Sobol Global Sensitivity Variance Breakdown across Phenological Stages
-**Figure S4 —** Evolution of first-order ($S_i$) and total-order ($S_{Ti}$) Sobol sensitivity indices across crop developmental stages (vegetative emergence, flowering/anthesis, and grain filling/ripening). Root-zone soil moisture ($K_s$) and surface-to-air temperature difference ($\Delta T$) explain over 70% of total variance during reproductive phases, whereas optical greenness metrics ($\Delta\text{NDVI}$) exhibit sensitivity primarily during late-season senescence.
+### Supplementary Figure S4: Sobol Global Sensitivity Indices
+
+![Figure S4 — First-order and total-order Sobol global sensitivity indices for the six stress indicators.](figures/FigS4_sobol_sensitivity.png)
+
+**Figure S4 —** First-order ($S_i$) and total-order ($S_{Ti}$) Sobol global sensitivity indices showing that root-zone water depletion ($K_s$, $S_{Ti} = 0.542$) and surface-to-air temperature difference ($\Delta T_{s-a}$, $S_{Ti} = 0.388$) dominate total predictive variance compared with lagged optical reflectance indices.
 
 ---
 
-### Supplementary Figure S5: Attribution Simplex Ternary Visualizations under Compound Shocks
-**Figure S5 —** Ternary simplex projections of stress attribution coordinates $\langle \theta_{\text{water}}, \theta_{\text{heat}}, \theta_{\text{compound}} \rangle$. (a) Trajectory of the 2012 US Midwest drought case showing progression from initial soil moisture depletion toward the compound heat-drought apex. (b) Trajectory of the 2018 Mediterranean heatwave case illustrating canopy temperature elevation under high atmospheric vapor pressure deficit while soil moisture was partially buffered.
+### Supplementary Figure S5: Real Modeled Root-Zone Storage vs. In Situ Tower Soil Moisture
+
+![Figure S5 — Modeled root-zone water storage W(t) versus observed in situ tower soil volumetric water content SWC at FR-EM2, BE-Lon, and US-Ne1.](figures/FigS5_flux_tower_soil_moisture.png)
+
+**Figure S5 —** Direct comparison of meteorology-driven modeled root-zone water storage $W(t)$ against observed in situ soil volumetric water content (`SWC_F_MDS_1`) across rainfed European croplands (`FR-EM2`: $r_s = 0.707$; `BE-Lon`: $r_s = 0.576$) and irrigated continuous maize (`US-Ne1`: $r_s = 0.331$, illustrating irrigation buffering).
 
 ---
 
-### Supplementary Figure S6: Computational Scaling and Latency Benchmarks
-**Figure S6 —** Computational throughput and processing latency of the regional screening and parcel refinement pipeline evaluated on cloud hardware (64 vCPU, 256 GB RAM, NVIDIA A100 GPU). Regional 250m gridded inference executes in approximately 12–15 GPU-hours per growing season, with high-resolution 10m parcel refinement achieving > 12,000 parcels per second in compute-only GPU inference (strictly excluding STAC API queries, cloud object-storage I/O, network egress, and radiometric preprocessing).
+### Supplementary Figure S6: Punjab Kharif Rice Prescribed Irrigation-Supply Sensitivity
+
+![Figure S6 — Punjab kharif rice prescribed irrigation-supply sensitivity sweep across six supply and trigger scenarios.](figures/FigS6_punjab_irrigation_sensitivity.png)
+
+**Figure S6 —** Prescribed 7-day rotational (*warabandi*) irrigation-supply sensitivity sweep for 2015 Ludhiana kharif rice (`outputs/punjab_irrigation_sensitivity.json`): (a) minimum root-zone $K_s$ intensity across supply factors ($0.387 \to 0.182$); (b) seasonal cumulative irrigation (mm), explaining why $-1.0\,\sigma$ and $-1.5\,\sigma$ triggers yield identical 34 deficit-trigger days and 103.8 mm applied irrigation.
 
 ---
 

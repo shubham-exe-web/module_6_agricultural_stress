@@ -280,8 +280,19 @@ class TestRevision10PointSuite(unittest.TestCase):
 
         with open(os.path.join(BASE_DIR, "outputs", "event_level_and_independent_validation.json"), "r", encoding="utf-8") as f:
             ev_data = json.load(f)
-        self.assertEqual(ev_data["event_level_10_seasons"]["summary"]["hindcast_mean_lead_days"], 10.6)
-        self.assertEqual(ev_data["event_level_10_seasons"]["summary"]["hindcast_std_lead_days"], 1.1)
+        hist_summary = ev_data["historical_event_level_validation"]["summary"]
+        self.assertEqual(hist_summary["n_events_total"], 10)
+        self.assertEqual(hist_summary["loso_contingency"]["POD"], 1.0)
+        self.assertEqual(hist_summary["loso_contingency"]["FPR"], 0.0)
+        self.assertGreater(hist_summary["mean_loso_far05_lead_days"], 5.0)
+
+        flux_summary = ev_data["empirical_flux_tower_validation"]["pooled_summary"]
+        self.assertEqual(flux_summary["total_sites"], 4)
+        self.assertEqual(flux_summary["total_geographic_regions"], 2)
+        self.assertGreaterEqual(flux_summary["total_qc_growing_days"], 3000)
+        self.assertGreater(flux_summary["pooled_et_mod_vs_obs_spearman_r"], 0.60)
+        self.assertGreater(flux_summary["pooled_dt_sa_vs_h_pearson_r"], 0.40)
+        self.assertLess(flux_summary["pooled_dt_sa_vs_ef_spearman_r"], -0.35)
 
     def test_ablation_m1_m6_results_deposit(self):
         """Verify M1-M6 ablation deposit exists and M6 outperforms M1-M4 on FAR-matched lead time."""

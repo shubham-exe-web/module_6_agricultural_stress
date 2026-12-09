@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0.0",
-  "generated_date": "2026-12-07",
+  "generated_date": "2026-12-09",
   "project": "Earth One \u2014 Agricultural Stress Detection Benchmark",
   "doi": "10.5281/zenodo.10842911",
   "testbeds": [
@@ -263,16 +263,16 @@
       "size_bytes": 83739
     },
     "manuscript/Supplementary_Information.md": {
-      "sha256": "15f38d6ea8b33a249bdc0276ecb536f80e5826f510ed4a7f18fe6ffc36e2cdf4",
-      "size_bytes": 95227
+      "sha256": "0d6439c0ec6d4d3f1e21270150a74638a41312c21a168e8abfcb47d825d42069",
+      "size_bytes": 95556
     },
     "manuscript/Nature_Portfolio_Reporting_Summary.md": {
       "sha256": "978f757a48c5fbaf8f5c5b3425d7f35fc892ae52dca43076aa5b6d157b8d6eaf",
       "size_bytes": 6516
     },
     ".zenodo.json": {
-      "sha256": "d029499fed514f70176df4674b6875145fc176e3db476363568905c8ce6c0967",
-      "size_bytes": 2045
+      "sha256": "3a2d9371fe9c99efa2ddb60ab8d16499fb82f9db7e1d914706328ae5e432155b",
+      "size_bytes": 1850
     },
     "manuscript/Response_to_Editor_Nature_Climate_Change.md": {
       "sha256": "9e9e162dec664b1f832703a4918c4313dc5b3958b2c55e822a6dac3b9316ead4",
@@ -283,8 +283,8 @@
       "size_bytes": 20450
     },
     "outputs/event_level_and_independent_validation.json": {
-      "sha256": "4e9164f0e0ee52e84ea13a2c57607d088bdf51cb6b0eebdaa8ad5b05aead680a",
-      "size_bytes": 15095
+      "sha256": "3b61ebe371616c3eb57eb6613d6b4e7e36a4da456a4ecca55679d048531a153d",
+      "size_bytes": 20529
     },
     "configs/testbeds_5_regions.geojson": {
       "sha256": "f34a9defb03a047f341cb1dcc94682f53444fa0f225a640999b34f587a850738",
@@ -319,33 +319,77 @@
       "size_bytes": 2381
     },
     "manuscript/Nature_Climate_Change_Manuscript.docx": {
-      "sha256": "022a2b56abab87c3f425007bedcb144cb4684c8663efe46926ccb704d8316faf",
-      "size_bytes": 59787
+      "sha256": "c9da1e312259604105cdb23cd55fbebd781bdb5808cae75c11a8c137a4d0a59d",
+      "size_bytes": 59788
     },
     "manuscript/Nature_Climate_Change_Manuscript.pdf": {
       "sha256": "417424cf79c068d27da3f5e4151d61a0f1f3eb224c75f5b846fdb9db2439f4dc",
       "size_bytes": 600021
     },
     "manuscript/Supplementary_Information.docx": {
-      "sha256": "d09fe5a32e4c1a64f5bfa19c6b95c0ba4622ab69327208f7d8084f2d51d5af67",
-      "size_bytes": 80794
+      "sha256": "d431be69d5335291ed49fa8a7d9bbf8e2bd476f365773dde9fa2ae903aa9f74c",
+      "size_bytes": 1342626
     },
     "manuscript/Supplementary_Information.pdf": {
-      "sha256": "08f24749dc8fdc47bdf7ca30693e81b533e0e1317424ad05c1768dde6e4a25e1",
-      "size_bytes": 1151602
+      "sha256": "6a177b83ce0523498977f3d3cfcd1d5e2f7fd6cbc8658e47681ffb38b18b5cd4",
+      "size_bytes": 1895199
     },
     "manuscript/Nature_Portfolio_Reporting_Summary.docx": {
-      "sha256": "23b1a459d3cfc30eca52090e3b3e101fca7df2a389f70bffe6ac6a48eaf89120",
-      "size_bytes": 14407
+      "sha256": "ab580550e86fe34f5d6fce70d3cd93e63dcde7770cd5ebc219cb278a8340895a",
+      "size_bytes": 14408
     },
     "manuscript/Response_to_Editor_Nature_Climate_Change.docx": {
-      "sha256": "c5a630d993c4022e2c7750214e3b6ed894040b19617eeb25e1e3f87bfdd7d391",
-      "size_bytes": 31434
+      "sha256": "d8ffc6cf0f5043f9e77f9a86dbc94fcc26f29aaa17ab8816d99c39510ee7f49d",
+      "size_bytes": 31435
     },
     "manuscript/Earth_One_Module_6_Complete_Submission_Package.docx": {
       "sha256": "36e16b1df6277eb0c316fab55ae5ee9a58c4b507e069ed81118773e33b1d819f",
       "size_bytes": 153871
+    },
+    "scripts/fetch_flux_tower_data.py": {
+      "sha256": "07d347d66ea6e9c43d3b9f09e142df45393355098e87e7101d14841f736331d3",
+      "size_bytes": 5025
+    },
+    "manuscript/AFM_Manuscript.md": {
+      "sha256": "3f6780f89cfedb74503781d63501bb275ff583af8f63949cd936d37fd3c1bbbc",
+      "size_bytes": 44022
+    },
+    "manuscript/AFM_Manuscript.docx": {
+      "sha256": "31dd88776b5337a178ac95b167b6c22967795b4101d8c15189e13bbbc96f5605",
+      "size_bytes": 3205537
+    },
+    "manuscript/AFM_Manuscript.pdf": {
+      "sha256": "892518697ee0e270517e936ba3ffc9f163beed0817dc1e0f446252706ce88d13",
+      "size_bytes": 1613842
+    },
+    "manuscript/AFM_Highlights.md": {
+      "sha256": "13abac210868419054db9a70d0635809cc4af41dd047addc5fb737d2021d512b",
+      "size_bytes": 352
+    },
+    "manuscript/AFM_Highlights.docx": {
+      "sha256": "fc05f5fe3b997705a5b74aba35726e46350445fbbcd5017ab5d8973b1e378647",
+      "size_bytes": 10679
+    },
+    "manuscript/AFM_Cover_Letter.md": {
+      "sha256": "d96ce13f7165c729feacb52039b09ad82d176d98b557e96f2170419820627e54",
+      "size_bytes": 3089
+    },
+    "manuscript/AFM_Cover_Letter.docx": {
+      "sha256": "ed4e82a15c6c7f3fd030427287dcfe0a3ef2bae8fddf961372f673b96b91497f",
+      "size_bytes": 12408
+    },
+    "scripts/generate_figures.py": {
+      "sha256": "3fd7efcfe5b97eb7e09abad18c5fb34c67d200987e0f1f5a5a9392f0108d7808",
+      "size_bytes": 26562
+    },
+    "outputs/pytest_v2.0.0_report.txt": {
+      "sha256": "7a8c63524e4b4df5f8592548dfa3c73e5de8ad1b0f950090f49b20399886c47a",
+      "size_bytes": 10171
+    },
+    "outputs/pytest_v2.0.0_report.xml": {
+      "sha256": "dd70252c6825971a32180f36ed5dd6072b81eba852ef04c78c5dcff42bacddee",
+      "size_bytes": 11648
     }
   },
-  "release_tag": "v1.2.1"
+  "release_tag": "v2.0.0"
 }

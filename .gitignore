@@ -6,4 +6,7 @@ __pycache__/
 venv/
 *.tmp.md
 earth_one_module_6_zenodo_upload.zip
+earth_one_module_6_v1.2.1_zenodo_upload.zip
+earth_one_module_6_v2.0.0_afm_zenodo_upload.zip
 outputs/earth_one_module_6_zenodo_upload.zip
+data/raw/flux_towers/*.csv

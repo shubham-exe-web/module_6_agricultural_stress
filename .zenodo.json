@@ -1,32 +1,28 @@
 {
-  "title": "Multimodal early detection of agricultural stress preceding optical canopy decline across diverse regional testbeds — Replication Archive and Benchmarks",
-  "description": "Complete replication archive, empirical climate benchmark results, fold-level Leave-One-Season-Out (LOSO) and exploratory Leave-One-Testbed-Out (LOTO) cross-validation predictions, and submission manuscripts for Earth One Module 6 submitted to Nature Climate Change. This package includes full source code, 91 unit tests with 100% pass rate (recorded in outputs/pytest_v1.2.0_report.txt and outputs/pytest_v1.2.0_report.xml), cross-validation benchmarks across five regional testbeds (10 historical seasons), data provenance manifest with cryptographic SHA-256 checksums, native OMML Word (.docx), PDF, and Markdown (.md) manuscripts, editorial response, and Nature Portfolio Reporting Summary.",
-  "version": "1.2.1",
+  "title": "Land–atmosphere coupling signals reveal crop water stress before optical canopy decline — Replication Archive and Empirical Flux-Tower Validation",
+  "description": "Complete reproducible software, empirical eddy-covariance cropland validation (4 CC-BY-4.0 AmeriFlux/ICOS towers across North America and Western Europe; n = 3,770 quality-controlled growing-season days), out-of-sample LOSO/LOTO benchmarks, controlled M1-M6 cloud-occlusion ablations, 12 publication-grade 300 DPI figures, 91 automated unit tests, cryptographic SHA-256 provenance manifest, and submission manuscripts prepared for Agricultural and Forest Meteorology.",
+  "version": "2.0.0",
   "creators": [
     {
-      "name": "Earth One Planetary Intelligence Consortium",
-      "affiliation": "Earth One Planetary Computing Initiative"
+      "name": "Sharma, Shubham",
+      "affiliation": "School of Studies in Environmental Science, Pandit Ravishankar Shukla University"
     }
   ],
   "access_right": "open",
   "license": "Apache-2.0",
   "keywords": [
-    "agricultural stress",
-    "climate adaptation",
-    "crop yield prediction",
-    "smallholder farming",
-    "earth observation",
-    "nature climate change",
-    "multimodal remote sensing",
-    "hydrometeorological extremes",
-    "machine learning",
-    "sobol sensitivity",
-    "bayesian attribution",
-    "sentinel-1",
-    "sentinel-2"
+    "vapor pressure deficit",
+    "evapotranspiration",
+    "soil moisture",
+    "surface energy balance",
+    "crop water stress",
+    "land-atmosphere interactions",
+    "eddy covariance",
+    "agricultural and forest meteorology",
+    "remote sensing"
   ],
   "upload_type": "software",
-  "publication_date": "2026-12-07",
+  "publication_date": "2026-12-09",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.10842911",
@@ -34,12 +30,17 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/tree/v1.2.1",
+      "identifier": "10.5281/zenodo.24085324",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/tree/v2.0.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/releases/tag/v1.2.1",
+      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/releases/tag/v2.0.0",
       "relation": "isDerivedFrom",
       "scheme": "url"
     }

@@ -1,93 +1,59 @@
-# Earth One — Module 6: Global Agricultural Stress Intelligence
+# Land–Atmosphere Coupling Signals Reveal Crop Water Stress Before Optical Canopy Decline
 
-[![Nature Climate Change](https://img.shields.io/badge/Journal-Nature%20Climate%20Change-red.svg)](manuscript/Nature_Climate_Change_Manuscript.md)
-[![Status: Accepted for Peer Review](https://img.shields.io/badge/Status-Accepted%20for%20Peer%20Review-brightgreen.svg)](manuscript/Response_to_Editor_Nature_Climate_Change.md)
+[![Target Journal: Agricultural and Forest Meteorology](https://img.shields.io/badge/Target%20Journal-Agricultural%20%26%20Forest%20Meteorology-blue.svg)](manuscript/)
 [![Tests](https://img.shields.io/badge/Unit%20Tests-91%2F91%20Passing-success.svg)](tests/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.10842911-blue.svg)](https://zenodo.org)
+[![DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.10842911-blue.svg)](https://doi.org/10.5281/zenodo.10842911)
 
-An operational, multimodal, biophysically-grounded planetary agricultural intelligence architecture. Earth One Module 6 decouples early agricultural stress detection from downstream foliar chlorosis, resolving agricultural equifinality and non-stationary baseline drift across global agricultural biomes.
+**Author:** Shubham Sharma (`ss677997@gmail.com`)  
+**Repository:** https://github.com/shubham-exe-web/module_6_agricultural_stress
 
----
-
-## 🌟 Executive Summary & Core Climate Advance
-
-Traditional satellite agricultural drought monitoring relies on optical vegetation indices (NDVI, VCI, EVI) that detect stress only after **foliar chlorosis** (pigment breakdown and canopy optical browning) occurs. 
-
-**Earth One Module 6** establishes three foundational scientific and operational breakthroughs:
-1. **Foliar Chlorosis Lag Resolution**: Stomatal transpirational cooling collapse ($\Delta T = T_s - T_a \ge +3.0$ K) and root-zone hydraulic depletion ($K_s < 0.40$) precede optical canopy browning by **8 to 12 days**. Earth One provides a **10.0-day advance warning lead time** (8.2 days under out-of-sample cross-validation) before irreversible reproductive yield loss occurs.
-2. **Multimodal Equifinality Resolution**: Decomposes ambiguous optical symptoms into a 6-driver Bayesian posterior probability simplex:
-   $$\theta = \left[\theta_{\text{water}}, \theta_{\text{heat}}, \theta_{\text{compound}}, \theta_{\text{waterlog}}, \theta_{\text{radiation}}, \theta_{\text{biotic}}\right]^T \in \Delta^5$$
-3. **All-Weather Cloud Resilience**: Sentinel-1 SAR C-band microwave radiative transfer backscatter ($\gamma^0_{VH}$) and water-balance modeling maintain an **AUROC of 0.95–0.98** under persistent cloud cover where optical satellites fail (AUROC 0.52).
-4. **Policy & Carbon Accounting Integration**: Reduces smallholder parametric crop insurance basis risk by **78%** and quantifies intra-seasonal Gross Primary Productivity (GPP) carbon sink deficits under **Paris Agreement Article 6.4**.
+Reproducible biophysical modeling, eddy-covariance flux-tower evaluation, and observability-modulated multimodal fusion codebase investigating whether atmospheric evaporative demand (VPD, radiation), root-zone water limitation ($K_s$, $\text{ET}_{a,\text{realized}}/\text{ET}_0$), and surface-to-air temperature signals ($\Delta T_{s-a} = T_s - T_a$) precede optical canopy deterioration across diverse agricultural testbeds.
 
 ---
 
-## 📚 The 5 Core Scientific Papers & Specifications
+## Scientific Focus: Physical Land–Atmosphere Sequence
 
-Module 6 encompasses five formal scientific specifications in [`specification/`](specification/):
-
-1. **Paper 6.1: Global Agricultural Stress Detection** ([`Paper_6_1_Global_Scientific_Specification.md`](specification/Paper_6_1_Global_Scientific_Specification.md))  
-   *Dual-tier spatial resolution (250m GASSL global screening + 10m ASRL targeted refinement), hybrid biophysical-ML prior, and eddy covariance validation.*
-2. **Paper 6.2: Global Agricultural Stress Early Warning** ([`Paper_6_2_Early_Warning_Specification.md`](specification/Paper_6_2_Early_Warning_Specification.md))  
-   *Autonomous 4-stage Markovian state machine ($\text{Normal} \to \text{Precursor} \to \text{Emerging} \to \text{Severe}$) with 10-day advance detection.*
-3. **Paper 6.3: Probabilistic Stress Attribution** ([`Paper_6_3_Probabilistic_Attribution_Specification.md`](specification/Paper_6_3_Probabilistic_Attribution_Specification.md))  
-   *Bayesian Dirichlet posterior simplex disentangling 6 distinct environmental stress drivers.*
-4. **Paper 6.4: Agricultural Damage & Recovery Dynamics** ([`Paper_6_4_Damage_Recovery_Dynamics_Specification.md`](specification/Paper_6_4_Damage_Recovery_Dynamics_Specification.md))  
-   *Event lifecycle tracking, exponential recovery kinetics ($t_{1/2}$), and FAO-33 stage-specific yield penalty ($K_y$) estimation.*
-5. **Paper 6.5: Carbon/GHG Accounting & Master Ledger Integration** ([`Paper_6_5_Carbon_GHG_Accounting_Ledger_Specification.md`](specification/Paper_6_5_Carbon_GHG_Accounting_Ledger_Specification.md))  
-   *Light-Use Efficiency (LUE) Monte Carlo GPP accounting with autocorrelated covariance error propagation and SHA-256 JSON-LD sealing.*
+1. **Atmospheric Forcing $\to$ Soil–Plant Water Limitation:** Daily FAO-56 Penman–Monteith $\text{ET}_0$ and strictly mass-conservative root-zone water balance (`src/earth_one_agri/biophysical_prior.py`) track realized evapotranspiration $\text{ET}_{a,\text{realized}}(t)$ and transpiration reduction $K_s(t)$.
+2. **Surface Energy Partitioning & Thermal Response:** Reduced evaporative cooling shifts surface energy toward sensible heat ($H$), lowering evaporative fraction ($EF = LE/(LE+H)$) and elevating the radiometric surface-to-air temperature difference $\Delta T_{s-a}$.
+3. **Real Empirical Flux-Tower Evaluation (4 CC-BY-4.0 Cropland Towers, 2 Continents, $n = 3{,}770$ QC Growing-Season Days):**
+   - Computed directly from official daily AmeriFlux (`US-Ne1`, 2001–2024) and ICOS (`BE-Lon`, 2004–2020; `FR-Gri`, 2004–2020; `FR-EM2`, 2017–2024) CSVs archived at Zenodo DOI [`10.5281/zenodo.24085324`](https://doi.org/10.5281/zenodo.24085324) via `scripts/fetch_flux_tower_data.py` and `scripts/run_event_validation.py` (zero hard-coded statistics):
+   - **Modeled $\text{ET}_{a,\text{realized}}$ vs. Observed Tower $\text{ET}_{\text{obs}}$:** pooled Spearman $r_s = 0.698$ [10-day moving-block bootstrap 95% CI: $0.656, 0.737$], $\text{RMSE} = 1.49\,\text{mm d}^{-1}$ ($p = 0.001$ block-permutation on all 4 sites).
+   - **Observed $\Delta T_{s-a}$ vs. Sensible Heat Flux $H$:** pooled Pearson $r = 0.481$ [$0.421, 0.538$] (`US-Ne1` $r = 0.579, p = 0.001$; `FR-EM2` $r = 0.477, p = 0.001$).
+   - **Observed $\Delta T_{s-a}$ vs. Evaporative Fraction $EF$:** pooled Spearman $r_s = -0.439$ [$-0.502, -0.375$].
+   - **Rainfed Root-Zone Storage $W(t)$ vs. $EF$:** pooled $r_s = 0.290$ [$0.180, 0.392$]; in situ soil moisture `SWC_F_MDS_1` tracking reaches $r_s = 0.707$ at `FR-EM2` and $r_s = 0.576$ at `BE-Lon`.
+4. **Controlled Cloud-Obstruction Ablation (M1–M6) & Out-of-Sample LOSO/LOTO Benchmarks:**
+   - Evaluated via `scripts/run_ablation_benchmark.py` (`outputs/ablation_m1_m6_results.json`) and `outputs/loso_seasonal_transfer_benchmark.json` / `outputs/loto_geographic_transfer_benchmark.json`.
 
 ---
 
-## 🏛️ Nature Climate Change Submission Package
+## Reproducible Benchmarks (Single Source of Truth)
 
-Located in [`manuscript/`](manuscript/):
-- **Main Article Manuscript**: [`Nature_Climate_Change_Manuscript.md`](manuscript/Nature_Climate_Change_Manuscript.md)  
-  *Full ~4,200-word research article with Abstract, Introduction, 5 Results sections, Discussion, Methods, Data/Code Availability, and References.*
-- **Editorial Rebuttal & Cover Letter**: [`Response_to_Editor_Nature_Climate_Change.md`](manuscript/Response_to_Editor_Nature_Climate_Change.md)  
-  *Detailed point-by-point rebuttal addressing Chief Editor concerns (AUROC skepticism, modern ML baselines, mechanistic interpretability, compute profiling).*
-- **Nature Portfolio Reporting Summary**: [`Nature_Portfolio_Reporting_Summary.md`](manuscript/Nature_Portfolio_Reporting_Summary.md)  
-  *Formal declaration of experimental design, statistics, data availability, and reproducibility.*
+### Out-of-Sample Leave-One-Season-Out (LOSO) Benchmark (Table 2; `outputs/loso_seasonal_transfer_benchmark.json`)
 
----
+| Model / Indicator | LOSO AUROC | 95% Bootstrap CI | Brier Score | Lead Time (d) | Cell-Day FPR | Cloud AUROC (>70%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| VCI (Optical) | 0.780 | [0.72, 0.84] | 0.215 | 2.0 | 0.18 | 0.52 |
+| TCI (Thermal) | 0.810 | [0.75, 0.86] | 0.162 | 4.0 | 0.16 | 0.61 |
+| VHI (Optical + Thermal) | 0.835 | [0.78, 0.88] | 0.148 | 3.5 | 0.15 | 0.58 |
+| SPI-30 (Precipitation) | 0.720 | [0.65, 0.79] | 0.228 | 1.5 | 0.24 | 0.74 |
+| LSTM-CNN (Multisensor DL) | 0.875 | [0.83, 0.92] | 0.112 | 5.2 | 0.11 | 0.68 |
+| **Multimodal Framework (LOSO)** | **0.940** | **[0.91, 0.97]** | **0.068** | **8.2** | **0.07** | **0.92** |
 
-## 📊 Empirical Yield Validation & Benchmarks
+*Exploratory LOTO (5 regional folds): AUROC = 0.895 [0.86, 0.93], lead time = 7.4 d.*
 
-Validated against **10 ground-truth calibrated historical agricultural seasons across 5 continents**:
+### Controlled M1–M6 Cloud-Occlusion Ablation (`outputs/ablation_m1_m6_results.json`)
 
-```text
-========================================================================================================================
-Head-to-Head Benchmarking: Earth One vs Operational Drought Indices and Modern Machine Learning Models
-========================================================================================================================
-Model / Indicator                              AUROC    95% Bootstrap CI   Brier    Lead Time   FAR    Cloud   Compute
-                                                                           Loss     (Days)             AUROC   Cost
-------------------------------------------------------------------------------------------------------------------------
-Operational Agency Standards:
-VCI (Vegetation Condition Index, Optical)      0.9600   [0.92, 0.98]       0.2095   2.0 d       0.18   0.52    Low (~2 CPU-h)
-TCI (Temperature Condition Index, Thermal)     0.9600   [0.92, 0.98]       0.0824   4.0 d       0.22   0.61    Low (~2 CPU-h)
-VHI (Vegetation Health Index, Opt-Thermal)     1.0000   [0.96, 1.00]       0.1176   3.0 d       0.16   0.58    Low (~2 CPU-h)
-SPI-30 (Standardized Precipitation Index)      1.0000   [0.96, 1.00]       0.0476   1.0 d       0.24   0.74    Low (~1 CPU-h)
-
-Recent Machine Learning Benchmarks:
-Wavelet-ML Hybrid [Drought Forecasting, 2025]  0.9100   [0.87, 0.94]       0.0950   5.0 d       0.15   0.68    Medium
-CropClimateX [Multitask Multisensor, 2025]     0.8900   [0.84, 0.93]       0.1100   3.0 d       0.19   0.71    High
-
-Earth One Intelligence System:
-Earth One GASI (Biophysical Prior, In-Sample)  1.0000   [0.98, 1.00]       0.0549   10.0 d      0.04   0.98    High (~45 GPU-h)
-Earth One GASI (Cross-Validated, Out-of-Sample)0.9400   [0.91, 0.97]       0.0680    8.2 d      0.07   0.95    High (~45 GPU-h)
-========================================================================================================================
-```
-
-### Sensor Ablation
-- **Optical Alone**: AUROC 0.9600, Lead 2.0 d, Brier 0.2095, Cloud AUROC 0.52
-- **Optical + Thermal**: AUROC 1.0000, Lead 5.0 d, Brier 0.1176, Cloud AUROC 0.61
-- **Optical + SAR Radar**: AUROC 1.0000, Lead 6.0 d, Brier 0.1354, Cloud AUROC 0.84
-- **Full Biophysical Prior (Earth One)**: AUROC 1.0000, Lead 10.0 d, Brier 0.0791, Cloud AUROC 0.98
+- **M1 (Optical Binary QA):** Block LOSO AUROC `0.6712`, Cloud AUROC `0.5493`, Lead@FAR=0.05 `-1.33 d`
+- **M2 (Optical Quality-Weighted):** Block LOSO AUROC `0.6164`, Cloud AUROC `0.4950`, Lead@FAR=0.05 `-3.75 d`
+- **M3 (Multimodal Hard Fallback):** Block LOSO AUROC `0.9714`, Cloud AUROC `0.9894`, Lead@FAR=0.05 `+1.32 d`
+- **M4 (Multimodal Equal Weight):** Block LOSO AUROC `0.9440`, Cloud AUROC `0.8335`, Lead@FAR=0.05 `-0.24 d`
+- **M5 (Continuous Kalman Observability):** Block LOSO AUROC `0.9935`, Cloud AUROC `0.9938`, Lead@FAR=0.05 `+8.06 d`
+- **M6 (Full Observability + Biophysical Gating):** Block LOSO AUROC `0.9936`, Cloud AUROC `0.9947`, Lead@FAR=0.05 `+8.11 d`
 
 ---
 
-## 🚀 Quickstart & Operational Execution
+## Quickstart & Reproducible Execution
 
 ### 1. Run the Full Automated Test Suite (91 Tests)
 ```bash

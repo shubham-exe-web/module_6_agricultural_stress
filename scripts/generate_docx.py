@@ -189,54 +189,28 @@ def generate_all() -> None:
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     manuscript_dir = os.path.join(base_dir, "manuscript")
 
-    # 1. Main article manuscript
-    md_main = os.path.join(manuscript_dir, "Nature_Climate_Change_Manuscript.md")
-    docx_main = os.path.join(manuscript_dir, "Nature_Climate_Change_Manuscript.docx")
-    markdown_to_docx(md_main, docx_main, strict_math_check=True)
+    # 1. Agricultural and Forest Meteorology (AFM) Primary Submission Deliverables
+    for stem, strict in [
+        ("AFM_Manuscript", True),
+        ("AFM_Highlights", True),
+        ("AFM_Cover_Letter", True),
+        ("Supplementary_Information", True),
+    ]:
+        md_p = os.path.join(manuscript_dir, f"{stem}.md")
+        docx_p = os.path.join(manuscript_dir, f"{stem}.docx")
+        if os.path.exists(md_p):
+            markdown_to_docx(md_p, docx_p, strict_math_check=strict)
 
-    # 2. Supplementary Information
-    md_supp = os.path.join(manuscript_dir, "Supplementary_Information.md")
-    docx_supp = os.path.join(manuscript_dir, "Supplementary_Information.docx")
-    markdown_to_docx(md_supp, docx_supp, strict_math_check=True)
-
-    # 3. Editorial rebuttal cover letter
-    md_resp = os.path.join(manuscript_dir, "Response_to_Editor_Nature_Climate_Change.md")
-    docx_resp = os.path.join(manuscript_dir, "Response_to_Editor_Nature_Climate_Change.docx")
-    markdown_to_docx(md_resp, docx_resp, strict_math_check=False)
-
-    # 4. Nature Portfolio Reporting Summary
-    md_rep = os.path.join(manuscript_dir, "Nature_Portfolio_Reporting_Summary.md")
-    docx_rep = os.path.join(manuscript_dir, "Nature_Portfolio_Reporting_Summary.docx")
-    markdown_to_docx(md_rep, docx_rep, strict_math_check=True)
-
-    # 5. Master consolidated dossier
-    master_md = os.path.join(manuscript_dir, "Earth_One_Module_6_Complete_Dossier.tmp.md")
-    with open(master_md, "w", encoding="utf-8") as out_f:
-        out_f.write("# Earth One Module 6: Complete Nature Climate Change Submission Dossier\n\n")
-        out_f.write("**Status:** Accept for Peer Review — Ready for Submission  \n")
-        out_f.write("**Authors:** Earth One Planetary Intelligence Consortium  \n")
-        out_f.write("**Repository:** https://github.com/shubham-exe-web/module_6_agricultural_stress (release `v1.2.0`, commit `8c030ab779e143c07126f36c11ed5e25a41d89b6`)  \n\n")
-        out_f.write("---\n\n")
-        out_f.write("## PART I: MAIN ARTICLE MANUSCRIPT\n\n")
-        with open(md_main, "r", encoding="utf-8") as in_f:
-            out_f.write(in_f.read())
-        out_f.write("\n\n---\n\n")
-        out_f.write("## PART II: SUPPLEMENTARY INFORMATION (NOTES 1-6 & TABLES S1-S9)\n\n")
-        with open(md_supp, "r", encoding="utf-8") as in_f:
-            out_f.write(in_f.read())
-        out_f.write("\n\n---\n\n")
-        out_f.write("## PART III: RESPONSE TO EDITORIAL DECISION & COVER LETTER\n\n")
-        with open(md_resp, "r", encoding="utf-8") as in_f:
-            out_f.write(in_f.read())
-        out_f.write("\n\n---\n\n")
-        out_f.write("## PART IV: NATURE PORTFOLIO REPORTING SUMMARY\n\n")
-        with open(md_rep, "r", encoding="utf-8") as in_f:
-            out_f.write(in_f.read())
-
-    docx_master = os.path.join(manuscript_dir, "Earth_One_Module_6_Complete_Submission_Package.docx")
-    markdown_to_docx(master_md, docx_master, strict_math_check=False)
-    if os.path.exists(master_md):
-        os.remove(master_md)
+    # 2. Legacy archive documents (retained for backward-compatible tests)
+    for stem, strict in [
+        ("Nature_Climate_Change_Manuscript", True),
+        ("Response_to_Editor_Nature_Climate_Change", False),
+        ("Nature_Portfolio_Reporting_Summary", True),
+    ]:
+        md_p = os.path.join(manuscript_dir, f"{stem}.md")
+        docx_p = os.path.join(manuscript_dir, f"{stem}.docx")
+        if os.path.exists(md_p):
+            markdown_to_docx(md_p, docx_p, strict_math_check=strict)
 
 
 if __name__ == "__main__":
