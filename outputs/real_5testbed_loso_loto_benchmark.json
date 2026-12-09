@@ -1,5 +1,5 @@
 {
-  "benchmark_version": "2.1.4",
+  "benchmark_version": "2.1.5",
   "data_provenance": {
     "registry_file": "configs/testbed_season_registry.json",
     "meteorology": "NASA POWER daily point agroclimatology (2005-2023; native source spatial resolution, not 250 m grids)",

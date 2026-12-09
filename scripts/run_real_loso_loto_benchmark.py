@@ -1,13 +1,17 @@
 """
-100% Real-Data 5-Testbed (10-Season) Empirical LOSO & LOTO Benchmark (v2.1.2).
+100% Real-Data 5-Testbed (10-Season) Empirical LOSO & LOTO Benchmark (v2.1.5).
 
 Methodological safeguards:
-  1. Event-level classification and lead-time calculation use the IDENTICAL
+  1. Outer-fold-isolated retrospective climatologies: in every outer LOSO fold
+     (and inner cross-fitting fold), the held-out year is excluded from both
+     NASA POWER and MODIS reference distributions used to standardize BOTH
+     training and held-out seasons.
+  2. Event-level classification and lead-time calculation use the IDENTICAL
      3-consecutive-day sustained exceedance rule on 7-day trailing rolling-mean
      probabilities.
-  2. Event-level threshold is calibrated on the EXACT SAME season-level maximum
-     sustained (3-day) 7-day rolling-mean statistic across training-fold control
-     seasons (conservative zero-in-sample-FA threshold; because only 4-5 control
+  3. Event-level threshold uses inner leave-one-control-out cross-fitting on
+     training-fold control seasons (cross-fitted maximum training-control threshold;
+     with 4-5 control seasons, a 5% event-level FAR cannot be precisely estimated).
      seasons exist, a 5% event-level FAR is not claimed).
   3. Missed events are recorded explicitly as None (Miss / FN), NEVER as 0.0 d;
      mean lead time is computed strictly over detected (Hit) events with n_detected
@@ -539,7 +543,7 @@ def evaluate_real_loso_loto(panel: dict) -> dict:
         return out
 
     return {
-        "benchmark_version": "2.1.4",
+        "benchmark_version": "2.1.5",
         "data_provenance": {
             "registry_file": "configs/testbed_season_registry.json",
             "meteorology": "NASA POWER daily point agroclimatology (2005-2023; native source spatial resolution, not 250 m grids)",
@@ -572,7 +576,7 @@ def main() -> None:
     out_path = os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=2)
-    print(f"[✓] Saved v2.1.4 real-data 5-testbed LOSO/LOTO benchmark to {out_path}")
+    print(f"[✓] Saved v2.1.5 real-data 5-testbed LOSO/LOTO benchmark to {out_path}")
     print("  Event-level LOSO:", res["event_level_summary"]["loso"], "| detected leads:", res["event_level_summary"]["loso_detected_leads"])
     print("  Event-level LOTO:", res["event_level_summary"]["loto"], "| detected leads:", res["event_level_summary"]["loto_detected_leads"])
     print("  Fitted LOSO weights:", res["loso_fitted_weights"])

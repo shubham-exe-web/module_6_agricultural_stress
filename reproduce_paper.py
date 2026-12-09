@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Single-Command Reproducibility Runner for Agricultural and Forest Meteorology
-Submission Package (v2.1.4).
+Submission Package (v2.1.5).
 
 Usage:
   python3 reproduce_paper.py --mode quick   # Runs real 5-testbed LOSO/LOTO, 4-tower validation, synthetic M1-M6 ablation, tests & checksums

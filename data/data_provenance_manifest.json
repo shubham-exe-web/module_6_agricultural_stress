@@ -247,7 +247,7 @@
   },
   "artifact_checksums": {
     ".zenodo.json": {
-      "sha256": "3c166675aeb7f0fc8684ee79ace31ae005eff379de89057c5af14e281be37af2",
+      "sha256": "64cf123f36cff4c5ebd1466e795d026c4cc1e4a62dcb80365064d6895a9ed156",
       "bytes": 1880
     },
     "LICENSE": {
@@ -255,7 +255,7 @@
       "bytes": 5879
     },
     "README.md": {
-      "sha256": "7fb2ff3a5f9df08af38d71d8ae5671421cd17404bd17cc96d3a18c1f37204669",
+      "sha256": "5b37e68c002e0006c574652bb7eabd6cb994fbde2e8bc94060f587ac2581bf5a",
       "bytes": 5753
     },
     "configs/data_contract_v0_1.json": {
@@ -263,8 +263,8 @@
       "bytes": 5428
     },
     "configs/testbed_season_registry.json": {
-      "sha256": "96fcbc50417ecdb11a88119b4719e4170e14ec54930f5cbe61e1bbda48373afa",
-      "bytes": 4635
+      "sha256": "3344b42167af87131b16d3cabb8022acc17dcf8e2fdd7a7971ae7c2757346d33",
+      "bytes": 4991
     },
     "data/raw/testbeds/TB-1_Saunders_NE_modis_mod13q1_ndvi.json": {
       "sha256": "8a77f30e6397c7307eb12e62e4e7d65311d318a3af6b14071ca70f184446adf2",
@@ -355,52 +355,52 @@
       "bytes": 107831
     },
     "manuscript/AFM_Cover_Letter.docx": {
-      "sha256": "0fb8c3a11c81ece127a0d520728c33fadd7977426859ef3f3e36aa36f524d89c",
-      "bytes": 12650
+      "sha256": "63ad5876ab2dda4cf74e6d595db81e2b70877de68039cc793726df87f3c7d33c",
+      "bytes": 12765
     },
     "manuscript/AFM_Cover_Letter.md": {
-      "sha256": "bfd382d8b3cd1a0df55bce9a3a9b94ed7bd08ca8418d0d406a5911b6f4d8a449",
-      "bytes": 3357
+      "sha256": "0d37adf933d89ac1b3e43c99868586c224325886bf63fd5567ebac9eb9388a17",
+      "bytes": 3575
     },
     "manuscript/AFM_Cover_Letter.pdf": {
-      "sha256": "ebd78fd149c6861f56d73b12cfacc9092fd7676b3f975b62af1c955d8d945a3a",
-      "bytes": 83025
+      "sha256": "e04abe0f4c48c90cfa716b8b7a8d0736fcdcb5d6ce5a838d3267a223eaf6e7b9",
+      "bytes": 83290
     },
     "manuscript/AFM_Highlights.docx": {
-      "sha256": "76e2a4c784c197d7f0a038777572d012087aa10ec37bc4eab031f363d9719fb5",
-      "bytes": 10675
+      "sha256": "5c5ac03825c2fa183e3038f26e6fdff6e275611d2c0efeac4f663196777c45c9",
+      "bytes": 10673
     },
     "manuscript/AFM_Highlights.md": {
-      "sha256": "7656c3bcd2d19e42f0808d864406b9cbf0bf127df23099da87a73e78394ea777",
-      "bytes": 348
+      "sha256": "91af93ebed56fb2f9fb7f8a395664f5e5c0d591111f5e065486b0cfae5db3569",
+      "bytes": 350
     },
     "manuscript/AFM_Highlights.pdf": {
-      "sha256": "248ce82de12fc2ee6130bb6c1589eb0b895b34e94b49bbf015181393b3e6be25",
-      "bytes": 27025
+      "sha256": "53d73f814f07a3d79e1c5a95a4743b32bb38374e4786e1cbaed2218f9dcf9f17",
+      "bytes": 26891
     },
     "manuscript/AFM_Manuscript.docx": {
-      "sha256": "11245b8422c2ab8b4844ab871ec6e20d16ba9f9a3873917f456c372078836ff8",
-      "bytes": 3121122
+      "sha256": "91d5b71a4e91e222c546426109e8f8cc0e27dcdf1d29f9a2629634356347615e",
+      "bytes": 3121437
     },
     "manuscript/AFM_Manuscript.md": {
-      "sha256": "a379b0ddc4d0340daa35326845897ba3baeeeda5e94838eaca8c24efdb23b377",
-      "bytes": 35558
+      "sha256": "b5f86d53058de9e883be7cd4f885d76ebc588e3b45b4e285d380d2d683b54900",
+      "bytes": 36150
     },
     "manuscript/AFM_Manuscript.pdf": {
-      "sha256": "c45533f0ab1819e2c58165d64fc3377015b1304670224cb2a0cfc4fabbd0d4f2",
-      "bytes": 1482131
+      "sha256": "8597f36644ccf4f777bb38c0e920628a0b8429020104d21d4bd068dd42c70b8d",
+      "bytes": 1484303
     },
     "manuscript/Supplementary_Information.docx": {
-      "sha256": "d5986d8b2cf974cd5db179982466db3f8b967a1d244019e4655978f4c282c9b5",
-      "bytes": 1301323
+      "sha256": "6327c5aafddf837dd152338ad0365d032954891eab192fa9cf7f69de2eef4bf1",
+      "bytes": 1301326
     },
     "manuscript/Supplementary_Information.md": {
-      "sha256": "72a1deef3ffbd576f73d43f5fc14f3cb9f5bc911f4a41b578632a9a1959e702f",
+      "sha256": "f46b33225edcd0d78d1dd55887fa45b02410146acf79e0f1fd3d5c688784cf98",
       "bytes": 18144
     },
     "manuscript/Supplementary_Information.pdf": {
-      "sha256": "1796ffbd4b34c0ccb5d84070a7f566ea43bfd29a0b1f27ac558421f34811511c",
-      "bytes": 1181347
+      "sha256": "f5458d940322771166921e48b6b9547f22743d45199406ec6cceab9a636f9f0e",
+      "bytes": 1181344
     },
     "outputs/ablation_m1_m6_results.json": {
       "sha256": "5422083bc7cf2051e55ee8f88696f0e45dada3560ec28cd6b5f46c088c583ed8",
@@ -415,11 +415,11 @@
       "bytes": 3147
     },
     "outputs/real_5testbed_loso_loto_benchmark.json": {
-      "sha256": "d2c5e0ef6485ff1deef40cc70e1152ce90cfc50dc438a2a2a40ec9f90da3bec6",
+      "sha256": "004d71db8d68b14e56b861540a2589278b681b274b798d8d0a418d1a7e30a978",
       "bytes": 12087
     },
     "reproduce_paper.py": {
-      "sha256": "9858ec3b377e424f62d399b7b124707a871e6360d693d7a8357b8bb44570ca10",
+      "sha256": "5f0652db1dc1c1bc530cc464a776c5ae3cf50bc4bf09bb60437ca8fcd5846d7d",
       "bytes": 4937
     },
     "scripts/fetch_flux_tower_data.py": {
@@ -455,18 +455,18 @@
       "bytes": 7398
     },
     "scripts/run_real_loso_loto_benchmark.py": {
-      "sha256": "1bacb295dfdc5fe4ba0caa5b9d6bc129fa56982f5cb51b74e613f0745673cf76",
-      "bytes": 29321
+      "sha256": "ee2c3aecf9b514afe7e5ebcf194224b4e6db97699cec64b56072a39b7a6fb52e",
+      "bytes": 29592
     },
-    "outputs/pytest_v2.1.4_report.txt": {
-      "sha256": "e40d73e5371e1f8bd7c78b2a8ea036fbbd474519cc0462c30f0516848e8671fb",
+    "outputs/pytest_v2.1.5_report.txt": {
+      "sha256": "8dac6bae2bcbe14715d892a856b13c30c2de84c59fbc6ef1f1975e2f2fed4295",
       "bytes": 9454
     },
-    "outputs/pytest_v2.1.4_report.xml": {
-      "sha256": "30404895f8a674c1447302117004e57a570d0502f1fc184f8d8c7b8799a0c530",
+    "outputs/pytest_v2.1.5_report.xml": {
+      "sha256": "046233793e33f14ebd71fa8d8da19402c1444bf5baad58480a3d680c85213f66",
       "bytes": 10756
     }
   },
-  "release_tag": "v2.1.4",
+  "release_tag": "v2.1.5",
   "target_journal": "Agricultural and Forest Meteorology (Elsevier)"
 }
