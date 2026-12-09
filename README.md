@@ -8,13 +8,13 @@
 **Author:** Shubham Sharma  
 **Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India  
 **Correspondence:** `ss677997@gmail.com`  
-**Repository:** https://github.com/shubham-exe-web/module_6_agricultural_stress (release `v2.1.3`)
+**Repository:** https://github.com/shubham-exe-web/module_6_agricultural_stress (release `v2.1.4`)
 
 Reproducible biophysical modeling, eddy-covariance flux-tower evaluation, and real-data NASA POWER + MODIS `MOD13Q1` LOSO/LOTO codebase investigating when coupled land–atmosphere indicators improve agricultural stress detection and when irrigation or wet-spring regimes cause them to decouple.
 
 ---
 
-## Verified Empirical Results (Single Source of Truth — `v2.1.3`)
+## Verified Empirical Results (Single Source of Truth — `v2.1.4`)
 
 ### 1. Four-Tower Eddy-Covariance Cropland Validation (`outputs/event_level_and_independent_validation.json`)
 
@@ -35,8 +35,8 @@ Computed directly from **34,695 real daily NASA POWER point records (2005–2023
 | TCI (NASA POWER $T_s$) | 0.6400 | 0.5325 (0.307 to 0.736) | 0.3079 | Thermal skin-temperature baseline |
 | VHI (MODIS + POWER) | 0.6000 | 0.6489 (0.443 to 0.827) | 0.2467 | Optical–thermal baseline |
 | VCI (MODIS $9 \times 9$ NDVI) | 0.7000 | 0.6952 (0.488 to 0.853) | 0.2864 | Optical baseline (fold-excluded) |
-| **Multimodal (LOSO, 10 folds)** | 0.6800 | 0.5576 (0.332 to 0.796) | 0.2739 | **TB-5 Nakuru: 0.987 vs. 0.859; TB-1 Nebraska: 0.701 vs. 0.670** |
-| **Multimodal (LOTO, 5 folds)** | **0.7200** | 0.5964 (0.416 to 0.789) | 0.2612 | Decoupled in irrigated TB-2 (0.219) & wet-spring TB-3 (0.296) |
+| **Multimodal (LOSO, 10 folds)** | 0.6400 | 0.5460 (0.321 to 0.787) | 0.2791 | **TB-5 Nakuru: 0.984 vs. 0.859; TB-1 Nebraska: 0.702 vs. 0.670** |
+| **Multimodal (LOTO, 5 folds)** | **0.7200** | 0.5964 (0.416 to 0.789) | 0.2612 | Decoupled in irrigated TB-2 (0.226) & wet-spring TB-3 (0.273) |
 
 ### 3. Controlled Synthetic 20-Day Cloud-Occlusion Simulation (`outputs/ablation_m1_m6_results.json`)
 
@@ -57,7 +57,7 @@ python3 scripts/fetch_real_testbed_observations.py
 python3 reproduce_paper.py --mode quick
 
 # 4. Run pytest with JUnit XML & text execution report
-python3 -m pytest -v --junitxml=outputs/pytest_v2.1.3_report.xml | tee outputs/pytest_v2.1.3_report.txt
+python3 -m pytest -v --junitxml=outputs/pytest_v2.1.4_report.xml | tee outputs/pytest_v2.1.4_report.txt
 ```
 
 ---
@@ -70,7 +70,7 @@ module_6_agricultural_stress/
 ├── data/               # data_provenance_manifest.json (SHA-256) & raw NASA POWER/MODIS inputs
 ├── figures/            # 11 publication-grade 300-DPI empirical figures (Fig1-Fig5 & FigS1-FigS6)
 ├── manuscript/         # AFM_Manuscript, AFM_Highlights, AFM_Cover_Letter, Supplementary_Information (.md/.docx/.pdf)
-├── outputs/            # Machine-readable JSON benchmarks & pytest v2.1.3 execution reports
+├── outputs/            # Machine-readable JSON benchmarks & pytest v2.1.4 execution reports
 ├── scripts/            # Data retrieval, real LOSO/LOTO, 4-tower validation, synthetic ablation, figure & DOCX builders
 ├── src/earth_one_agri/ # Mass-conservative FAO-56 water balance, observability Kalman fusion, validation metrics
 └── tests/              # Automated unit tests verifying physics, real-data LOSO/LOTO, flux towers, and checksums

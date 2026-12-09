@@ -414,8 +414,8 @@ def make_si_figures(flux_arrays: dict, ev_json: dict, punjab_json: dict) -> None
     plt.savefig(os.path.join(FIG_DIR, "FigS2_loso_roc_comparison.png"))
     plt.close(fig)
 
-    # Fig S3: Computed event-level FAR-matched lead times
-    fails = [e for e in ev_json["historical_event_level_validation"]["events"] if e["role"] == "failure_event"]
+    # Fig S3: Controlled synthetic event-level FAR-matched lead times
+    fails = [e for e in ev_json["synthetic_fixture_event_validation"]["events"] if e["role"] == "failure_event"]
     fig, ax = plt.subplots(figsize=(8.0, 3.8))
     x = np.arange(len(fails)); w = 0.34
     ax.bar(x - w/2, [e["loso_far05_lead_days"] for e in fails], width=w, color=NAVY, label="LOSO Lead (FAR = 0.05)")

@@ -1,4 +1,4 @@
-"""
+r"""
 Automated verification tests for the 10-Point Revision & Validation Plan:
   - Formal GASI mathematical definition, bounds, rate, and integral
   - Non-circular FAO-56 Ks and non-circular SAR topsoil assimilation
@@ -280,7 +280,7 @@ class TestRevision10PointSuite(unittest.TestCase):
 
         with open(os.path.join(BASE_DIR, "outputs", "event_level_and_independent_validation.json"), "r", encoding="utf-8") as f:
             ev_data = json.load(f)
-        hist_summary = ev_data["historical_event_level_validation"]["summary"]
+        hist_summary = ev_data["synthetic_fixture_event_validation"]["summary"]
         self.assertEqual(hist_summary["n_events_total"], 10)
         self.assertEqual(hist_summary["loso_contingency"]["POD"], 1.0)
         self.assertEqual(hist_summary["loso_contingency"]["FPR"], 0.0)

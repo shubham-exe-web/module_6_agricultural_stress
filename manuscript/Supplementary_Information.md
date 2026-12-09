@@ -4,7 +4,7 @@
 **Author:** Shubham Sharma  
 **Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India  
 **Correspondence:** Shubham Sharma (`ss677997@gmail.com`)  
-**Release:** `v2.1.3` (https://github.com/shubham-exe-web/module_6_agricultural_stress)
+**Release:** `v2.1.4` (https://github.com/shubham-exe-web/module_6_agricultural_stress)
 
 ---
 
@@ -43,7 +43,7 @@ $$T_s(t) = \left(\frac{\text{LW}_{\text{out}}(t) - (1 - \varepsilon)\text{LW}_{\
 
 ## Supplementary Note S2: Five-Testbed Registry, NASA POWER Meteorology, and MODIS `MOD13Q1` Subsetting
 
-Pre-specified failure/control years, administrative yield anomalies, and growing-season DOY windows are archived in `configs/testbed_season_registry.json`. Meteorological inputs (`data/raw/testbeds/*_nasa_power_2005_2023.json`) are daily point extracts from the NASA POWER Agroclimatology API preserving native source spatial resolution (coarse regional sampling locations, not $250\,\text{m}$ meteorological grids). Optical NDVI inputs (`data/raw/testbeds/*_modis_mod13q1_ndvi.json`) are retrieved from the ORNL DAAC MODIS Terra `MOD13Q1` 16-day composite REST API with `kmAboveBelow=1&kmLeftRight=1` (a $9 \times 9$ pixel neighborhood at $231.656\,\text{m}$ cell spacing, $\approx 2.1 \times 2.1\,\text{km}$ spatial mean without a pixel-level cropland mask or VI-quality filtering), carried forward causally onto daily steps. Each testbed includes 5–6 MODIS reference years, and **the evaluated year is strictly excluded** from both NASA POWER and MODIS DOY climatologies in every fold.
+Pre-specified failure/control years, administrative yield anomalies, and growing-season DOY windows are archived in `configs/testbed_season_registry.json`. Meteorological inputs (`data/raw/testbeds/*_nasa_power_2005_2023.json`) are daily point extracts from the NASA POWER Agroclimatology API preserving native source spatial resolution (coarse regional sampling locations, not $250\,\text{m}$ meteorological grids). Optical NDVI inputs (`data/raw/testbeds/*_modis_mod13q1_ndvi.json`) are retrieved from the ORNL DAAC MODIS Terra `MOD13Q1` 16-day composite REST API with `kmAboveBelow=1&kmLeftRight=1` (a $9 \times 9$ pixel neighborhood at $231.656\,\text{m}$ cell spacing, $\approx 2.1 \times 2.1\,\text{km}$ spatial mean without a pixel-level cropland mask or VI-quality filtering), carried forward causally onto daily steps. Each paired testbed uses a common independent 5-year pre-evaluation reference period strictly preceding both the failure and control seasons (TB-1: 2007–2011; TB-2: 2010–2014; TB-3: 2012–2016; TB-4: 2014–2018; TB-5: 2015–2019), ensuring neither evaluated season contributes to its own baseline. In every outer LOSO fold, the held-out year is strictly excluded from both NASA POWER and MODIS reference distributions used to standardize both training and held-out seasons (retrospective leave-one-year-out normalization, distinct from prospective real-time forecasting).
 
 ### Table S2 — Pre-Specified Regional Testbed Registry (`configs/testbed_season_registry.json`)
 
@@ -84,20 +84,20 @@ All event-level metrics in Table S4 are computed directly by `scripts/run_real_l
 
 ### Table S4 — Real-Data 10-Season Event-Level LOSO & LOTO Evaluation (`outputs/real_5testbed_loso_loto_benchmark.json`)
 
-| Event ID | Testbed & Year | Role (Yield Anomaly) | Days | First Sustained VCI Stress Day in Window (DOY) | Cross-Fitted Max-Control $\tau$ (LOSO) | Peak 3-d Prob (LOSO / LOTO) | Detected Lead (LOSO / LOTO, d) | Status (LOSO / LOTO) |
+| Event ID | Testbed & Year | Role (Yield Anomaly) | Days | First Sustained VCI Stress Day in Window (DOY) | Cross-Fitted Max-Control $\tau$ (LOSO / LOTO) | Peak 3-d Prob (LOSO / LOTO) | Detected Lead (LOSO / LOTO, d) | Status (LOSO / LOTO) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **E1_2012_NE** | TB-1 Nebraska (2012) | Failure (−26.8%) | 131 | 193 | 0.9800 | 0.981 / 0.978 | −37.0 / — | Hit / Miss |
-| **C1_2014_NE** | TB-1 Nebraska (2014) | Control (+8.4%) | 131 | — | 0.9448 | 0.650 / 0.687 | — / — | TN / TN |
-| **E2_2015_PB** | TB-2 Punjab (2015) | Failure (−14.2%) | 131 | 177 | 0.9413 | 0.740 / 0.861 | — / — | Miss / Miss |
-| **C2_2016_PB** | TB-2 Punjab (2016) | Control (+8.5%) | 131 | — | 0.9186 | 0.931 / 0.941 | — / — | FP / FP |
-| **E3_2018_ES** | TB-3 Seville (2018) | Failure (−18.5%) | 131 | 45 (window start) | 0.9176 | 0.671 / 0.637 | — / — | Miss / Miss |
-| **C3_2017_ES** | TB-3 Seville (2017) | Control (+7.2%) | 131 | — | 0.9044 | 0.492 / 0.528 | — / — | TN / TN |
-| **E4_2021_MT** | TB-4 Mato Grosso (2021) | Failure (−21.4%) | 131 | 45 (window start) | 0.9056 | 0.709 / 0.733 | — / — | Miss / Miss |
-| **C4_2019_MT** | TB-4 Mato Grosso (2019) | Control (+6.8%) | 131 | — | 0.9579 | 0.784 / 0.749 | — / — | TN / TN |
-| **E5_2022_KE** | TB-5 Nakuru (2022) | Failure (−38.6%) | 141 | 75 | 0.8850 | 0.781 / 0.756 | — / — | Miss / Miss |
-| **C5_2020_KE** | TB-5 Nakuru (2020) | Control (+5.4%) | 141 | — | 0.9239 | 0.543 / 0.521 | — / — | TN / TN |
+| **E1_2012_NE** | TB-1 Nebraska (2012) | Failure (−26.8%) | 131 | 193 | 0.9865 / 0.9917 | 0.979 / 0.978 | — / — | Miss / Miss |
+| **C1_2014_NE** | TB-1 Nebraska (2014) | Control (+8.4%) | 131 | — | 0.9808 / 0.9917 | 0.671 / 0.687 | — / — | TN / TN |
+| **E2_2015_PB** | TB-2 Punjab (2015) | Failure (−14.2%) | 131 | 177 | 0.9569 / 0.9204 | 0.775 / 0.861 | — / — | Miss / Miss |
+| **C2_2016_PB** | TB-2 Punjab (2016) | Control (+8.5%) | 131 | — | 0.9277 / 0.9204 | 0.945 / 0.941 | — / — | FP / FP |
+| **E3_2018_ES** | TB-3 Seville (2018) | Failure (−18.5%) | 131 | 45 (window start) | 0.9330 / 0.9120 | 0.669 / 0.637 | — / — | Miss / Miss |
+| **C3_2017_ES** | TB-3 Seville (2017) | Control (+7.2%) | 131 | — | 0.9113 / 0.9120 | 0.498 / 0.528 | — / — | TN / TN |
+| **E4_2021_MT** | TB-4 Mato Grosso (2021) | Failure (−21.4%) | 131 | 45 (window start) | 0.9145 / 0.9542 | 0.702 / 0.733 | — / — | Miss / Miss |
+| **C4_2019_MT** | TB-4 Mato Grosso (2019) | Control (+6.8%) | 131 | — | 0.9669 / 0.9542 | 0.788 / 0.749 | — / — | TN / TN |
+| **E5_2022_KE** | TB-5 Nakuru (2022) | Failure (−38.6%) | 141 | 75 | 0.9038 / 0.9013 | 0.773 / 0.756 | — / — | Miss / Miss |
+| **C5_2020_KE** | TB-5 Nakuru (2020) | Control (+5.4%) | 141 | — | 0.9447 / 0.9013 | 0.545 / 0.521 | — / — | TN / TN |
 
-*Note: Summary totals — LOSO: 1 hit (`E1_2012_NE`, detected lead $-37.0\,\text{d}$), 4 misses, 1 false alarm (`C2_2016_PB`), 4 correct rejections ($\text{POD}=0.20$, $\text{FPR}=0.20$, $\text{FAR}=0.500$); LOTO: 0 hits, 5 misses, 1 false alarm, 4 correct rejections ($\text{POD}=0.00$, $\text{FPR}=0.20$). Elevated meteorological drought scores during the irrigated Punjab control season (`C2_2016_PB`) raise the pooled cross-fitted threshold across all folds (0.885–0.980), underscoring the need for regime-conditioned thresholding. **Nebraska 2012 VPD-Dominated Precursor Diagnostic (strictly distinct from trained model alert):** In `E1_2012_NE`, an extreme VPD spike ($z_{\text{VPD}} = +3.796$) pushed the unweighted 3-indicator mean above $+1.0\,\sigma$ on DOY 135 (58 days ahead of MODIS VCI dropping below 0.35 on DOY 193), while root-zone moisture ($z_{K_s}=-0.243$) and thermal anomaly ($z_{\Delta T_{s-a}}=+0.054$) were not yet elevated (`nebraska_2012_vpd_precursor_diagnostic` in `outputs/real_5testbed_loso_loto_benchmark.json`).*
+*Note: Summary totals — LOSO: 0 hits, 5 misses, 1 false alarm (`C2_2016_PB`), 4 correct rejections ($\text{POD}=0.00$, $\text{FPR}=0.20$, $\text{FAR}=1.00$, $\text{CSI}=0.00$); LOTO: 0 hits, 5 misses, 1 false alarm (`C2_2016_PB`), 4 correct rejections ($\text{POD}=0.00$, $\text{FPR}=0.20$, $\text{FAR}=1.00$, $\text{CSI}=0.00$). Elevated meteorological drought scores during the irrigated Punjab control season (`C2_2016_PB`) raise the pooled cross-fitted threshold across all folds (0.904–0.987 LOSO; 0.901–0.992 LOTO), demonstrating why pooled thresholds across mixed rainfed and irrigated regimes require explicit regime conditioning. **Nebraska 2012 VPD-Dominated Precursor Diagnostic (strictly distinct from trained model alert):** In `E1_2012_NE`, an extreme VPD spike ($z_{\text{VPD}} = +3.796$) pushed the unweighted 3-indicator mean above $+1.0\,\sigma$ on DOY 135 (58 days ahead of MODIS VCI dropping below 0.35 on DOY 193), while root-zone moisture ($z_{K_s}=-0.243$) and thermal anomaly ($z_{\Delta T_{s-a}}=+0.054$) were not yet elevated (`nebraska_2012_vpd_precursor_diagnostic` in `outputs/real_5testbed_loso_loto_benchmark.json`).*
 
 ---
 

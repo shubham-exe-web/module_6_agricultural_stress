@@ -1,6 +1,6 @@
 {
-  "reproducibility_statement": "All historical event-level LOSO/LOTO metrics are computed directly from daily trajectories in data/sample_quick_benchmark.npz, and all flux-tower energy, evapotranspiration, soil-moisture, and surface-to-air temperature metrics are computed directly from the four CC-BY-4.0 daily AmeriFlux/ICOS CSVs archived under Zenodo DOI 10.5281/zenodo.24085324 (zero hard-coded statistics).",
-  "historical_event_level_validation": {
+  "reproducibility_statement": "synthetic_fixture_event_validation is computed from the CONTROLLED SYNTHETIC 250-trajectory fixture (data/sample_quick_benchmark.npz) and is NOT real historical regional validation (see outputs/real_5testbed_loso_loto_benchmark.json for real NASA POWER + MODIS historical results). empirical_flux_tower_validation is computed directly from the four real CC-BY-4.0 daily AmeriFlux/ICOS CSVs archived under Zenodo DOI 10.5281/zenodo.24085324 (zero hard-coded statistics).",
+  "synthetic_fixture_event_validation": {
     "source_fixture": "data/sample_quick_benchmark.npz",
     "events": [
       {

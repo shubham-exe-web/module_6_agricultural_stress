@@ -148,6 +148,7 @@ def build_real_testbed_panel() -> dict:
     all_rows = []
     season_series = {}
     modis_ref_years_info = {}
+    tb_clims = {}
 
     for tb_idx, tb in enumerate(registry["testbeds"]):
         tb_id, slug, region = tb["testbed_id"], tb["slug"], tb["region"]
@@ -217,6 +218,8 @@ def build_real_testbed_panel() -> dict:
             for k in c_bucket:
                 c_bucket[k].append((yr, rec[k]))
 
+        tb_clims[tb_idx] = {"doy_clim": doy_clim, "modis_by_yr": modis_by_yr}
+
         for role_idx, (yr, role, y_anom, y_lbl) in enumerate([
             (int(tb["failure_season"]["year"]), "failure_event", float(tb["failure_season"]["yield_anomaly_pct"]), 1),
             (int(tb["control_season"]["year"]), "control_season", float(tb["control_season"]["yield_anomaly_pct"]), 0),
@@ -273,6 +276,8 @@ def build_real_testbed_panel() -> dict:
                     "season_id": season_id, "event_id": ev_id, "testbed_idx": tb_idx,
                     "testbed_id": tb_id, "region": region, "year": yr, "role": role,
                     "yield_anomaly_pct": y_anom, "y": y_lbl, "doy": doy,
+                    "ks_raw": rec["ks"], "dt_sa_raw": rec["dt_sa"], "vpd_raw": rec["vpd"],
+                    "gwet_raw": rec["gwet"], "ndvi_curr": ndvi_curr, "ref_doy": ref_doy,
                     "z_ks": z_ks, "z_dt_sa": z_dt, "z_vpd": z_vpd, "z_gwet": z_gwet, "z_ndvi": z_ndvi,
                     "vci_stress": vci_stress, "tci_stress": tci_stress, "vhi_stress": vhi_stress,
                     "p30_anom_stress": float(1.0 / (1.0 + np.exp(-p30_z))),
@@ -281,7 +286,63 @@ def build_real_testbed_panel() -> dict:
                 s_rows.append(row)
             season_series[season_id] = s_rows
 
-    return {"rows": all_rows, "season_series": season_series, "modis_ref_years": modis_ref_years_info}
+    return {
+        "rows": all_rows,
+        "season_series": season_series,
+        "modis_ref_years": modis_ref_years_info,
+        "tb_clims": tb_clims,
+    }
+
+
+def _build_fold_feature_matrix(panel: dict, excluded_years_by_tb: dict[int, set[int]]) -> np.ndarray:
+    """
+    Construct the 5-feature matrix using strictly fold-isolated NASA POWER and MODIS
+    climatologies: for every testbed present in excluded_years_by_tb, all held-out
+    outer/inner fold years are excluded from the reference distribution used to
+    standardize BOTH training and held-out seasons (zero outer-fold covariate leakage).
+    """
+    rows = panel["rows"]
+    tb_clims = panel["tb_clims"]
+
+    modis_ref_cache: dict[int, tuple[np.ndarray, dict[int, list[float]]]] = {}
+    for tb_idx, cinfo in tb_clims.items():
+        excl = excluded_years_by_tb.get(tb_idx, set())
+        ref_by_doy: dict[int, list[float]] = {}
+        for ref_yr, ref_list in cinfo["modis_by_yr"].items():
+            if ref_yr in excl:
+                continue
+            for d_sc, v_sc in ref_list:
+                ref_by_doy.setdefault(d_sc, []).append(v_sc)
+        modis_ref_cache[tb_idx] = (np.array(sorted(ref_by_doy.keys()), dtype=float), ref_by_doy)
+
+    X = np.zeros((len(rows), 5), dtype=float)
+    for i, r in enumerate(rows):
+        tb_idx = r["testbed_idx"]
+        excl = excluded_years_by_tb.get(tb_idx, set())
+        if not excl:
+            X[i] = [r["z_ks"], r["z_dt_sa"], r["z_vpd"], r["z_gwet"], r["z_ndvi"]]
+            continue
+
+        clim = tb_clims[tb_idx]["doy_clim"][r["doy"]]
+        row_excl = excl | {r["year"]}
+
+        def z_fold(val: float, pairs: list[tuple[int, float]], sign: float) -> float:
+            arr = [v for y_c, v in pairs if y_c not in row_excl]
+            mu, sd = float(np.mean(arr)), max(1e-4, float(np.std(arr)))
+            return float(np.clip(sign * (val - mu) / sd, -4.0, 4.0))
+
+        z_ks = z_fold(r["ks_raw"], clim["ks"], -1.0)
+        z_dt = z_fold(r["dt_sa_raw"], clim["dt_sa"], +1.0)
+        z_vpd = z_fold(r["vpd_raw"], clim["vpd"], +1.0)
+        z_gwet = z_fold(r["gwet_raw"], clim["gwet"], -1.0)
+
+        all_ref_doys, ref_by_doy = modis_ref_cache[tb_idx]
+        nearest_d = int(all_ref_doys[np.argmin(np.abs(all_ref_doys - r["ref_doy"]))])
+        ref_vals = ref_by_doy[nearest_d]
+        n_mu, n_sd = float(np.mean(ref_vals)), max(0.02, float(np.std(ref_vals)))
+        z_ndvi = float(np.clip(-(r["ndvi_curr"] - n_mu) / n_sd, -4.0, 4.0))
+        X[i] = [z_ks, z_dt, z_vpd, z_gwet, z_ndvi]
+    return X
 
 
 def evaluate_real_loso_loto(panel: dict) -> dict:
@@ -297,35 +358,49 @@ def evaluate_real_loso_loto(panel: dict) -> dict:
     loto_event_taus = {}
     loso_weights = []
 
+    season_meta = {
+        s: (int(rows[np.where(s_ids == s)[0][0]]["testbed_idx"]), int(rows[np.where(s_ids == s)[0][0]]["year"]))
+        for s in range(10)
+    }
+
     for s in range(10):
         tr, te = (s_ids != s), (s_ids == s)
-        w, b, mu, sd = _fit_logistic_l2(X_multi[tr], y[tr], reg_lambda=5.0)
+        tb_hold, yr_hold = season_meta[s]
+        # Strictly fold-isolated climatology: held-out year excluded from BOTH training and test features
+        X_fold = _build_fold_feature_matrix(panel, {tb_hold: {yr_hold}})
+        w, b, mu, sd = _fit_logistic_l2(X_fold[tr], y[tr], reg_lambda=5.0)
         loso_weights.append(w.tolist())
-        p_tr = _predict_logistic(X_multi[tr], w, b, mu, sd)
-        p_loso[te] = _predict_logistic(X_multi[te], w, b, mu, sd)
+        p_loso[te] = _predict_logistic(X_fold[te], w, b, mu, sd)
         # Cross-fitted maximum training-control threshold: inner leave-one-control-out predictions
         ctrl_season_peaks = []
         for s_tr in range(10):
             if s_tr != s and int(y[s_ids == s_tr][0]) == 0:
+                tb_in, yr_in = season_meta[s_tr]
+                excl_in: dict[int, set[int]] = {tb_hold: {yr_hold}}
+                excl_in.setdefault(tb_in, set()).add(yr_in)
+                X_inner = _build_fold_feature_matrix(panel, excl_in)
                 inner_tr = tr & (s_ids != s_tr)
                 inner_te = (s_ids == s_tr)
-                wi, bi, mui, sdi = _fit_logistic_l2(X_multi[inner_tr], y[inner_tr], reg_lambda=5.0)
-                p_inner = _predict_logistic(X_multi[inner_te], wi, bi, mui, sdi)
+                wi, bi, mui, sdi = _fit_logistic_l2(X_inner[inner_tr], y[inner_tr], reg_lambda=5.0)
+                p_inner = _predict_logistic(X_inner[inner_te], wi, bi, mui, sdi)
                 ctrl_season_peaks.append(_max_sustained_score(_rolling_mean(p_inner, 7), min_consecutive=3))
         loso_event_taus[s] = float(max(ctrl_season_peaks))
 
     for tb in range(5):
         tr, te = (tb_ids != tb), (tb_ids == tb)
+        # LOTO: held-out testbed uses retrospective local unlabeled historical climatology (own year excluded)
         w, b, mu, sd = _fit_logistic_l2(X_multi[tr], y[tr], reg_lambda=5.0)
         p_loto[te] = _predict_logistic(X_multi[te], w, b, mu, sd)
         # Cross-fitted maximum training-control threshold: inner leave-one-control-out predictions
         ctrl_season_peaks = []
         for s_tr in range(10):
             if int(tb_ids[s_ids == s_tr][0]) != tb and int(y[s_ids == s_tr][0]) == 0:
+                tb_in, yr_in = season_meta[s_tr]
+                X_inner = _build_fold_feature_matrix(panel, {tb_in: {yr_in}})
                 inner_tr = tr & (s_ids != s_tr)
                 inner_te = (s_ids == s_tr)
-                wi, bi, mui, sdi = _fit_logistic_l2(X_multi[inner_tr], y[inner_tr], reg_lambda=5.0)
-                p_inner = _predict_logistic(X_multi[inner_te], wi, bi, mui, sdi)
+                wi, bi, mui, sdi = _fit_logistic_l2(X_inner[inner_tr], y[inner_tr], reg_lambda=5.0)
+                p_inner = _predict_logistic(X_inner[inner_te], wi, bi, mui, sdi)
                 ctrl_season_peaks.append(_max_sustained_score(_rolling_mean(p_inner, 7), min_consecutive=3))
         loto_event_taus[tb] = float(max(ctrl_season_peaks))
 
@@ -464,12 +539,13 @@ def evaluate_real_loso_loto(panel: dict) -> dict:
         return out
 
     return {
-        "benchmark_version": "2.1.3",
+        "benchmark_version": "2.1.4",
         "data_provenance": {
             "registry_file": "configs/testbed_season_registry.json",
             "meteorology": "NASA POWER daily point agroclimatology (2005-2023; native source spatial resolution, not 250 m grids)",
             "optical_satellite": "ORNL DAAC MODIS Terra MOD13Q1 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) 16-day NDVI mean carried forward causally; no cropland mask or VI-quality filtering",
-            "loto_geographic_qualification": "Leave-one-testbed-out geographic evaluation with local, unlabeled historical climatology (held-out evaluated year strictly excluded).",
+            "loso_climatology_isolation": "Strictly outer-fold-isolated retrospective climatology: in every outer LOSO fold (and inner cross-fitting fold), the held-out year is excluded from both NASA POWER and MODIS reference distributions used to standardize BOTH training and held-out seasons (zero outer-fold covariate leakage; distinct from prospective operational forecasting because post-event years remain in the 2005-2023 retrospective reference pool).",
+            "loto_geographic_qualification": "Leave-one-testbed-out geographic evaluation with retrospective local, unlabeled historical climatology (held-out evaluated year strictly excluded; distinct from prospective operational forecasting).",
             "threshold_protocol": "Cross-fitted maximum training-control threshold: inner leave-one-control-out sustained (3-consecutive-day) 7-day rolling-mean score across training-fold control seasons; with 4-5 control seasons, a 5% event-level FAR cannot be precisely estimated.",
             "water_balance_constants": WATER_BALANCE_CONSTANTS,
             "total_growing_season_daily_observations": int(len(rows)),
@@ -496,7 +572,7 @@ def main() -> None:
     out_path = os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=2)
-    print(f"[✓] Saved v2.1.3 real-data 5-testbed LOSO/LOTO benchmark to {out_path}")
+    print(f"[✓] Saved v2.1.4 real-data 5-testbed LOSO/LOTO benchmark to {out_path}")
     print("  Event-level LOSO:", res["event_level_summary"]["loso"], "| detected leads:", res["event_level_summary"]["loso_detected_leads"])
     print("  Event-level LOTO:", res["event_level_summary"]["loto"], "| detected leads:", res["event_level_summary"]["loto_detected_leads"])
     print("  Fitted LOSO weights:", res["loso_fitted_weights"])
