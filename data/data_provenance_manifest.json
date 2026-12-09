@@ -271,7 +271,7 @@
       "size_bytes": 6516
     },
     ".zenodo.json": {
-      "sha256": "3a2d9371fe9c99efa2ddb60ab8d16499fb82f9db7e1d914706328ae5e432155b",
+      "sha256": "325ed3ea065b2551938fc8b524bd7d8e526dbe21b9f00fa046c12dbcf96c24e5",
       "size_bytes": 1850
     },
     "manuscript/Response_to_Editor_Nature_Climate_Change.md": {
@@ -319,28 +319,28 @@
       "size_bytes": 2381
     },
     "manuscript/Nature_Climate_Change_Manuscript.docx": {
-      "sha256": "c9da1e312259604105cdb23cd55fbebd781bdb5808cae75c11a8c137a4d0a59d",
-      "size_bytes": 59788
+      "sha256": "42642681e3b722e8c8f5f01afb2872249079a9556f131015d382f1f11d95d95a",
+      "size_bytes": 59787
     },
     "manuscript/Nature_Climate_Change_Manuscript.pdf": {
       "sha256": "417424cf79c068d27da3f5e4151d61a0f1f3eb224c75f5b846fdb9db2439f4dc",
       "size_bytes": 600021
     },
     "manuscript/Supplementary_Information.docx": {
-      "sha256": "d431be69d5335291ed49fa8a7d9bbf8e2bd476f365773dde9fa2ae903aa9f74c",
-      "size_bytes": 1342626
+      "sha256": "276f9fdea25f562f284fad7a0b89e45af008f912b4701eb50bea70d1c8808d08",
+      "size_bytes": 1342625
     },
     "manuscript/Supplementary_Information.pdf": {
-      "sha256": "6a177b83ce0523498977f3d3cfcd1d5e2f7fd6cbc8658e47681ffb38b18b5cd4",
-      "size_bytes": 1895199
+      "sha256": "66f9f9df0947f560b0b45def0ac8e43ec5edd579c02e5542d4081ae6b761f1dd",
+      "size_bytes": 1895188
     },
     "manuscript/Nature_Portfolio_Reporting_Summary.docx": {
-      "sha256": "ab580550e86fe34f5d6fce70d3cd93e63dcde7770cd5ebc219cb278a8340895a",
-      "size_bytes": 14408
+      "sha256": "0aaa417089b5d2bd4465111fba82d9a70277919eb97c969da1ba096a5a857bf9",
+      "size_bytes": 14407
     },
     "manuscript/Response_to_Editor_Nature_Climate_Change.docx": {
-      "sha256": "d8ffc6cf0f5043f9e77f9a86dbc94fcc26f29aaa17ab8816d99c39510ee7f49d",
-      "size_bytes": 31435
+      "sha256": "53d502d2f84e26918c054a2bb194e941d3ef88c70aa03682ab2193d8d915a79d",
+      "size_bytes": 31434
     },
     "manuscript/Earth_One_Module_6_Complete_Submission_Package.docx": {
       "sha256": "36e16b1df6277eb0c316fab55ae5ee9a58c4b507e069ed81118773e33b1d819f",
@@ -351,36 +351,36 @@
       "size_bytes": 5025
     },
     "manuscript/AFM_Manuscript.md": {
-      "sha256": "3f6780f89cfedb74503781d63501bb275ff583af8f63949cd936d37fd3c1bbbc",
-      "size_bytes": 44022
+      "sha256": "34fa6a097b65c7b1ecf28ce90a0918e98624ed294eed1d99e3f9364e077dec3b",
+      "size_bytes": 36892
     },
     "manuscript/AFM_Manuscript.docx": {
-      "sha256": "31dd88776b5337a178ac95b167b6c22967795b4101d8c15189e13bbbc96f5605",
-      "size_bytes": 3205537
+      "sha256": "b9148f8d3ec217878111e6f32521b91b8434dc212f76a1af1864ad9f9bdb04b4",
+      "size_bytes": 3225411
     },
     "manuscript/AFM_Manuscript.pdf": {
-      "sha256": "892518697ee0e270517e936ba3ffc9f163beed0817dc1e0f446252706ce88d13",
-      "size_bytes": 1613842
+      "sha256": "d95b2794862cf55465bfd5586f5af83de300f0829bcfb04012a11afc7556f0fc",
+      "size_bytes": 1601517
     },
     "manuscript/AFM_Highlights.md": {
-      "sha256": "13abac210868419054db9a70d0635809cc4af41dd047addc5fb737d2021d512b",
-      "size_bytes": 352
+      "sha256": "db59363751acb1dd67fcf84e59997ab02f7377dae8f6d562686f1837dc3b64f2",
+      "size_bytes": 348
     },
     "manuscript/AFM_Highlights.docx": {
-      "sha256": "fc05f5fe3b997705a5b74aba35726e46350445fbbcd5017ab5d8973b1e378647",
-      "size_bytes": 10679
+      "sha256": "77afe49732414a31361deab89407c0b2afc67fcd55919acb3e14d125a1f22b3f",
+      "size_bytes": 10676
     },
     "manuscript/AFM_Cover_Letter.md": {
-      "sha256": "d96ce13f7165c729feacb52039b09ad82d176d98b557e96f2170419820627e54",
-      "size_bytes": 3089
+      "sha256": "945438fb2018ab5b526694d8bb29adb4aa6414cbe9713bfb3edb2ab990996504",
+      "size_bytes": 3210
     },
     "manuscript/AFM_Cover_Letter.docx": {
-      "sha256": "ed4e82a15c6c7f3fd030427287dcfe0a3ef2bae8fddf961372f673b96b91497f",
-      "size_bytes": 12408
+      "sha256": "699bb09d798e6bfd4db6016947bb15c5a920c138f36803923fd370894ef25bf7",
+      "size_bytes": 12564
     },
     "scripts/generate_figures.py": {
-      "sha256": "3fd7efcfe5b97eb7e09abad18c5fb34c67d200987e0f1f5a5a9392f0108d7808",
-      "size_bytes": 26562
+      "sha256": "87dc6c5ee5a74765a388407471f128f649ad6335927d1323337b55b32b24a840",
+      "size_bytes": 27391
     },
     "outputs/pytest_v2.0.0_report.txt": {
       "sha256": "7a8c63524e4b4df5f8592548dfa3c73e5de8ad1b0f950090f49b20399886c47a",
@@ -389,7 +389,27 @@
     "outputs/pytest_v2.0.0_report.xml": {
       "sha256": "dd70252c6825971a32180f36ed5dd6072b81eba852ef04c78c5dcff42bacddee",
       "size_bytes": 11648
+    },
+    "scripts/fetch_real_testbed_observations.py": {
+      "sha256": "1b8c3f9f46eb689e2734a4ad60fd950d07066286e7452e18b9477cbbdfef91e9",
+      "size_bytes": 7221
+    },
+    "scripts/run_real_loso_loto_benchmark.py": {
+      "sha256": "5b66f19ece866e13101c974087705e6837520e813adcb11676dc0af458386c63",
+      "size_bytes": 22335
+    },
+    "outputs/real_5testbed_loso_loto_benchmark.json": {
+      "sha256": "84a66f2538e0121db752057811ea1c283f5caab3766d261d8cad566c3b42ad8f",
+      "size_bytes": 7965
+    },
+    "outputs/pytest_v2.1.0_report.txt": {
+      "sha256": "514acdc58fa87e1e2eca88de3e6f6e342617b1a8c808dd73902284a561aeaf8b",
+      "size_bytes": 10171
+    },
+    "outputs/pytest_v2.1.0_report.xml": {
+      "sha256": "b875da2578ce948e8e9257cfaf7c1885abcbb0339ddccb092b4aec8c4bddb784",
+      "size_bytes": 11648
     }
   },
-  "release_tag": "v2.0.0"
+  "release_tag": "v2.1.0"
 }

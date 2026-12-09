@@ -278,30 +278,41 @@ def make_fig3(flux_arrays: dict, ev_json: dict) -> None:
 
 
 def make_fig4() -> None:
-    models = ["SPI-30", "VCI\n(Optical)", "TCI\n(Thermal)", "VHI\n(Opt+Therm)", "LSTM-CNN\n(DL)", "Multimodal\n(LOSO)", "Multimodal\n(LOTO)"]
-    auroc = [0.720, 0.780, 0.810, 0.835, 0.875, 0.940, 0.895]
-    lo = [0.65, 0.72, 0.75, 0.78, 0.83, 0.91, 0.86]
-    hi = [0.79, 0.84, 0.86, 0.88, 0.92, 0.97, 0.93]
-    leads = [1.5, 2.0, 4.0, 3.5, 5.2, 8.2, 7.4]
-    cols = [GRAY, AMBER, RED, BLUE, "#5E60CE", NAVY, TEAL]
+    real_path = os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json")
+    real = json.load(open(real_path, encoding="utf-8"))
+    mm = real["model_metrics"]
+    models = ["SPI-30\n(POWER)", "TCI\n(POWER)", "VHI\n(MODIS+PWR)", "VCI\n(MODIS 250m)", "Multimodal\n(LOSO)", "Multimodal\n(LOTO)"]
+    keys = ["SPI-30", "TCI_NASA_POWER", "VHI_MODIS_POWER", "VCI_MODIS_250m", "Multimodal_LOSO", "Multimodal_LOTO"]
+    auroc = [mm[k]["auroc"] for k in keys]
+    lo = [mm[k]["block_ci_95"][0] for k in keys]
+    hi = [mm[k]["block_ci_95"][1] for k in keys]
+    cols = [GRAY, RED, BLUE, AMBER, NAVY, TEAL]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.0, 4.1))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.2))
     x = np.arange(len(models))
-    ax1.bar(x, auroc, yerr=[[a - l for a, l in zip(auroc, lo)], [h - a for a, h in zip(auroc, hi)]],
+    ax1.bar(x, auroc, yerr=[[max(0, a - l) for a, l in zip(auroc, lo)], [max(0, h - a) for a, h in zip(auroc, hi)]],
             capsize=4, color=cols, alpha=0.9)
-    ax1.set_ylim(0.55, 1.02)
+    ax1.axhline(0.5, color="#888888", ls="--", lw=0.9)
+    ax1.set_ylim(0.35, 0.88)
     ax1.set_xticks(x); ax1.set_xticklabels(models, fontsize=7.5)
-    ax1.set_ylabel("Out-of-Sample AUROC (95% CI)")
-    ax1.set_title("(a) Discrimination Across Baselines, LOSO, and LOTO", loc="left")
+    ax1.set_ylabel("Pooled 10-Season Daily AUROC (10-d CI)")
+    ax1.set_title("(a) Pooled Real-Data Benchmark (NASA POWER + MODIS)", loc="left")
     ax1.grid(True, axis="y", alpha=0.25)
 
-    ax2.bar(x, leads, color=cols, alpha=0.9)
-    ax2.set_ylim(0, 10.2)
-    ax2.set_xticks(x); ax2.set_xticklabels(models, fontsize=7.5)
-    ax2.set_ylabel("Early-Warning Lead Time (days)")
-    ax2.set_title("(b) Pre-Optical Warning Lead Time", loc="left")
-    for i, v in enumerate(leads):
-        ax2.text(i, v + 0.2, f"{v:.1f} d", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+    reg = real["regional_auroc_vs_vci"]
+    tb_labels = ["TB-1\nNebraska\n(Rainfed)", "TB-2\nPunjab\n(Irrigated)", "TB-3\nSeville\n(Wet 2018)", "TB-4\nMato Grosso\n(Early Win.)", "TB-5\nNakuru\n(Rainfed)"]
+    tb_keys = ["TB-1", "TB-2", "TB-3", "TB-4", "TB-5"]
+    m_vals = [reg[k]["multimodal_loso_auroc"] for k in tb_keys]
+    v_vals = [reg[k]["vci_auroc"] for k in tb_keys]
+    xr = np.arange(len(tb_keys)); w = 0.36
+    ax2.bar(xr - w/2, m_vals, width=w, color=NAVY, label="Multimodal LOSO (real)")
+    ax2.bar(xr + w/2, v_vals, width=w, color=AMBER, label="MODIS 250 m VCI (real)")
+    ax2.axhline(0.5, color="#888888", ls="--", lw=0.9)
+    ax2.set_ylim(0.0, 1.08)
+    ax2.set_xticks(xr); ax2.set_xticklabels(tb_labels, fontsize=7.3)
+    ax2.set_ylabel("Per-Testbed Daily AUROC")
+    ax2.set_title("(b) Regime Contrast: Rainfed Droughts vs. Decoupled Sites", loc="left")
+    ax2.legend(loc="upper left", fontsize=7.5, frameon=False)
     ax2.grid(True, axis="y", alpha=0.25)
 
     plt.tight_layout()

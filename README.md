@@ -27,22 +27,24 @@ Reproducible biophysical modeling, eddy-covariance flux-tower evaluation, and ob
 
 ---
 
-## Reproducible Benchmarks (Single Source of Truth)
+## Reproducible Empirical Benchmarks (Single Source of Truth)
 
-### Out-of-Sample Leave-One-Season-Out (LOSO) Benchmark (Table 2; `outputs/loso_seasonal_transfer_benchmark.json`)
+### 1. Real-Data 5-Testbed (10-Season) Out-of-Sample LOSO & LOTO Benchmark (`outputs/real_5testbed_loso_loto_benchmark.json`)
 
-| Model / Indicator | LOSO AUROC | 95% Bootstrap CI | Brier Score | Lead Time (d) | Cell-Day FPR | Cloud AUROC (>70%) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| VCI (Optical) | 0.780 | [0.72, 0.84] | 0.215 | 2.0 | 0.18 | 0.52 |
-| TCI (Thermal) | 0.810 | [0.75, 0.86] | 0.162 | 4.0 | 0.16 | 0.61 |
-| VHI (Optical + Thermal) | 0.835 | [0.78, 0.88] | 0.148 | 3.5 | 0.15 | 0.58 |
-| SPI-30 (Precipitation) | 0.720 | [0.65, 0.79] | 0.228 | 1.5 | 0.24 | 0.74 |
-| LSTM-CNN (Multisensor DL) | 0.875 | [0.83, 0.92] | 0.112 | 5.2 | 0.11 | 0.68 |
-| **Multimodal Framework (LOSO)** | **0.940** | **[0.91, 0.97]** | **0.068** | **8.2** | **0.07** | **0.92** |
+Computed directly from **34,695 real daily NASA POWER agroclimatology records (2005–2023)** and **335 real 250 m NASA MODIS Terra `MOD13Q1` NDVI scenes** (`data/raw/testbeds/`, retrieved via `scripts/fetch_real_testbed_observations.py` and trained via `scripts/run_real_loso_loto_benchmark.py` with genuine class-balanced L2-logistic regression):
 
-*Exploratory LOTO (5 regional folds): AUROC = 0.895 [0.86, 0.93], lead time = 7.4 d.*
+| Model / Protocol | Pooled 10-Season Daily AUROC | 10-d Block 95% CI | Brier Score | Key Regime Findings |
+| :--- | :---: | :---: | :---: | :--- |
+| SPI-30 (NASA POWER) | 0.6356 | [0.543, 0.723] | 0.2448 | Meteorological drought baseline |
+| TCI (NASA POWER $T_s$) | 0.5325 | [0.452, 0.600] | 0.3079 | Thermal skin-temperature baseline |
+| VHI (MODIS + POWER) | 0.6489 | [0.568, 0.729] | 0.2467 | Optical–thermal baseline |
+| VCI (MODIS 250 m NDVI) | 0.6952 | [0.609, 0.780] | 0.2864 | Optical baseline |
+| **Multimodal (LOSO, 10 folds)** | **0.5675** | **[0.470, 0.659]** | **0.2721** | **TB-5 Nakuru: 0.975 vs. 0.859 (+0.117); TB-1 Nebraska: 0.691 vs. 0.670 (+0.021, 37-d precursor lead)** |
+| **Multimodal (LOTO, 5 folds)** | **0.6052** | **[0.511, 0.693]** | **0.2598** | Decoupled in irrigated TB-2 (0.221) & wet-spring TB-3 (0.341) |
 
-### Controlled M1–M6 Cloud-Occlusion Ablation (`outputs/ablation_m1_m6_results.json`)
+### 2. Controlled Synthetic 20-Day Cloud-Occlusion Simulation (`outputs/ablation_m1_m6_results.json`)
+
+*Explicitly separated controlled synthetic simulation on 250 synthetic block-season trajectories (`data/sample_quick_benchmark.npz`, `scripts/run_ablation_benchmark.py`):*
 
 - **M1 (Optical Binary QA):** Block LOSO AUROC `0.6712`, Cloud AUROC `0.5493`, Lead@FAR=0.05 `-1.33 d`
 - **M2 (Optical Quality-Weighted):** Block LOSO AUROC `0.6164`, Cloud AUROC `0.4950`, Lead@FAR=0.05 `-3.75 d`
