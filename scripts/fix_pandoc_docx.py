@@ -322,8 +322,33 @@ def fix_table(table, usable_width_in: float = 7.0) -> None:
                         rpr.append(c_elm)
 
 
+def format_references_hanging_indent(doc: Document) -> int:
+    """Apply journal-style 0.35 in hanging indents and compact spacing to all References entries."""
+    in_refs = False
+    styled = 0
+    for p in doc.paragraphs:
+        txt = p.text.strip()
+        style_name = p.style.name if p.style else ""
+        if style_name.startswith("Heading") and txt.lower() == "references":
+            in_refs = True
+            continue
+        if in_refs:
+            if style_name.startswith("Heading"):
+                break
+            if txt:
+                p.paragraph_format.left_indent = Inches(0.35)
+                p.paragraph_format.first_line_indent = Inches(-0.35)
+                p.paragraph_format.space_before = Pt(1)
+                p.paragraph_format.space_after = Pt(3)
+                p.paragraph_format.line_spacing = 1.05
+                for run in p.runs:
+                    run.font.size = Pt(10)
+                styled += 1
+    return styled
+
+
 def process_docx(in_path: str, out_path: str, landscape_min_cols: int = 7) -> dict:
-    """Repair all tables (with landscape sections for wide tables) and VML horizontal rules."""
+    """Repair all tables (with landscape sections for wide tables), VML HRs, and References."""
     doc = Document(in_path)
     for sec in doc.sections:
         sec.left_margin = Inches(0.75)
@@ -332,6 +357,7 @@ def process_docx(in_path: str, out_path: str, landscape_min_cols: int = 7) -> di
         sec.bottom_margin = Inches(0.75)
 
     vml_replaced = replace_vml_horizontal_rules(doc)
+    refs_styled = format_references_hanging_indent(doc)
     landscape_wrapped = wrap_wide_tables_in_landscape(doc, min_cols=landscape_min_cols)
 
     for table in doc.tables:
@@ -344,6 +370,7 @@ def process_docx(in_path: str, out_path: str, landscape_min_cols: int = 7) -> di
         "tables_fixed": len(doc.tables),
         "landscape_tables": landscape_wrapped,
         "vml_hr_replaced": vml_replaced,
+        "refs_styled": refs_styled,
     }
 
 

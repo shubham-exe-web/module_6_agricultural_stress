@@ -2,11 +2,11 @@
 
 **Date:** December 9, 2026  
 **To:** Editors-in-Chief, *Agricultural and Forest Meteorology* (Elsevier)  
-**From:** Shubham Sharma, School of Studies in Environmental Science, Pandit Ravishankar Shukla University (`ss677997@gmail.com`)
+**From:** Shubham Sharma, School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India (`ss677997@gmail.com`)
 
 Dear Editors-in-Chief,
 
-Please find enclosed my manuscript entitled **“Regime-dependent performance of land–atmosphere indicators for detecting crop stress before optical decline”** for consideration for publication in *Agricultural and Forest Meteorology*.
+Please find enclosed my manuscript entitled **“Regime-dependent performance of land–atmosphere indicators for agricultural stress detection”** for consideration for publication in *Agricultural and Forest Meteorology*.
 
 Operational crop stress monitoring relies heavily on optical vegetation indices that detect canopy deterioration only after chlorophyll breakdown progresses. In this study, I investigate when coupled land–atmosphere indicators—atmospheric evaporative demand, a strictly mass-conservative FAO-56 Penman–Monteith root-zone water balance, surface energy partitioning ($LE$, $H$, evaporative fraction), and radiometric surface-to-air temperature difference ($\Delta T_{s-a} = T_s - T_a$)—improve crop stress detection before optical decline, and when management or non-drought conditions cause these signals to decouple.
 
@@ -16,7 +16,7 @@ All empirical analyses are computed directly from archived public observations p
 2. **Real-data five-testbed LOSO/LOTO evaluation:** Using 34,695 daily NASA POWER point records (2005–2023) and 335 ORNL DAAC MODIS Terra `MOD13Q1` $9 \times 9$ pixel NDVI scenes (`data/raw/testbeds/`) with fold-excluded climatologies, genuine out-of-sample L2-logistic training outperforms MODIS VCI in severe rainfed droughts (Nakuru 2022 AUROC 0.987 vs. 0.859; Nebraska 2012 AUROC 0.701 vs. 0.670; 10-season LOTO AUROC 0.720) while transparently demonstrating physical decoupling under groundwater-buffered irrigation (Punjab 2015) and wet-spring anomalies (Seville 2018).
 3. **Controlled synthetic cloud-occlusion simulation:** Separately labeled M1–M6 synthetic simulations isolate continuous Kalman observability weighting under 20-day cloud gaps.
 
-All code, raw NASA POWER and MODIS inputs, 300 DPI figures, automated unit tests, and SHA-256 artifact checksums are openly archived on GitHub (`https://github.com/shubham-exe-web/module_6_agricultural_stress`, release `v2.1.1`).
+All code, raw NASA POWER and MODIS inputs, 300 DPI figures, automated unit tests, and SHA-256 artifact checksums are openly archived on GitHub (`https://github.com/shubham-exe-web/module_6_agricultural_stress`, release `v2.1.2`).
 
 This manuscript is original, has not been published previously, and is not under consideration elsewhere. I declare no competing financial or personal interests, and no external funding was received for this work.
 
@@ -24,5 +24,5 @@ Thank you for your time and consideration.
 
 Sincerely,  
 **Shubham Sharma**  
-School of Studies in Environmental Science, Pandit Ravishankar Shukla University  
+School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India  
 Email: `ss677997@gmail.com`

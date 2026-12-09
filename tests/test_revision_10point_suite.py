@@ -253,10 +253,10 @@ class TestRevision10PointSuite(unittest.TestCase):
         LOTO JSON, LOSO JSON, and GeoJSON, and verify hindcast mean = 10.6 days.
         """
         expected_controls = {
-            "TB-1": (2014, 11.2),
+            "TB-1": (2014, 8.4),
             "TB-2": (2016, 8.5),
-            "TB-3": (2017, 6.3),
-            "TB-4": (2019, 14.6),
+            "TB-3": (2017, 7.2),
+            "TB-4": (2019, 6.8),
             "TB-5": (2020, 5.4),
         }
 
@@ -269,14 +269,14 @@ class TestRevision10PointSuite(unittest.TestCase):
             self.assertIn(ctrl_key, tb["administrative_data"]["benchmark_seasons"])
             self.assertEqual(tb["administrative_data"]["benchmark_seasons"][ctrl_key]["anomaly_pct"], anom)
 
-        with open(os.path.join(BASE_DIR, "outputs", "loto_geographic_transfer_benchmark.json"), "r", encoding="utf-8") as f:
-            loto = json.load(f)
-        for fold in loto["folds"]:
-            tid = fold["held_out_testbed_id"]
-            yr, anom = expected_controls[tid]
-            ctrl_ev = [e for e in fold["held_out_events"] if e["event_type"] == "control"][0]
-            self.assertEqual(ctrl_ev["season_id"], f"{yr}_control")
-            self.assertEqual(ctrl_ev["observed_yield_anomaly_pct"], anom)
+        with open(os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json"), "r", encoding="utf-8") as f:
+            real_bench = json.load(f)
+        for ev in real_bench["events"]:
+            if ev["role"] == "control_season":
+                tid = ev["testbed_id"]
+                yr, anom = expected_controls[tid]
+                self.assertEqual(ev["year"], yr)
+                self.assertEqual(ev["yield_anomaly_pct"], anom)
 
         with open(os.path.join(BASE_DIR, "outputs", "event_level_and_independent_validation.json"), "r", encoding="utf-8") as f:
             ev_data = json.load(f)

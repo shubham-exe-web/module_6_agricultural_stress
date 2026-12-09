@@ -189,23 +189,12 @@ def generate_all() -> None:
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     manuscript_dir = os.path.join(base_dir, "manuscript")
 
-    # 1. Agricultural and Forest Meteorology (AFM) Primary Submission Deliverables
+    # Agricultural and Forest Meteorology (AFM) Primary Submission Deliverables
     for stem, strict in [
         ("AFM_Manuscript", True),
         ("AFM_Highlights", True),
         ("AFM_Cover_Letter", True),
         ("Supplementary_Information", True),
-    ]:
-        md_p = os.path.join(manuscript_dir, f"{stem}.md")
-        docx_p = os.path.join(manuscript_dir, f"{stem}.docx")
-        if os.path.exists(md_p):
-            markdown_to_docx(md_p, docx_p, strict_math_check=strict)
-
-    # 2. Legacy archive documents (retained for backward-compatible tests)
-    for stem, strict in [
-        ("Nature_Climate_Change_Manuscript", True),
-        ("Response_to_Editor_Nature_Climate_Change", False),
-        ("Nature_Portfolio_Reporting_Summary", True),
     ]:
         md_p = os.path.join(manuscript_dir, f"{stem}.md")
         docx_p = os.path.join(manuscript_dir, f"{stem}.docx")

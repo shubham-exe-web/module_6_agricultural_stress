@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Single-Command Reproducibility Runner for Earth One Module 6
-(Nature Climate Change Submission Package v1.1.0).
+Single-Command Reproducibility Runner for Agricultural and Forest Meteorology
+Submission Package (v2.1.2).
 
 Usage:
-  python3 reproduce_paper.py --mode quick   # Runs deterministic benchmark fixture, M1-M6 ablation, event/flux validation & tests (<10s)
-  python3 reproduce_paper.py --mode full    # Runs dry-run STAC/ERA5 check + full bootstrap + all benchmarks + docx + checksum audit
+  python3 reproduce_paper.py --mode quick   # Runs real 5-testbed LOSO/LOTO, 4-tower validation, synthetic M1-M6 ablation, tests & checksums
+  python3 reproduce_paper.py --mode full    # Additionally regenerates 300-DPI figures and OMML Word (.docx) deliverables
 """
 
 from __future__ import annotations

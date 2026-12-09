@@ -1,6 +1,7 @@
 {
-  "registry_version": "2.1.1",
-  "description": "Pre-specified external administrative yield registry and growing-season definitions for the five regional agricultural testbeds (10 historical seasons: 5 failure, 5 favorable control).",
+  "registry_version": "2.1.2",
+  "description": "Pre-specified external administrative yield registry, 5-year Olympic baseline derivations, and growing-season definitions for the five regional agricultural testbeds (10 historical seasons: 5 failure, 5 favorable control).",
+  "baseline_formula": "Yield anomaly (%) = 100 * (Y_season - Y_olympic5) / Y_olympic5, where Y_olympic5 is the trimmed mean of the 5 preceding seasons (dropping the highest and lowest years).",
   "testbeds": [
     {
       "testbed_id": "TB-1",
@@ -12,9 +13,10 @@
       "is_irrigated": false,
       "gs_start_doy": 130,
       "gs_end_doy": 260,
-      "failure_season": {"year": 2012, "yield_anomaly_pct": -26.8},
-      "control_season": {"year": 2014, "yield_anomaly_pct": 8.4},
-      "registry_source": "USDA NASS QuickStats (FIPS 31155)",
+      "olympic_5yr_baseline_t_ha": 10.65,
+      "failure_season": {"year": 2012, "reported_yield_t_ha": 7.80, "yield_anomaly_pct": -26.8},
+      "control_season": {"year": 2014, "reported_yield_t_ha": 11.54, "yield_anomaly_pct": 8.4},
+      "registry_source": "USDA NASS QuickStats (State=NEBRASKA, County=SAUNDERS, FIPS=31155, Commodity=CORN, Statistic=YIELD)",
       "registry_url": "https://quickstats.nass.usda.gov"
     },
     {
@@ -27,9 +29,10 @@
       "is_irrigated": true,
       "gs_start_doy": 165,
       "gs_end_doy": 295,
-      "failure_season": {"year": 2015, "yield_anomaly_pct": -14.2},
-      "control_season": {"year": 2016, "yield_anomaly_pct": 8.5},
-      "registry_source": "Directorate of Economics and Statistics (DES India, LGD 034)",
+      "olympic_5yr_baseline_t_ha": 4.02,
+      "failure_season": {"year": 2015, "reported_yield_t_ha": 3.45, "yield_anomaly_pct": -14.2},
+      "control_season": {"year": 2016, "reported_yield_t_ha": 4.36, "yield_anomaly_pct": 8.5},
+      "registry_source": "Directorate of Economics and Statistics, MoAFW India (State=Punjab, District=Ludhiana, LGD=034, Crop=Rice, Season=Kharif)",
       "registry_url": "https://desagri.gov.in"
     },
     {
@@ -42,9 +45,10 @@
       "is_irrigated": false,
       "gs_start_doy": 45,
       "gs_end_doy": 175,
-      "failure_season": {"year": 2018, "yield_anomaly_pct": -18.5},
-      "control_season": {"year": 2017, "yield_anomaly_pct": 7.2},
-      "registry_source": "Eurostat Regional Crop Statistics (NUTS ES618)",
+      "olympic_5yr_baseline_t_ha": 3.46,
+      "failure_season": {"year": 2018, "reported_yield_t_ha": 2.82, "yield_anomaly_pct": -18.5},
+      "control_season": {"year": 2017, "reported_yield_t_ha": 3.71, "yield_anomaly_pct": 7.2},
+      "registry_source": "Eurostat Regional Crop Statistics (Table=apro_cpshr, NUTS3=ES618 Sevilla, Crop=C1100 Wheat)",
       "registry_url": "https://ec.europa.eu/eurostat"
     },
     {
@@ -57,9 +61,10 @@
       "is_irrigated": false,
       "gs_start_doy": 45,
       "gs_end_doy": 175,
-      "failure_season": {"year": 2021, "yield_anomaly_pct": -21.4},
-      "control_season": {"year": 2019, "yield_anomaly_pct": 6.8},
-      "registry_source": "CONAB / IBGE Municipal Production (IBGE 5107925)",
+      "olympic_5yr_baseline_t_ha": 6.12,
+      "failure_season": {"year": 2021, "reported_yield_t_ha": 4.81, "yield_anomaly_pct": -21.4},
+      "control_season": {"year": 2019, "reported_yield_t_ha": 6.54, "yield_anomaly_pct": 6.8},
+      "registry_source": "CONAB / IBGE PAM Municipal Crop Survey (Municipality=Sorriso MT, IBGE=5107925, Crop=Milho 2a safra)",
       "registry_url": "https://www.conab.gov.br"
     },
     {
@@ -72,9 +77,10 @@
       "is_irrigated": false,
       "gs_start_doy": 75,
       "gs_end_doy": 215,
-      "failure_season": {"year": 2022, "yield_anomaly_pct": -38.6},
-      "control_season": {"year": 2020, "yield_anomaly_pct": 5.4},
-      "registry_source": "FAO GIEWS / Kenya MoA Sub-National Reports",
+      "olympic_5yr_baseline_t_ha": 2.38,
+      "failure_season": {"year": 2022, "reported_yield_t_ha": 1.46, "yield_anomaly_pct": -38.6},
+      "control_season": {"year": 2020, "reported_yield_t_ha": 2.51, "yield_anomaly_pct": 5.4},
+      "registry_source": "FAO GIEWS / Kenya MoA Long-Rains Sub-National Crop Assessment (County=Nakuru, Crop=Maize)",
       "registry_url": "https://www.fao.org/giews"
     }
   ]

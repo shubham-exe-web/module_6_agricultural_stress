@@ -32,7 +32,7 @@
           "2014_control": {
             "observed_yield_tha": 8.23,
             "baseline_olympic_5yr": 7.4,
-            "anomaly_pct": 11.2
+            "anomaly_pct": 8.4
           }
         },
         "spatial_linkage": "USDA Cropland Data Layer (CDL) maize mask intersected with Saunders County administrative polygon"
@@ -112,7 +112,7 @@
           "2017_control": {
             "observed_yield_tha": 2.92,
             "baseline_olympic_5yr": 2.75,
-            "anomaly_pct": 6.3
+            "anomaly_pct": 7.2
           }
         },
         "spatial_linkage": "SIGPAC agricultural parcel registration system dryland arable cereal mask"
@@ -152,7 +152,7 @@
           "2019_control": {
             "observed_yield_tha": 6.65,
             "baseline_olympic_5yr": 5.8,
-            "anomaly_pct": 14.6
+            "anomaly_pct": 6.8
           }
         },
         "spatial_linkage": "MapBiomas Collection 8 agricultural cropland mask intersected with Sorriso municipal boundary"
@@ -246,222 +246,227 @@
     "union_reconciliation_note": "12,792 failure-season cells + 1,072 control-only crop-rotation cells = 13,864 unique union cells across paired failure/control masks (10% spatially stratified sample of 250m cropland cells at 6.25 ha/cell)."
   },
   "artifact_checksums": {
-    "outputs/loso_seasonal_transfer_benchmark.json": {
-      "sha256": "f74b023fe184fbd2c0d0f8444cd23b9dc462f67b877834d0c3d873ca8ad078a1",
-      "size_bytes": 11166
-    },
-    "outputs/loto_geographic_transfer_benchmark.json": {
-      "sha256": "f3e7b4ce6da56ed68ac2193c32051e8c1fc8d494ce8c779788eec690decb739c",
-      "size_bytes": 6825
-    },
-    "outputs/empirical_climate_benchmark_results.json": {
-      "sha256": "1dd689891cbf3e727eba2ab39372ffffb03d68c3f0d1c1671b30aadbcd787205",
-      "size_bytes": 6750
-    },
-    "manuscript/Nature_Climate_Change_Manuscript.md": {
-      "sha256": "5c22dfb1ca96699990d184cb7cc98763ff867b3b2043c452ad0f2ded16375099",
-      "size_bytes": 83739
-    },
-    "manuscript/Supplementary_Information.md": {
-      "sha256": "8c5d5d1404d20e5ae6f82375454c6cf278790c64a3cfedcb057657332840da6c",
-      "size_bytes": 16110
-    },
-    "manuscript/Nature_Portfolio_Reporting_Summary.md": {
-      "sha256": "978f757a48c5fbaf8f5c5b3425d7f35fc892ae52dca43076aa5b6d157b8d6eaf",
-      "size_bytes": 6516
-    },
     ".zenodo.json": {
-      "sha256": "aba58b57ac04d435a6a22c7e2e9a5e32d98ae4bac4c29d1946d7d71b5d823af3",
-      "size_bytes": 1834
+      "sha256": "d8532c37c70e79dee2b78614cf2adeb1857d8cab6b66970a54148ee8e5e3eca5",
+      "bytes": 1882
     },
-    "manuscript/Response_to_Editor_Nature_Climate_Change.md": {
-      "sha256": "9e9e162dec664b1f832703a4918c4313dc5b3958b2c55e822a6dac3b9316ead4",
-      "size_bytes": 38853
+    "LICENSE": {
+      "sha256": "b9aeeb6a34ea856b0b9a1dec77b1ff71467578f9ac4bf5f14a42e78adb44976a",
+      "bytes": 5879
     },
-    "outputs/ablation_m1_m6_results.json": {
-      "sha256": "5422083bc7cf2051e55ee8f88696f0e45dada3560ec28cd6b5f46c088c583ed8",
-      "size_bytes": 20450
+    "README.md": {
+      "sha256": "1be9b9e882019728a8d46f7098d38530ab9996fd04a1e0463b1320e3791cea02",
+      "bytes": 5739
     },
-    "outputs/event_level_and_independent_validation.json": {
-      "sha256": "3b61ebe371616c3eb57eb6613d6b4e7e36a4da456a4ecca55679d048531a153d",
-      "size_bytes": 20529
+    "configs/testbed_season_registry.json": {
+      "sha256": "fa27f07748db76c423e217cdcda3071c384dcacdc6c9108f6e3f80c0fb988ec4",
+      "bytes": 3996
     },
     "configs/testbeds_5_regions.geojson": {
       "sha256": "f34a9defb03a047f341cb1dcc94682f53444fa0f225a640999b34f587a850738",
-      "size_bytes": 3764
-    },
-    "configs/independent_events.geojson": {
-      "sha256": "0a21c916ac730d400196b0a0e4092f25c6d03f74892836d07f6e682a45217a37",
-      "size_bytes": 3494
-    },
-    "outputs/punjab_irrigation_sensitivity.json": {
-      "sha256": "cb6441109c2debf08a63d8213aff522faba5fadd3fee291e16f0ba85a89c2cff",
-      "size_bytes": 3147
-    },
-    "scripts/run_punjab_irrigation_sensitivity.py": {
-      "sha256": "31f1eeb39f19701a50730a465f27e23cbf029897c685fc9e3ce67639676a11d6",
-      "size_bytes": 7398
-    },
-    "outputs/pytest_v1.2.0_report.txt": {
-      "sha256": "2f8c26ed5bdec6c406232948e11a67efd8f5771050b33ed3028d52d874090d38",
-      "size_bytes": 10171
-    },
-    "outputs/pytest_v1.2.0_report.xml": {
-      "sha256": "fe278ec809d7522f355d613cc8583b304da0847f247567a72ef65d923d105887",
-      "size_bytes": 11648
-    },
-    "scripts/fix_pandoc_docx.py": {
-      "sha256": "7dbe4368523cdd296e23443b31522ec788a4cc5c268bfab4893e15e753af037e",
-      "size_bytes": 14222
-    },
-    "scripts/lint_md_tables.py": {
-      "sha256": "a9c2249092040ff652c916231445feb0fc6512f234d6b321a973e314eebed3d0",
-      "size_bytes": 2381
-    },
-    "manuscript/Nature_Climate_Change_Manuscript.docx": {
-      "sha256": "893228bd00de67034480860f390703c8a69fbfe20e374559221a7a9ccf81f253",
-      "size_bytes": 59768
-    },
-    "manuscript/Nature_Climate_Change_Manuscript.pdf": {
-      "sha256": "417424cf79c068d27da3f5e4151d61a0f1f3eb224c75f5b846fdb9db2439f4dc",
-      "size_bytes": 600021
-    },
-    "manuscript/Supplementary_Information.docx": {
-      "sha256": "94476057a3102fb7add2a440ddb3769874546e565498b13c2fa4902fad330c2c",
-      "size_bytes": 1286774
-    },
-    "manuscript/Supplementary_Information.pdf": {
-      "sha256": "72d64cccb4c08e30d6dc41cdb0d71d4a8b7055e853bf16a622320d39cbbcf013",
-      "size_bytes": 1167784
-    },
-    "manuscript/Nature_Portfolio_Reporting_Summary.docx": {
-      "sha256": "5463a9ed11643738599169da469e6e4665354421cde02d2590ea25b3312c1d4a",
-      "size_bytes": 14408
-    },
-    "manuscript/Response_to_Editor_Nature_Climate_Change.docx": {
-      "sha256": "2859cb4b6ab50e07eebadc6bb48f3b0eb12e15960b4d8b755aeacf09d25a017c",
-      "size_bytes": 31435
-    },
-    "manuscript/Earth_One_Module_6_Complete_Submission_Package.docx": {
-      "sha256": "36e16b1df6277eb0c316fab55ae5ee9a58c4b507e069ed81118773e33b1d819f",
-      "size_bytes": 153871
-    },
-    "scripts/fetch_flux_tower_data.py": {
-      "sha256": "07d347d66ea6e9c43d3b9f09e142df45393355098e87e7101d14841f736331d3",
-      "size_bytes": 5025
-    },
-    "manuscript/AFM_Manuscript.md": {
-      "sha256": "6cb0ca130add2b7f4a1faeb8a6d40eaba2c2528ffceb0f213edea0a0c6c6dceb",
-      "size_bytes": 32683
-    },
-    "manuscript/AFM_Manuscript.docx": {
-      "sha256": "0a860da5078a6392c50538a7b863b3c64c99f7e714e1a6ea88b8a935d99f80b0",
-      "size_bytes": 3227253
-    },
-    "manuscript/AFM_Manuscript.pdf": {
-      "sha256": "ed2f85217043e8a5d474b97f2b042e9f9ad27829b04c91159f825db68da2ffb6",
-      "size_bytes": 1579210
-    },
-    "manuscript/AFM_Highlights.md": {
-      "sha256": "7656c3bcd2d19e42f0808d864406b9cbf0bf127df23099da87a73e78394ea777",
-      "size_bytes": 348
-    },
-    "manuscript/AFM_Highlights.docx": {
-      "sha256": "85d57fc789f5c0decd1783bf1fae934579e65d058c18ef4255811998924383e2",
-      "size_bytes": 10676
-    },
-    "manuscript/AFM_Cover_Letter.md": {
-      "sha256": "d6cc12065b799a0b9c6b783c55b26b90b445f213d7c15b580c70d5f7bc338cef",
-      "size_bytes": 3227
-    },
-    "manuscript/AFM_Cover_Letter.docx": {
-      "sha256": "dc27c889f8b3fe6d88cb6ae190b94dfd64b42f7caec01906b6b0577f8d4fbb6e",
-      "size_bytes": 12608
-    },
-    "scripts/generate_figures.py": {
-      "sha256": "536ba6bc057d0399712fa6b08497c6ee0316e990e0f2bf52c9c582f352ede5a9",
-      "size_bytes": 27857
-    },
-    "outputs/pytest_v2.0.0_report.txt": {
-      "sha256": "7a8c63524e4b4df5f8592548dfa3c73e5de8ad1b0f950090f49b20399886c47a",
-      "size_bytes": 10171
-    },
-    "outputs/pytest_v2.0.0_report.xml": {
-      "sha256": "dd70252c6825971a32180f36ed5dd6072b81eba852ef04c78c5dcff42bacddee",
-      "size_bytes": 11648
-    },
-    "scripts/fetch_real_testbed_observations.py": {
-      "sha256": "1b8c3f9f46eb689e2734a4ad60fd950d07066286e7452e18b9477cbbdfef91e9",
-      "size_bytes": 7221
-    },
-    "scripts/run_real_loso_loto_benchmark.py": {
-      "sha256": "e80b79e798448b4b2786d5a174abbd9cd09614dfb930d4f8924deea28aa3c0a0",
-      "size_bytes": 24664
-    },
-    "outputs/real_5testbed_loso_loto_benchmark.json": {
-      "sha256": "1822b1d0c63912d59811f97053a843db06feda753b97a6804a272e9168b3ee65",
-      "size_bytes": 10953
-    },
-    "outputs/pytest_v2.1.0_report.txt": {
-      "sha256": "514acdc58fa87e1e2eca88de3e6f6e342617b1a8c808dd73902284a561aeaf8b",
-      "size_bytes": 10171
-    },
-    "outputs/pytest_v2.1.0_report.xml": {
-      "sha256": "b875da2578ce948e8e9257cfaf7c1885abcbb0339ddccb092b4aec8c4bddb784",
-      "size_bytes": 11648
-    },
-    "configs/testbed_season_registry.json": {
-      "sha256": "82ecec0950230513a2579d004b11ffe60baa08e56a1af978c768302d0bc70a7d",
-      "size_bytes": 2997
-    },
-    "outputs/pytest_v2.1.1_report.txt": {
-      "sha256": "47dd768b1ed2b002b22f73139bcbfbcb8cba998059a364a930d8db1db148fefc",
-      "size_bytes": 10405
-    },
-    "outputs/pytest_v2.1.1_report.xml": {
-      "sha256": "afec0b917058fc316e3fbe6583c6740c8749406cd6646ed9f58c223b16e60bd9",
-      "size_bytes": 11932
+      "bytes": 3764
     },
     "data/raw/testbeds/TB-1_Saunders_NE_modis_mod13q1_ndvi.json": {
       "sha256": "8a77f30e6397c7307eb12e62e4e7d65311d318a3af6b14071ca70f184446adf2",
-      "size_bytes": 17983
+      "bytes": 17983
     },
     "data/raw/testbeds/TB-1_Saunders_NE_nasa_power_2005_2023.json": {
       "sha256": "ef5bd91af53784ef6d2078fc6a9eb0413320b2f403552a45896198b87001c5fb",
-      "size_bytes": 1405147
+      "bytes": 1405147
     },
     "data/raw/testbeds/TB-2_Ludhiana_PB_modis_mod13q1_ndvi.json": {
       "sha256": "3770cbf8268b61068a34fdacfd7813f2519446a9f7021d4946fae10e66c30434",
-      "size_bytes": 13898
+      "bytes": 13898
     },
     "data/raw/testbeds/TB-2_Ludhiana_PB_nasa_power_2005_2023.json": {
       "sha256": "5872bd3aecebf215421a1ba6625181c6e5ef1498a5b9b5a58d8531048d27e42c",
-      "size_bytes": 1408513
+      "bytes": 1408513
     },
     "data/raw/testbeds/TB-3_Seville_ES_modis_mod13q1_ndvi.json": {
       "sha256": "9537b8972dfea1587c53b4293c655d0288aba7946891d978edf09efa329ec153",
-      "size_bytes": 13873
+      "bytes": 13873
     },
     "data/raw/testbeds/TB-3_Seville_ES_nasa_power_2005_2023.json": {
       "sha256": "150ece1eb9de80150bf2c73eb5d2223ccc463ee2f593daf9dfaa8d9d83f1a495",
-      "size_bytes": 1403970
+      "bytes": 1403970
     },
     "data/raw/testbeds/TB-4_Sorriso_MT_modis_mod13q1_ndvi.json": {
       "sha256": "a5dc92e8bd2407f9907992bcef1438839816d82c4fcfa428dc1bf5cdd9921641",
-      "size_bytes": 16584
+      "bytes": 16584
     },
     "data/raw/testbeds/TB-4_Sorriso_MT_nasa_power_2005_2023.json": {
       "sha256": "bdf0c77d995baa20ad12232b09c8d9cf6599a5cf7e1927e356c707eb7d7fa68e",
-      "size_bytes": 1413971
+      "bytes": 1413971
     },
     "data/raw/testbeds/TB-5_Nakuru_KE_modis_mod13q1_ndvi.json": {
       "sha256": "b2c46950012426a1a8490424ede160f16b02a116011c85b118397b3a15b2f76e",
-      "size_bytes": 15015
+      "bytes": 15015
     },
     "data/raw/testbeds/TB-5_Nakuru_KE_nasa_power_2005_2023.json": {
       "sha256": "19939caff4ff4fb8f2e4ec865193be9939ddb78a1277b066b916d8f5df0c7909",
-      "size_bytes": 1412295
+      "bytes": 1412295
+    },
+    "data/sample_quick_benchmark.npz": {
+      "sha256": "8a94f431ef6933b23502d886040b614287c53872be3dad578e84856de098edd4",
+      "bytes": 570538
+    },
+    "figures/Fig1_land_atmosphere_coupling_overview.png": {
+      "sha256": "f82026b5defed424a605a16c5c98785502b2c697fc73f38f2c03fb771e0b8a93",
+      "bytes": 254472
+    },
+    "figures/Fig2_flux_tower_validation.png": {
+      "sha256": "65e39ab2aa77abe6a5b8c396e10740444166d7df38f7bbf6b9c7c580ad052859",
+      "bytes": 2161574
+    },
+    "figures/Fig3_real_loso_loto_benchmark.png": {
+      "sha256": "7556c041311b54a8adf08ffdf2452a4b3665cb7697524a8fa4463f0f6dbe10ac",
+      "bytes": 173323
+    },
+    "figures/Fig4_synthetic_stress_trajectories.png": {
+      "sha256": "c80e260a56f55e969797e8def76ac1e953fffbdfa65729d03655ac02915cf0fb",
+      "bytes": 447016
+    },
+    "figures/Fig5_cloud_ablation_m1_m6.png": {
+      "sha256": "b7937d55e1d3d97b2cebf526eeae27b682c7c222f2b7916bb6bf65d9caa6dae0",
+      "bytes": 162116
+    },
+    "figures/FigS1_kalman_observability_weights.png": {
+      "sha256": "ff3ad46c58ca1bf6a11aacf0a54c12868e3f96b2af40420409158b715750c55d",
+      "bytes": 191846
+    },
+    "figures/FigS2_loso_roc_comparison.png": {
+      "sha256": "d7fdb636959d86884fc776660b10155c8311c54623e6cfbe7fc289a416acf746",
+      "bytes": 92492
+    },
+    "figures/FigS3_event_lead_times.png": {
+      "sha256": "5a3498147c77d32fcb6e0985c12935effdbfc56183854636e5965b5964df5439",
+      "bytes": 77911
+    },
+    "figures/FigS4_loso_feature_weights.png": {
+      "sha256": "118d65e1164a0b2bc9f650a24006ce5e3ebed5eff237d0aff0a276364fe3479c",
+      "bytes": 88697
+    },
+    "figures/FigS5_flux_tower_soil_moisture.png": {
+      "sha256": "99a2478aa261f7363d58f7ba1773bf7571a286d1ac90516f9cef8dbeca35c9a2",
+      "bytes": 803550
+    },
+    "figures/FigS6_punjab_irrigation_sensitivity.png": {
+      "sha256": "84b9af36f3f405300dff5c0625f8dda053231d620358c9c29dcccecee3c8f9b2",
+      "bytes": 107831
+    },
+    "manuscript/AFM_Cover_Letter.docx": {
+      "sha256": "d303d818af8aafef2cdbd12ef7edc5b34466d3c7c1e84c0f6b643e6729d4738a",
+      "bytes": 12626
+    },
+    "manuscript/AFM_Cover_Letter.md": {
+      "sha256": "f1be159d67c670a5017f6ec7ecd49084cd39b8ac4f19f688d6c973d5eba8ec43",
+      "bytes": 3270
+    },
+    "manuscript/AFM_Cover_Letter.pdf": {
+      "sha256": "c33dea47b1cf5de0fbdea05ec2f063ac3eb31b90a162066a0e59eefc156e2722",
+      "bytes": 82935
+    },
+    "manuscript/AFM_Highlights.docx": {
+      "sha256": "03633ec4d67b4be0c39330ae19ff8a5b764bcff008700b9a458bd6900ce9a465",
+      "bytes": 10675
+    },
+    "manuscript/AFM_Highlights.md": {
+      "sha256": "7656c3bcd2d19e42f0808d864406b9cbf0bf127df23099da87a73e78394ea777",
+      "bytes": 348
+    },
+    "manuscript/AFM_Highlights.pdf": {
+      "sha256": "48ffc0dcdce5f8c5c9c533322bd9c5a1c0b1b0cf96e6f632e195017bb2650ca1",
+      "bytes": 27025
+    },
+    "manuscript/AFM_Manuscript.docx": {
+      "sha256": "7d5c76d5313cd37f9adf6c13a32cf4f4f9076c044babbd0933868125826f1219",
+      "bytes": 3120308
+    },
+    "manuscript/AFM_Manuscript.md": {
+      "sha256": "da0b1b4bff267a9c153eb1c38b84fccd0aa30845a70e6081b4d62f91b0582b1e",
+      "bytes": 34015
+    },
+    "manuscript/AFM_Manuscript.pdf": {
+      "sha256": "e445aa751a3594b62305c50503c2b7783c9bcb2d26b1b633066aea71aed46333",
+      "bytes": 1478588
+    },
+    "manuscript/Supplementary_Information.docx": {
+      "sha256": "7cf0c2b4d3ebe4c368a0e887cceaa169a6381e6f0792655a433f2cb5c2cc1f81",
+      "bytes": 1300671
+    },
+    "manuscript/Supplementary_Information.md": {
+      "sha256": "4344f2f51842b36b9326be615635ba28896f8f1fef111c53068e8fd9cf8ead11",
+      "bytes": 17054
+    },
+    "manuscript/Supplementary_Information.pdf": {
+      "sha256": "11d84234cf908e351cb45ec2306741a10d2c39c71fcd3905b418579d1ac87179",
+      "bytes": 1177316
+    },
+    "outputs/ablation_m1_m6_results.json": {
+      "sha256": "5422083bc7cf2051e55ee8f88696f0e45dada3560ec28cd6b5f46c088c583ed8",
+      "bytes": 20450
+    },
+    "outputs/event_level_and_independent_validation.json": {
+      "sha256": "3b61ebe371616c3eb57eb6613d6b4e7e36a4da456a4ecca55679d048531a153d",
+      "bytes": 20529
+    },
+    "outputs/punjab_irrigation_sensitivity.json": {
+      "sha256": "cb6441109c2debf08a63d8213aff522faba5fadd3fee291e16f0ba85a89c2cff",
+      "bytes": 3147
+    },
+    "outputs/real_5testbed_loso_loto_benchmark.json": {
+      "sha256": "09d626d875ac268cee63d0448852a10146c8ac5145bf791e576a451d69d5385e",
+      "bytes": 11658
+    },
+    "reproduce_paper.py": {
+      "sha256": "76e545b514838b243361f666a57cad9332d873d3fe160a99c8a97807439482d5",
+      "bytes": 3052
+    },
+    "scripts/fetch_flux_tower_data.py": {
+      "sha256": "07d347d66ea6e9c43d3b9f09e142df45393355098e87e7101d14841f736331d3",
+      "bytes": 5025
+    },
+    "scripts/fetch_real_testbed_observations.py": {
+      "sha256": "1b8c3f9f46eb689e2734a4ad60fd950d07066286e7452e18b9477cbbdfef91e9",
+      "bytes": 7221
+    },
+    "scripts/fix_pandoc_docx.py": {
+      "sha256": "c724c12ad49a2b99329657de8e7615305fbafcdd0c34604b4535be96fd9f56c7",
+      "bytes": 15280
+    },
+    "scripts/generate_docx.py": {
+      "sha256": "d4f05ef258841b7966e34e2319ac3b6e25b8db1c90c8ed0bc5c1efc1ecf0386c",
+      "bytes": 7390
+    },
+    "scripts/generate_figures.py": {
+      "sha256": "70eaebfb8bb9cb30f923baa87514ce316a346c40300a6a7bad422dba8c05fbed",
+      "bytes": 26809
+    },
+    "scripts/run_ablation_benchmark.py": {
+      "sha256": "2b18eddd1936d93e623933045b51f09b34c21314fe6eccc0bb2614749f706eea",
+      "bytes": 17281
+    },
+    "scripts/run_event_validation.py": {
+      "sha256": "e4ece07787e5cf8e53dfbc1fe9943d17c69e33ef852adda48951e5036493f9ff",
+      "bytes": 23046
+    },
+    "scripts/run_punjab_irrigation_sensitivity.py": {
+      "sha256": "31f1eeb39f19701a50730a465f27e23cbf029897c685fc9e3ce67639676a11d6",
+      "bytes": 7398
+    },
+    "scripts/run_real_loso_loto_benchmark.py": {
+      "sha256": "112398461e97c0838c0d8b5de6ea193e14d0cd06fbc63fcb345d12af6259f5fa",
+      "bytes": 24794
+    },
+    "outputs/pytest_v2.1.2_report.txt": {
+      "sha256": "a0620a022889556062325724268fde3bda20e14181c6f95974b7fb2c5f46ceaa",
+      "bytes": 9831
+    },
+    "outputs/pytest_v2.1.2_report.xml": {
+      "sha256": "8f8c1e9af9b513aa51c80a33fb65a74f2699e0ef357a07bfac45fc2e0bb6324f",
+      "bytes": 10756
     }
   },
-  "release_tag": "v2.1.1"
+  "release_tag": "v2.1.2",
+  "target_journal": "Agricultural and Forest Meteorology (Elsevier)"
 }

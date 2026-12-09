@@ -1,20 +1,20 @@
-# Regime-Dependent Performance of Land–Atmosphere Indicators for Detecting Crop Stress Before Optical Decline
+# Regime-Dependent Performance of Land–Atmosphere Indicators for Agricultural Stress Detection
 
 [![Target Journal: Agricultural and Forest Meteorology](https://img.shields.io/badge/Target%20Journal-Agricultural%20%26%20Forest%20Meteorology-blue.svg)](manuscript/AFM_Manuscript.md)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-93%2F93%20Passing-success.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-Passing-success.svg)](tests/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.10842911-blue.svg)](https://doi.org/10.5281/zenodo.10842911)
 
 **Author:** Shubham Sharma  
-**Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University  
+**Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India  
 **Correspondence:** `ss677997@gmail.com`  
-**Repository:** https://github.com/shubham-exe-web/module_6_agricultural_stress (release `v2.1.1`)
+**Repository:** https://github.com/shubham-exe-web/module_6_agricultural_stress (release `v2.1.2`)
 
-Reproducible biophysical modeling, eddy-covariance flux-tower evaluation, and real-data NASA POWER + MODIS `MOD13Q1` LOSO/LOTO codebase investigating when coupled land–atmosphere indicators improve crop stress detection before optical decline and when irrigation or wet-spring regimes cause them to decouple.
+Reproducible biophysical modeling, eddy-covariance flux-tower evaluation, and real-data NASA POWER + MODIS `MOD13Q1` LOSO/LOTO codebase investigating when coupled land–atmosphere indicators improve agricultural stress detection and when irrigation or wet-spring regimes cause them to decouple.
 
 ---
 
-## Verified Empirical Results (Single Source of Truth — `v2.1.1`)
+## Verified Empirical Results (Single Source of Truth — `v2.1.2`)
 
 ### 1. Four-Tower Eddy-Covariance Cropland Validation (`outputs/event_level_and_independent_validation.json`)
 
@@ -53,11 +53,11 @@ python3 scripts/fetch_flux_tower_data.py
 # 2. Fetch NASA POWER (2005-2023) & ORNL DAAC MODIS MOD13Q1 scenes (cached in data/raw/testbeds/)
 python3 scripts/fetch_real_testbed_observations.py
 
-# 3. Run the complete empirical pipeline, 93 unit tests, and SHA-256 manifest verification
+# 3. Run the complete empirical pipeline, automated test suite, and SHA-256 manifest verification
 python3 reproduce_paper.py --mode quick
 
 # 4. Run pytest with JUnit XML & text execution report
-pytest -v --junitxml=outputs/pytest_v2.1.1_report.xml | tee outputs/pytest_v2.1.1_report.txt
+pytest -v --junitxml=outputs/pytest_v2.1.2_report.xml | tee outputs/pytest_v2.1.2_report.txt
 ```
 
 ---
@@ -68,10 +68,10 @@ pytest -v --junitxml=outputs/pytest_v2.1.1_report.xml | tee outputs/pytest_v2.1.
 module_6_agricultural_stress/
 ├── configs/            # Pre-specified testbed_season_registry.json & GeoJSON polygons
 ├── data/               # data_provenance_manifest.json (SHA-256) & raw NASA POWER/MODIS inputs
-├── figures/            # 12 publication-grade 300-DPI figures (Fig1-Fig6 & FigS1-FigS6)
+├── figures/            # 11 publication-grade 300-DPI empirical figures (Fig1-Fig5 & FigS1-FigS6)
 ├── manuscript/         # AFM_Manuscript, AFM_Highlights, AFM_Cover_Letter, Supplementary_Information (.md/.docx/.pdf)
-├── outputs/            # Machine-readable JSON benchmarks & pytest v2.1.1 execution reports
+├── outputs/            # Machine-readable JSON benchmarks & pytest v2.1.2 execution reports
 ├── scripts/            # Data retrieval, real LOSO/LOTO, 4-tower validation, synthetic ablation, figure & DOCX builders
 ├── src/earth_one_agri/ # Mass-conservative FAO-56 water balance, observability Kalman fusion, validation metrics
-└── tests/              # 93 automated unit tests verifying physics, real-data LOSO/LOTO, flux towers, and checksums
+└── tests/              # Automated unit tests verifying physics, real-data LOSO/LOTO, flux towers, and checksums
 ```

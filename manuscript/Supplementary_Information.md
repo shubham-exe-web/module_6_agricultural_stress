@@ -1,10 +1,10 @@
-# Supplementary Information: Regime-Dependent Performance of Land–Atmosphere Indicators for Detecting Crop Stress Before Optical Decline
+# Supplementary Information: Regime-Dependent Performance of Land–Atmosphere Indicators for Agricultural Stress Detection
 
 **Journal:** *Agricultural and Forest Meteorology*  
 **Author:** Shubham Sharma  
-**Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University  
+**Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India  
 **Correspondence:** Shubham Sharma (`ss677997@gmail.com`)  
-**Release:** `v2.1.1` (https://github.com/shubham-exe-web/module_6_agricultural_stress)
+**Release:** `v2.1.2` (https://github.com/shubham-exe-web/module_6_agricultural_stress)
 
 ---
 
@@ -13,7 +13,7 @@
 - **Supplementary Note S1:** Four-Tower Eddy-Covariance Data Provenance, Quality Control, and Full Results (Table S1)
 - **Supplementary Note S2:** Five-Testbed Registry, NASA POWER Point Meteorology, and ORNL DAAC MODIS `MOD13Q1` Subsetting (Table S2)
 - **Supplementary Note S3:** Mass-Conservative FAO-56 Water-Balance Parameterization & Punjab Prescribed Irrigation Sensitivity (Table S3)
-- **Supplementary Note S4:** Fold-Excluded Real-Data LOSO/LOTO Event-Level Results & Nebraska 2012 Standalone Precursor Diagnostic (Table S4)
+- **Supplementary Note S4:** Fold-Excluded Real-Data LOSO/LOTO Event-Level Results & Nebraska 2012 VPD-Dominated Precursor Diagnostic (Table S4)
 - **Supplementary Note S5:** Controlled Synthetic 20-Day Cloud-Occlusion Simulation (M1–M6) & Regional Paired Deltas (Tables S5–S6)
 - **Supplementary Figures S1–S6:** Diagnostic Visuals Generated Directly from Verified Outputs
 
@@ -80,24 +80,24 @@ Both the tower-scale evaluation and the regional testbed benchmark step `step_ro
 
 ## Supplementary Note S4: Fold-Excluded Real-Data LOSO/LOTO Event-Level Results
 
-All event-level metrics in Table S4 are computed directly by `scripts/run_real_loso_loto_benchmark.py` (`outputs/real_5testbed_loso_loto_benchmark.json`) using fold-excluded climatologies and **7-day trailing rolling-mean** thresholds calibrated strictly on training-fold control seasons (matching the exact statistic used for event classification).
+All event-level metrics in Table S4 are computed directly by `scripts/run_real_loso_loto_benchmark.py` (`outputs/real_5testbed_loso_loto_benchmark.json`) using fold-excluded climatologies (LOTO represents leave-one-testbed-out geographic evaluation with local, unlabeled historical climatology) and a unified **3-consecutive-day sustained exceedance** rule on 7-day trailing rolling-mean probabilities for both event classification and alert timing. The threshold in each fold is calibrated conservatively as the maximum sustained (3-day) 7-day rolling-mean score across training-fold control seasons (zero in-sample control false alarms; with 4–5 control seasons per fold, a 5% event-level FAR cannot be precisely estimated). Missed failure events are recorded as `—` (never 0 days).
 
 ### Table S4 — Real-Data 10-Season Event-Level LOSO & LOTO Evaluation (`outputs/real_5testbed_loso_loto_benchmark.json`)
 
-| Event ID | Testbed & Year | Role (Yield Anomaly) | Days | Real MODIS VCI Onset DOY | LOSO 7-d $\tau_{\text{FAR}=0.05}$ | Peak 7-d Prob (LOSO / LOTO) | Trained Model Lead (LOSO / LOTO, d) | Status (LOSO / LOTO) |
+| Event ID | Testbed & Year | Role (Yield Anomaly) | Days | Real MODIS VCI Onset DOY | LOSO Sustained $\tau$ | Peak 3-d Prob (LOSO / LOTO) | Detected Lead (LOSO / LOTO, d) | Status (LOSO / LOTO) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **E1_2012_NE** | TB-1 Nebraska (2012) | Failure (−26.8%) | 131 | 193 | 0.7798 | 0.870 / 0.858 | 0.0 / 0.0 | Hit / Hit |
-| **C1_2014_NE** | TB-1 Nebraska (2014) | Control (+8.4%) | 131 | — | 0.7798 | 0.659 / 0.635 | — | TN / TN |
-| **E2_2015_PB** | TB-2 Punjab (2015) | Failure (−14.2%) | 131 | 177 | 0.7510 | 0.562 / 0.658 | −56.0 / −46.0 | Miss / Miss |
-| **C2_2016_PB** | TB-2 Punjab (2016) | Control (+8.5%) | 131 | — | 0.7510 | 0.671 / 0.665 | — | TN / TN |
-| **E3_2018_ES** | TB-3 Seville (2018) | Failure (−18.5%) | 131 | 45 | 0.7510 | 0.659 / 0.684 | 0.0 / 0.0 | Miss / Miss |
-| **C3_2017_ES** | TB-3 Seville (2017) | Control (+7.2%) | 131 | — | 0.7510 | 0.689 / 0.680 | — | TN / TN |
-| **E4_2021_MT** | TB-4 Mato Grosso (2021) | Failure (−21.4%) | 131 | 45 | 0.7510 | 0.713 / 0.759 | −3.0 / −2.0 | Miss / Hit |
-| **C4_2019_MT** | TB-4 Mato Grosso (2019) | Control (+6.8%) | 131 | — | 0.7510 | 0.752 / 0.728 | — | FP / TN |
-| **E5_2022_KE** | TB-5 Nakuru (2022) | Failure (−38.6%) | 141 | 75 | 0.7510 | 0.903 / 0.875 | −21.0 / −12.0 | Hit / Hit |
-| **C5_2020_KE** | TB-5 Nakuru (2020) | Control (+5.4%) | 141 | — | 0.7510 | 0.533 / 0.544 | — | TN / TN |
+| **E1_2012_NE** | TB-1 Nebraska (2012) | Failure (−26.8%) | 131 | 193 | 0.9064 | 0.981 / 0.978 | −5.0 / −5.0 | Hit / Hit |
+| **C1_2014_NE** | TB-1 Nebraska (2014) | Control (+8.4%) | 131 | — | 0.8034 | 0.650 / 0.687 | — / — | TN / TN |
+| **E2_2015_PB** | TB-2 Punjab (2015) | Failure (−14.2%) | 131 | 177 | 0.8420 | 0.740 / 0.861 | — / −51.0 | Miss / Hit |
+| **C2_2016_PB** | TB-2 Punjab (2016) | Control (+8.5%) | 131 | — | 0.7789 | 0.931 / 0.941 | — / — | FP / FP |
+| **E3_2018_ES** | TB-3 Seville (2018) | Failure (−18.5%) | 131 | 45 | 0.8300 | 0.671 / 0.637 | — / — | Miss / Miss |
+| **C3_2017_ES** | TB-3 Seville (2017) | Control (+7.2%) | 131 | — | 0.7745 | 0.493 / 0.528 | — / — | TN / TN |
+| **E4_2021_MT** | TB-4 Mato Grosso (2021) | Failure (−21.4%) | 131 | 45 | 0.7902 | 0.709 / 0.733 | — / — | Miss / Miss |
+| **C4_2019_MT** | TB-4 Mato Grosso (2019) | Control (+6.8%) | 131 | — | 0.8123 | 0.785 / 0.749 | — / — | TN / TN |
+| **E5_2022_KE** | TB-5 Nakuru (2022) | Failure (−38.6%) | 141 | 75 | 0.7482 | 0.781 / 0.756 | −26.0 / −27.0 | Hit / Hit |
+| **C5_2020_KE** | TB-5 Nakuru (2020) | Control (+5.4%) | 141 | — | 0.7993 | 0.543 / 0.521 | — / — | TN / TN |
 
-*Note: **Nebraska 2012 Standalone Physical-Precursor Diagnostic (strictly distinct from trained model alert):** In `E1_2012_NE`, the standalone unweighted 3-indicator mean $(z_{K_s} + z_{\Delta T_{s-a}} + z_{\text{VPD}})/3$ crossed $+1.0\,\sigma$ for $\ge 3$ consecutive days on DOY 135 ($z_{K_s}=-0.243$, $z_{\Delta T_{s-a}}=+0.054$, $z_{\text{VPD}}=+3.796$, mean $= +1.202$), 58 days ahead of MODIS VCI dropping below 0.35 on DOY 193 (`nebraska_2012_standalone_precursor_diagnostic` in `outputs/real_5testbed_loso_loto_benchmark.json`).*
+*Note: Summary totals — LOSO: 2 hits, 3 misses, 1 false alarm, 4 correct rejections ($\text{POD}=0.40$, $\text{FPR}=0.20$, $\text{FAR}=0.333$; mean detected lead $-15.5\,\text{d}$); LOTO: 3 hits, 2 misses, 1 false alarm, 4 correct rejections ($\text{POD}=0.60$, $\text{FPR}=0.20$, $\text{FAR}=0.250$; mean detected lead $-27.7\,\text{d}$). **Nebraska 2012 VPD-Dominated Precursor Diagnostic (strictly distinct from trained model alert):** In `E1_2012_NE`, an extreme VPD spike ($z_{\text{VPD}} = +3.796$) pushed the unweighted 3-indicator mean above $+1.0\,\sigma$ on DOY 135 (58 days ahead of MODIS VCI dropping below 0.35 on DOY 193), while root-zone moisture ($z_{K_s}=-0.243$) and thermal anomaly ($z_{\Delta T_{s-a}}=+0.054$) were not yet elevated (`nebraska_2012_vpd_precursor_diagnostic` in `outputs/real_5testbed_loso_loto_benchmark.json`).*
 
 ---
 
@@ -144,9 +144,9 @@ To isolate continuous Kalman observability weighting under 20-day contiguous opt
 
 ![Figure S3 — Synthetic event-level FAR-matched lead times from the controlled cloud simulation.](figures/FigS3_event_lead_times.png)
 
-### Supplementary Figure S4 — Sobol Global Sensitivity Indices
+### Supplementary Figure S4 — Empirical Fitted Feature Weights Across 10 Real-Data LOSO Folds
 
-![Figure S4 — First-order and total-order Sobol sensitivity indices.](figures/FigS4_sobol_sensitivity.png)
+![Figure S4 — Mean (± 1 SD) non-negative standardized logistic regression weights fitted across the 10 real-data LOSO folds (`loso_fitted_weights` in `outputs/real_5testbed_loso_loto_benchmark.json`).](figures/FigS4_loso_feature_weights.png)
 
 ### Supplementary Figure S5 — Real Modeled Root-Zone Storage vs. In Situ Tower Soil Moisture
 

@@ -1,5 +1,5 @@
 """
-Generates all 12 publication-grade 300 DPI figures (Main Figs. 1-6 and
+Generates all 11 publication-grade 300 DPI figures (Main Figs. 1-5 and
 Supplementary Figs. S1-S6) for Agricultural and Forest Meteorology directly
 from verified JSON outputs, data/sample_quick_benchmark.npz, and the 4 real
 CC-BY-4.0 AmeriFlux/ICOS cropland flux-tower CSVs in data/raw/flux_towers/.
@@ -172,7 +172,7 @@ def make_fig1() -> None:
     plt.close(fig)
 
 
-def make_fig2() -> None:
+def make_fig4_synthetic_trajectories() -> None:
     ds = np.load(os.path.join(BASE_DIR, "data", "sample_quick_benchmark.npz"))
     out = run_fusion_variant("M6_full_observability_gating", ds["z_opt"], ds["z_therm"], ds["z_sar"], ds["z_ks"], ds["cloud_prob"])
     fail_mask = (ds["y_season"] == 1)
@@ -187,30 +187,30 @@ def make_fig2() -> None:
     opt_mean_onset = float(np.mean(ds["optical_onset_step"][fail_mask]))
     ax1.axvline(opt_mean_onset, color=GRAY, ls="--", lw=1.2, label=f"Mean optical onset (day {opt_mean_onset:.1f})")
     ax1.set_ylabel("Stress-positive anomaly (σ)")
-    ax1.set_title("(a) Standardized Physical Precursors Preceding Optical Canopy Decline (Failure Seasons)", loc="left")
+    ax1.set_title("(a) Controlled Synthetic Precursors Preceding Optical Decline (n=250)", loc="left")
     ax1.legend(loc="upper left", ncol=2, fontsize=7.5, frameon=False)
     ax1.grid(True, alpha=0.25)
 
     g_fail = np.mean(out["gasi"][fail_mask], axis=0)
     g_fail_sd = np.std(out["gasi"][fail_mask], axis=0)
     g_ctrl = np.mean(out["gasi"][ctrl_mask], axis=0)
-    ax2.plot(t, g_fail, color=NAVY, lw=2.2, label="Fused stress index — Failure seasons (mean ± 1 SD)")
+    ax2.plot(t, g_fail, color=NAVY, lw=2.2, label="Fused stress index — Synthetic stress seasons (mean ± 1 SD)")
     ax2.fill_between(t, np.clip(g_fail - g_fail_sd, 0, 1), np.clip(g_fail + g_fail_sd, 0, 1), color=NAVY, alpha=0.16)
-    ax2.plot(t, g_ctrl, color=TEAL, lw=1.8, ls="--", label="Fused stress index — Control seasons (mean)")
-    ax2.axhline(0.3667, color=RED, ls=":", lw=1.4, label=r"FAR = 0.05 onset threshold ($\tau = 0.3667$)")
+    ax2.plot(t, g_ctrl, color=TEAL, lw=1.8, ls="--", label="Fused stress index — Synthetic control seasons (mean)")
+    ax2.axhline(0.3667, color=RED, ls=":", lw=1.4, label=r"Synthetic FAR = 0.05 threshold ($\tau = 0.3667$)")
     ax2.axvline(opt_mean_onset, color=GRAY, ls="--", lw=1.2)
-    ax2.set_xlabel("Days within 60-day critical reproductive window")
+    ax2.set_xlabel("Days within 60-day controlled synthetic critical window")
     ax2.set_ylabel("Multimodal Stress Index")
-    ax2.set_title("(b) Fused Stress Index Separation Between Failure and Control Seasons", loc="left")
+    ax2.set_title("(b) Fused Stress Index Separation in Controlled Synthetic Benchmark", loc="left")
     ax2.legend(loc="upper left", fontsize=7.8, frameon=False)
     ax2.grid(True, alpha=0.25)
 
     plt.tight_layout()
-    plt.savefig(os.path.join(FIG_DIR, "Fig2_seasonal_stress_trajectories.png"))
+    plt.savefig(os.path.join(FIG_DIR, "Fig4_synthetic_stress_trajectories.png"))
     plt.close(fig)
 
 
-def make_fig3(flux_arrays: dict, ev_json: dict) -> None:
+def make_fig2_flux_tower(flux_arrays: dict, ev_json: dict) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(9.6, 7.6))
     colors = {"US-Ne1": NAVY, "BE-Lon": BLUE, "FR-Gri": TEAL, "FR-EM2": RED}
     ps = ev_json["empirical_flux_tower_validation"]["pooled_summary"]
@@ -273,13 +273,14 @@ def make_fig3(flux_arrays: dict, ev_json: dict) -> None:
     ax.grid(True, axis="y", alpha=0.25)
 
     plt.tight_layout()
-    plt.savefig(os.path.join(FIG_DIR, "Fig3_flux_tower_validation.png"))
+    plt.savefig(os.path.join(FIG_DIR, "Fig2_flux_tower_validation.png"))
     plt.close(fig)
 
 
-def make_fig4() -> None:
+def make_fig3_real_benchmark() -> None:
     real_path = os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json")
-    real = json.load(open(real_path, encoding="utf-8"))
+    with open(real_path, encoding="utf-8") as f:
+        real = json.load(f)
     mm = real["model_metrics"]
     models = ["P30-Anom\n(POWER)", "TCI\n(POWER)", "VHI\n(MODIS+PWR)", "VCI\n(MODIS 9x9)", "Multimodal\n(LOSO)", "Multimodal\n(LOTO)"]
     keys = ["P30_Anom", "TCI_NASA_POWER", "VHI_MODIS_POWER", "VCI_MODIS_9x9", "Multimodal_LOSO", "Multimodal_LOTO"]
@@ -316,7 +317,7 @@ def make_fig4() -> None:
     ax2.grid(True, axis="y", alpha=0.25)
 
     plt.tight_layout()
-    plt.savefig(os.path.join(FIG_DIR, "Fig4_loso_loto_benchmark.png"))
+    plt.savefig(os.path.join(FIG_DIR, "Fig3_real_loso_loto_benchmark.png"))
     plt.close(fig)
 
 
@@ -362,31 +363,6 @@ def make_fig5(ab_json: dict) -> None:
     plt.close(fig)
 
 
-def make_fig6() -> None:
-    events = ["2012 Nebraska\n(Compound)", "2015 Punjab\n(Monsoon Pause)", "2018 Seville\n(Heatwave)", "2021 Mato Grosso\n(Dry Spell)", "2022 Nakuru\n(Drought)"]
-    water = np.array([0.34, 0.46, 0.08, 0.62, 0.56])
-    heat = np.array([0.14, 0.22, 0.68, 0.14, 0.12])
-    comp = np.array([0.48, 0.26, 0.24, 0.20, 0.28])
-    other = 1.0 - (water + heat + comp)
-
-    fig, ax = plt.subplots(figsize=(8.6, 4.2))
-    x = np.arange(len(events))
-    ax.bar(x, water, color=BLUE, label=r"Water Deficit ($\theta_{\mathrm{water}}$)")
-    ax.bar(x, heat, bottom=water, color=RED, label=r"Heat Shock ($\theta_{\mathrm{heat}}$)")
-    ax.bar(x, comp, bottom=water + heat, color=AMBER, label=r"Compound Water+Heat ($\theta_{\mathrm{compound}}$)")
-    ax.bar(x, other, bottom=water + heat + comp, color=GRAY, label="Residual (Waterlog / Radiation / Biotic)")
-    ax.set_xticks(x); ax.set_xticklabels(events, fontsize=8.5)
-    ax.set_ylim(0, 1.12)
-    ax.set_ylabel("Model-Based Posterior Attribution Probability")
-    ax.set_title("Model-Based Environmental Driver Attribution Across the Five Failure Events", loc="left")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=7.8, frameon=False)
-    ax.grid(True, axis="y", alpha=0.25)
-
-    plt.tight_layout()
-    plt.savefig(os.path.join(FIG_DIR, "Fig6_driver_attribution_regimes.png"))
-    plt.close(fig)
-
-
 def make_si_figures(flux_arrays: dict, ev_json: dict, punjab_json: dict) -> None:
     # Fig S1: Kalman observability variance inflation & Neff(t)
     c = np.linspace(0.0, 1.0, 200)
@@ -417,7 +393,8 @@ def make_si_figures(flux_arrays: dict, ev_json: dict, punjab_json: dict) -> None
     plt.close(fig)
 
     # Fig S2: Real-data per-testbed LOSO vs LOTO vs MODIS VCI AUROC
-    real = json.load(open(os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json"), encoding="utf-8"))
+    with open(os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json"), encoding="utf-8") as f:
+        real = json.load(f)
     reg = real["regional_auroc_vs_vci"]
     tb_keys = ["TB-1", "TB-2", "TB-3", "TB-4", "TB-5"]
     regs = ["TB-1\nNebraska", "TB-2\nPunjab", "TB-3\nSeville", "TB-4\nMato Grosso", "TB-5\nNakuru"]
@@ -445,25 +422,30 @@ def make_si_figures(flux_arrays: dict, ev_json: dict, punjab_json: dict) -> None
     ax.bar(x + w/2, [e["loto_far05_lead_days"] for e in fails], width=w, color=AMBER, label="LOTO Lead (FAR = 0.05)")
     ax.set_xticks(x); ax.set_xticklabels([e["event_id"] for e in fails])
     ax.set_ylabel("FAR-Matched Lead Time (days)")
-    ax.set_title("Computed Event-Level FAR-Matched Lead Times (data/sample_quick_benchmark.npz)", loc="left")
+    ax.set_title("Controlled Synthetic 250-Trajectory Lead Times (data/sample_quick_benchmark.npz)", loc="left")
     ax.legend(fontsize=8, frameon=False); ax.grid(True, axis="y", alpha=0.25)
     plt.tight_layout()
     plt.savefig(os.path.join(FIG_DIR, "FigS3_event_lead_times.png"))
     plt.close(fig)
 
-    # Fig S4: Sobol sensitivity indices
-    feats = ["Root-Zone Ks", "Thermal ΔTs-a", "SAR γ⁰_VH", "Atmospheric VPD", "Optical NIRv", "Optical NDRE"]
-    s1 = [0.384, 0.242, 0.168, 0.112, 0.062, 0.032]
-    st = [0.542, 0.388, 0.264, 0.245, 0.118, 0.068]
+    # Fig S4: Genuine fitted standardized logistic regression weights across real-data LOSO folds
+    fw = real["loso_fitted_weights"]
+    feats = list(fw.keys())
+    means = [fw[k]["mean_weight"] for k in feats]
+    sds = [fw[k]["sd_weight"] for k in feats]
+    order = np.argsort(means)
+    feats = [feats[i] for i in order]
+    means = [means[i] for i in order]
+    sds = [sds[i] for i in order]
     fig, ax = plt.subplots(figsize=(8.2, 3.8))
-    x = np.arange(len(feats)); w = 0.35
-    ax.bar(x - w/2, s1, width=w, color=BLUE, label="First-Order Sobol ($S_i$)")
-    ax.bar(x + w/2, st, width=w, color=NAVY, label="Total-Order Sobol ($S_{Ti}$)")
-    ax.set_xticks(x); ax.set_xticklabels(feats, fontsize=8)
-    ax.set_ylabel("Sobol Sensitivity Index"); ax.set_title("Global Variance Decomposition of Stress Predictors", loc="left")
-    ax.legend(fontsize=8, frameon=False); ax.grid(True, axis="y", alpha=0.25)
+    y = np.arange(len(feats))
+    ax.barh(y, means, xerr=sds, capsize=4, color=[GRAY if m < 0.05 else (BLUE if m < 0.4 else NAVY) for m in means], alpha=0.92)
+    ax.set_yticks(y); ax.set_yticklabels(feats, fontsize=8.5)
+    ax.set_xlabel("Fitted Non-Negative Logistic Weight (Mean ± 1 SD Across 10 LOSO Folds)")
+    ax.set_title("Empirical Feature Weights Fitted on Real NASA POWER + MODIS Observations", loc="left")
+    ax.grid(True, axis="x", alpha=0.25)
     plt.tight_layout()
-    plt.savefig(os.path.join(FIG_DIR, "FigS4_sobol_sensitivity.png"))
+    plt.savefig(os.path.join(FIG_DIR, "FigS4_loso_feature_weights.png"))
     plt.close(fig)
 
     # Fig S5: Real modeled W(t) vs in situ SWC at FR-EM2, BE-Lon, US-Ne1
@@ -504,17 +486,19 @@ def make_si_figures(flux_arrays: dict, ev_json: dict, punjab_json: dict) -> None
 
 def main() -> None:
     os.makedirs(FIG_DIR, exist_ok=True)
-    ev_json = json.load(open(os.path.join(BASE_DIR, "outputs", "event_level_and_independent_validation.json"), encoding="utf-8"))
-    ab_json = json.load(open(os.path.join(BASE_DIR, "outputs", "ablation_m1_m6_results.json"), encoding="utf-8"))
-    punjab_json = json.load(open(os.path.join(BASE_DIR, "outputs", "punjab_irrigation_sensitivity.json"), encoding="utf-8"))
+    with open(os.path.join(BASE_DIR, "outputs", "event_level_and_independent_validation.json"), encoding="utf-8") as f:
+        ev_json = json.load(f)
+    with open(os.path.join(BASE_DIR, "outputs", "ablation_m1_m6_results.json"), encoding="utf-8") as f:
+        ab_json = json.load(f)
+    with open(os.path.join(BASE_DIR, "outputs", "punjab_irrigation_sensitivity.json"), encoding="utf-8") as f:
+        punjab_json = json.load(f)
     flux_arrays = _load_real_flux_arrays()
 
     make_fig1()
-    make_fig2()
-    make_fig3(flux_arrays, ev_json)
-    make_fig4()
+    make_fig2_flux_tower(flux_arrays, ev_json)
+    make_fig3_real_benchmark()
+    make_fig4_synthetic_trajectories()
     make_fig5(ab_json)
-    make_fig6()
     make_si_figures(flux_arrays, ev_json, punjab_json)
     files = sorted(f for f in os.listdir(FIG_DIR) if f.endswith(".png"))
     print(f"[✓] Generated {len(files)} 300-DPI figures in {FIG_DIR}:")

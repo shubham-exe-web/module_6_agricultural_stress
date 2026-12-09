@@ -1,49 +1,11 @@
 {
-  "benchmark_version": "2.1.1",
+  "benchmark_version": "2.1.2",
   "data_provenance": {
     "registry_file": "configs/testbed_season_registry.json",
     "meteorology": "NASA POWER daily point agroclimatology (2005-2023; native source spatial resolution, not 250 m grids)",
-    "optical_satellite": "ORNL DAAC MODIS Terra MOD13Q1 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) 16-day NDVI average carried forward causally to daily steps; no pixel-level cropland mask or VI-quality filtering applied",
-    "modis_reference_years_per_testbed": {
-      "TB-1": [
-        2012,
-        2013,
-        2014,
-        2015,
-        2018,
-        2020
-      ],
-      "TB-2": [
-        2013,
-        2015,
-        2016,
-        2018,
-        2020
-      ],
-      "TB-3": [
-        2013,
-        2015,
-        2017,
-        2018,
-        2020
-      ],
-      "TB-4": [
-        2013,
-        2015,
-        2018,
-        2019,
-        2020,
-        2021
-      ],
-      "TB-5": [
-        2013,
-        2015,
-        2018,
-        2020,
-        2022
-      ]
-    },
-    "climatology_leakage_guard": "Held-out evaluated year is strictly excluded from both NASA POWER and MODIS DOY climatologies in every fold.",
+    "optical_satellite": "ORNL DAAC MODIS Terra MOD13Q1 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) 16-day NDVI mean carried forward causally; no cropland mask or VI-quality filtering",
+    "loto_geographic_qualification": "Leave-one-testbed-out geographic evaluation with local, unlabeled historical climatology (held-out evaluated year strictly excluded).",
+    "threshold_protocol": "Event-level threshold equals the maximum sustained (3-consecutive-day) 7-day rolling-mean score across training-fold control seasons (zero in-sample control false alarms); with 4-5 control seasons, a 5% event-level FAR cannot be precisely estimated.",
     "water_balance_constants": {
       "W_init_mm": 120.0,
       "Z_r_m": 1.0,
@@ -54,11 +16,9 @@
       "K_c_growing_season": 1.05,
       "K_c_off_season": 0.3,
       "R_n_approximation": "R_n = 0.58 * ALLSKY_SFC_SW_DWN (shortwave proxy, MJ m-2 d-1)",
-      "punjab_irrigation_rule": "Prescribed 7-day rotational refill (I_max=25 mm; f_sup=0.50 when 30-day rainfall < 80 mm, else 1.00); not metered canal/groundwater delivery."
+      "punjab_irrigation_rule": "Prescribed 7-day rotational refill (I_max=25 mm; f_sup=0.50 when 30-day rainfall < 80 mm, else 1.00); not metered delivery."
     },
-    "total_growing_season_daily_observations": 1330,
-    "primary_labeled_outcome_groups": "10 historical seasons paired within 5 testbeds",
-    "threshold_calibration": "7-day trailing rolling-mean FAR=0.05 threshold calibrated strictly on training-fold control seasons (matching event classification statistic)."
+    "total_growing_season_daily_observations": 1330
   },
   "model_metrics": {
     "P30_Anom": {
@@ -116,6 +76,28 @@
       "brier_score": 0.2612
     }
   },
+  "loso_fitted_weights": {
+    "z_Ks (Water Balance)": {
+      "mean_weight": 0.0289,
+      "sd_weight": 0.072
+    },
+    "z_dT_sa (Thermal)": {
+      "mean_weight": 0.318,
+      "sd_weight": 0.0916
+    },
+    "z_VPD (Atm. Demand)": {
+      "mean_weight": 0.0,
+      "sd_weight": 0.0
+    },
+    "z_GWET (MERRA-2)": {
+      "mean_weight": 0.5669,
+      "sd_weight": 0.2765
+    },
+    "z_NDVI (MODIS 9x9)": {
+      "mean_weight": 0.6493,
+      "sd_weight": 0.1896
+    }
+  },
   "regional_auroc_vs_vci": {
     "TB-1": {
       "region": "Saunders County, Nebraska, USA",
@@ -153,36 +135,49 @@
       "delta_loso_vs_vci": 0.1282
     }
   },
-  "lead_time_summary": {
-    "multimodal_loso_mean_lead_days": -16.0,
-    "multimodal_loso_sd_lead_days": 23.54,
-    "multimodal_loto_mean_lead_days": -12.0,
-    "multimodal_loto_sd_lead_days": 21.01
+  "event_level_summary": {
+    "loso": {
+      "POD": 0.4,
+      "FAR": 0.3333333333333333,
+      "CSI": 0.3333333333333333,
+      "FPR": 0.2,
+      "hits": 2,
+      "misses": 3,
+      "false_alarms": 1,
+      "correct_rejections": 4
+    },
+    "loto": {
+      "POD": 0.6,
+      "FAR": 0.25,
+      "CSI": 0.5,
+      "FPR": 0.2,
+      "hits": 3,
+      "misses": 2,
+      "false_alarms": 1,
+      "correct_rejections": 4
+    },
+    "loso_detected_lead_days_mean": -15.5,
+    "loso_detected_leads": [
+      -5.0,
+      -26.0
+    ],
+    "loto_detected_lead_days_mean": -27.67,
+    "loto_detected_leads": [
+      -5.0,
+      -51.0,
+      -27.0
+    ]
   },
-  "nebraska_2012_standalone_precursor_diagnostic": {
-    "note": "Standalone 3-indicator physical precursor threshold crossing (mean of z_Ks, z_dT_sa, z_VPD > +1.0 sigma for >=3 consecutive days); strictly distinct from the trained logistic model's FAR-matched alert.",
-    "standalone_precursor_onset_doy": 135,
+  "nebraska_2012_vpd_precursor_diagnostic": {
+    "classification": "VPD-dominated atmospheric-demand precursor (strictly distinct from trained logistic model alert)",
+    "onset_doy": 135,
     "real_modis_vci_onset_doy": 193,
-    "standalone_precursor_lead_days": 58,
+    "lead_days_vs_modis_vci": 58,
     "onset_day_values": {
       "z_ks": -0.243,
       "z_dt_sa": 0.054,
       "z_vpd": 3.796,
       "three_indicator_mean": 1.202
-    }
-  },
-  "event_level_contingency": {
-    "loso": {
-      "POD": 0.8,
-      "FAR": 0.3333333333333333,
-      "CSI": 0.5714285714285714,
-      "FPR": 0.4
-    },
-    "loto": {
-      "POD": 0.8,
-      "FAR": 0.3333333333333333,
-      "CSI": 0.5714285714285714,
-      "FPR": 0.4
     }
   },
   "events": [
@@ -195,12 +190,14 @@
       "yield_anomaly_pct": -26.8,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": 193,
-      "loso_7d_tau_far05": 0.7578,
-      "loto_7d_tau_far05": 0.7553,
-      "peak_7d_prob_loso": 0.9814,
-      "peak_7d_prob_loto": 0.9778,
-      "loso_far05_lead_days": -2.0,
-      "loto_far05_lead_days": -2.0,
+      "loso_event_tau": 0.9064,
+      "loto_event_tau": 0.8884,
+      "peak_sustained_3d_loso": 0.9813,
+      "peak_sustained_3d_loto": 0.9777,
+      "loso_alert_doy": 198,
+      "loto_alert_doy": 198,
+      "loso_lead_days_if_detected": -5.0,
+      "loto_lead_days_if_detected": -5.0,
       "loso_status": "Hit (TP)",
       "loto_status": "Hit (TP)"
     },
@@ -213,12 +210,14 @@
       "yield_anomaly_pct": 8.4,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": null,
-      "loso_7d_tau_far05": 0.7249,
-      "loto_7d_tau_far05": 0.7553,
-      "peak_7d_prob_loso": 0.6581,
-      "peak_7d_prob_loto": 0.6929,
-      "loso_far05_lead_days": null,
-      "loto_far05_lead_days": null,
+      "loso_event_tau": 0.8034,
+      "loto_event_tau": 0.8884,
+      "peak_sustained_3d_loso": 0.6504,
+      "peak_sustained_3d_loto": 0.687,
+      "loso_alert_doy": null,
+      "loto_alert_doy": null,
+      "loso_lead_days_if_detected": null,
+      "loto_lead_days_if_detected": null,
       "loso_status": "Correct Rej. (TN)",
       "loto_status": "Correct Rej. (TN)"
     },
@@ -231,13 +230,15 @@
       "yield_anomaly_pct": -14.2,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": 177,
-      "loso_7d_tau_far05": 0.7303,
-      "loto_7d_tau_far05": 0.6939,
-      "peak_7d_prob_loso": 0.7537,
-      "peak_7d_prob_loto": 0.8713,
-      "loso_far05_lead_days": -54.0,
-      "loto_far05_lead_days": -49.0,
-      "loso_status": "Hit (TP)",
+      "loso_event_tau": 0.842,
+      "loto_event_tau": 0.7767,
+      "peak_sustained_3d_loso": 0.7401,
+      "peak_sustained_3d_loto": 0.861,
+      "loso_alert_doy": null,
+      "loto_alert_doy": 228,
+      "loso_lead_days_if_detected": null,
+      "loto_lead_days_if_detected": -51.0,
+      "loso_status": "Miss (FN)",
       "loto_status": "Hit (TP)"
     },
     {
@@ -249,12 +250,14 @@
       "yield_anomaly_pct": 8.5,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": null,
-      "loso_7d_tau_far05": 0.7011,
-      "loto_7d_tau_far05": 0.6939,
-      "peak_7d_prob_loso": 0.9369,
-      "peak_7d_prob_loto": 0.9464,
-      "loso_far05_lead_days": null,
-      "loto_far05_lead_days": null,
+      "loso_event_tau": 0.7789,
+      "loto_event_tau": 0.7767,
+      "peak_sustained_3d_loso": 0.9308,
+      "peak_sustained_3d_loto": 0.9413,
+      "loso_alert_doy": 165,
+      "loto_alert_doy": 165,
+      "loso_lead_days_if_detected": null,
+      "loto_lead_days_if_detected": null,
       "loso_status": "False Alarm (FP)",
       "loto_status": "False Alarm (FP)"
     },
@@ -267,12 +270,14 @@
       "yield_anomaly_pct": -18.5,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": 45,
-      "loso_7d_tau_far05": 0.7385,
-      "loto_7d_tau_far05": 0.7085,
-      "peak_7d_prob_loso": 0.683,
-      "peak_7d_prob_loto": 0.6484,
-      "loso_far05_lead_days": 0.0,
-      "loto_far05_lead_days": 0.0,
+      "loso_event_tau": 0.83,
+      "loto_event_tau": 0.7896,
+      "peak_sustained_3d_loso": 0.6713,
+      "peak_sustained_3d_loto": 0.6372,
+      "loso_alert_doy": null,
+      "loto_alert_doy": null,
+      "loso_lead_days_if_detected": null,
+      "loto_lead_days_if_detected": null,
       "loso_status": "Miss (FN)",
       "loto_status": "Miss (FN)"
     },
@@ -285,12 +290,14 @@
       "yield_anomaly_pct": 7.2,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": null,
-      "loso_7d_tau_far05": 0.6974,
-      "loto_7d_tau_far05": 0.7085,
-      "peak_7d_prob_loso": 0.5077,
-      "peak_7d_prob_loto": 0.5392,
-      "loso_far05_lead_days": null,
-      "loto_far05_lead_days": null,
+      "loso_event_tau": 0.7745,
+      "loto_event_tau": 0.7896,
+      "peak_sustained_3d_loso": 0.4925,
+      "peak_sustained_3d_loto": 0.528,
+      "loso_alert_doy": null,
+      "loto_alert_doy": null,
+      "loso_lead_days_if_detected": null,
+      "loto_lead_days_if_detected": null,
       "loso_status": "Correct Rej. (TN)",
       "loto_status": "Correct Rej. (TN)"
     },
@@ -303,14 +310,16 @@
       "yield_anomaly_pct": -21.4,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": 45,
-      "loso_7d_tau_far05": 0.7108,
-      "loto_7d_tau_far05": 0.7524,
-      "peak_7d_prob_loso": 0.7256,
-      "peak_7d_prob_loto": 0.7911,
-      "loso_far05_lead_days": 0.0,
-      "loto_far05_lead_days": 0.0,
-      "loso_status": "Hit (TP)",
-      "loto_status": "Hit (TP)"
+      "loso_event_tau": 0.7902,
+      "loto_event_tau": 0.7864,
+      "peak_sustained_3d_loso": 0.7088,
+      "peak_sustained_3d_loto": 0.733,
+      "loso_alert_doy": null,
+      "loto_alert_doy": null,
+      "loso_lead_days_if_detected": null,
+      "loto_lead_days_if_detected": null,
+      "loso_status": "Miss (FN)",
+      "loto_status": "Miss (FN)"
     },
     {
       "event_id": "C4_2019_MT",
@@ -321,14 +330,16 @@
       "yield_anomaly_pct": 6.8,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": null,
-      "loso_7d_tau_far05": 0.7679,
-      "loto_7d_tau_far05": 0.7524,
-      "peak_7d_prob_loso": 0.7917,
-      "peak_7d_prob_loto": 0.7654,
-      "loso_far05_lead_days": null,
-      "loto_far05_lead_days": null,
-      "loso_status": "False Alarm (FP)",
-      "loto_status": "False Alarm (FP)"
+      "loso_event_tau": 0.8123,
+      "loto_event_tau": 0.7864,
+      "peak_sustained_3d_loso": 0.7845,
+      "peak_sustained_3d_loto": 0.749,
+      "loso_alert_doy": null,
+      "loto_alert_doy": null,
+      "loso_lead_days_if_detected": null,
+      "loto_lead_days_if_detected": null,
+      "loso_status": "Correct Rej. (TN)",
+      "loto_status": "Correct Rej. (TN)"
     },
     {
       "event_id": "E5_2022_KE",
@@ -339,12 +350,14 @@
       "yield_anomaly_pct": -38.6,
       "n_growing_days": 141,
       "real_modis_vci_onset_doy": 75,
-      "loso_7d_tau_far05": 0.695,
-      "loto_7d_tau_far05": 0.6123,
-      "peak_7d_prob_loso": 0.7904,
-      "peak_7d_prob_loto": 0.7649,
-      "loso_far05_lead_days": -24.0,
-      "loto_far05_lead_days": -9.0,
+      "loso_event_tau": 0.7482,
+      "loto_event_tau": 0.7304,
+      "peak_sustained_3d_loso": 0.7807,
+      "peak_sustained_3d_loto": 0.7559,
+      "loso_alert_doy": 101,
+      "loto_alert_doy": 102,
+      "loso_lead_days_if_detected": -26.0,
+      "loto_lead_days_if_detected": -27.0,
       "loso_status": "Hit (TP)",
       "loto_status": "Hit (TP)"
     },
@@ -357,12 +370,14 @@
       "yield_anomaly_pct": 5.4,
       "n_growing_days": 141,
       "real_modis_vci_onset_doy": null,
-      "loso_7d_tau_far05": 0.6532,
-      "loto_7d_tau_far05": 0.6123,
-      "peak_7d_prob_loso": 0.5456,
-      "peak_7d_prob_loto": 0.5257,
-      "loso_far05_lead_days": null,
-      "loto_far05_lead_days": null,
+      "loso_event_tau": 0.7993,
+      "loto_event_tau": 0.7304,
+      "peak_sustained_3d_loso": 0.543,
+      "peak_sustained_3d_loto": 0.5208,
+      "loso_alert_doy": null,
+      "loto_alert_doy": null,
+      "loso_lead_days_if_detected": null,
+      "loto_lead_days_if_detected": null,
       "loso_status": "Correct Rej. (TN)",
       "loto_status": "Correct Rej. (TN)"
     }
