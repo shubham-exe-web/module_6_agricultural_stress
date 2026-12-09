@@ -1,7 +1,8 @@
 {
-  "benchmark_version": "2.1.5",
+  "benchmark_version": "2.1.6",
   "data_provenance": {
     "registry_file": "configs/testbed_season_registry.json",
+    "season_level_10group_statistic": "Maximum sustained 3-consecutive-day statistic of the trailing 7-day rolling-mean prediction scores",
     "meteorology": "NASA POWER daily point agroclimatology (2005-2023; native source spatial resolution, not 250 m grids)",
     "optical_satellite": "ORNL DAAC MODIS Terra MOD13Q1 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) 16-day NDVI mean carried forward causally; no cropland mask or VI-quality filtering",
     "loso_climatology_isolation": "Strictly outer-fold-isolated retrospective climatology: in every outer LOSO fold (and inner cross-fitting fold), the held-out year is excluded from both NASA POWER and MODIS reference distributions used to standardize BOTH training and held-out seasons (zero outer-fold covariate leakage; distinct from prospective operational forecasting because post-event years remain in the 2005-2023 retrospective reference pool).",

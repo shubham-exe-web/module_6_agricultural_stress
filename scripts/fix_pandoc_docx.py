@@ -338,11 +338,11 @@ def format_references_hanging_indent(doc: Document) -> int:
             if txt:
                 p.paragraph_format.left_indent = Inches(0.35)
                 p.paragraph_format.first_line_indent = Inches(-0.35)
-                p.paragraph_format.space_before = Pt(1)
-                p.paragraph_format.space_after = Pt(3)
-                p.paragraph_format.line_spacing = 1.05
+                p.paragraph_format.space_before = Pt(0.5)
+                p.paragraph_format.space_after = Pt(2)
+                p.paragraph_format.line_spacing = 1.0
                 for run in p.runs:
-                    run.font.size = Pt(10)
+                    run.font.size = Pt(9.5)
                 styled += 1
     return styled
 

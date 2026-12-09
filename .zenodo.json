@@ -1,7 +1,7 @@
 {
   "title": "Regime-dependent performance of land–atmosphere indicators for agricultural stress detection — Replication Archive",
   "description": "Complete reproducible software, empirical eddy-covariance cropland validation (4 CC-BY-4.0 AmeriFlux/ICOS towers across North America and Western Europe; n = 3,770 quality-controlled growing-season days), fold-excluded real-data NASA POWER + MODIS MOD13Q1 LOSO/LOTO benchmarks, controlled M1-M6 cloud-occlusion ablations, 11 publication-grade 300 DPI figures, automated unit tests, cryptographic SHA-256 provenance manifest, and submission manuscripts prepared for Agricultural and Forest Meteorology.",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "creators": [
     {
       "name": "Sharma, Shubham",
@@ -35,12 +35,12 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/tree/v2.1.5",
+      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/tree/v2.1.6",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/releases/tag/v2.1.5",
+      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/releases/tag/v2.1.6",
       "relation": "isDerivedFrom",
       "scheme": "url"
     }

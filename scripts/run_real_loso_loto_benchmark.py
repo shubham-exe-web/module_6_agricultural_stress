@@ -1,5 +1,5 @@
 """
-100% Real-Data 5-Testbed (10-Season) Empirical LOSO & LOTO Benchmark (v2.1.5).
+100% Real-Data 5-Testbed (10-Season) Empirical LOSO & LOTO Benchmark (v2.1.6).
 
 Methodological safeguards:
   1. Outer-fold-isolated retrospective climatologies: in every outer LOSO fold
@@ -543,9 +543,10 @@ def evaluate_real_loso_loto(panel: dict) -> dict:
         return out
 
     return {
-        "benchmark_version": "2.1.5",
+        "benchmark_version": "2.1.6",
         "data_provenance": {
             "registry_file": "configs/testbed_season_registry.json",
+            "season_level_10group_statistic": "Maximum sustained 3-consecutive-day statistic of the trailing 7-day rolling-mean prediction scores",
             "meteorology": "NASA POWER daily point agroclimatology (2005-2023; native source spatial resolution, not 250 m grids)",
             "optical_satellite": "ORNL DAAC MODIS Terra MOD13Q1 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) 16-day NDVI mean carried forward causally; no cropland mask or VI-quality filtering",
             "loso_climatology_isolation": "Strictly outer-fold-isolated retrospective climatology: in every outer LOSO fold (and inner cross-fitting fold), the held-out year is excluded from both NASA POWER and MODIS reference distributions used to standardize BOTH training and held-out seasons (zero outer-fold covariate leakage; distinct from prospective operational forecasting because post-event years remain in the 2005-2023 retrospective reference pool).",
@@ -576,7 +577,7 @@ def main() -> None:
     out_path = os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=2)
-    print(f"[✓] Saved v2.1.5 real-data 5-testbed LOSO/LOTO benchmark to {out_path}")
+    print(f"[✓] Saved v2.1.6 real-data 5-testbed LOSO/LOTO benchmark to {out_path}")
     print("  Event-level LOSO:", res["event_level_summary"]["loso"], "| detected leads:", res["event_level_summary"]["loso_detected_leads"])
     print("  Event-level LOTO:", res["event_level_summary"]["loto"], "| detected leads:", res["event_level_summary"]["loto_detected_leads"])
     print("  Fitted LOSO weights:", res["loso_fitted_weights"])

@@ -1,253 +1,178 @@
 {
-  "manifest_version": "1.0.0",
+  "manifest_version": "2.1.6",
+  "release_tag": "v2.1.6",
   "generated_date": "2026-12-09",
-  "project": "Earth One \u2014 Agricultural Stress Detection Benchmark",
-  "doi": "10.5281/zenodo.10842911",
+  "target_journal": "Agricultural and Forest Meteorology (Elsevier)",
+  "author": "Shubham Sharma",
+  "affiliation": "School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India",
+  "canonical_registry_file": "configs/testbed_season_registry.json",
+  "baseline_formula": "olympic_5yr_baseline_t_ha denotes the 5-year Olympic trimmed mean (dropping the highest and lowest of the 5 annual yields) over the common independent pre-evaluation reference window strictly preceding BOTH evaluated seasons (so neither failure nor control yield ever contributes to its own baseline). Unit conversions to t ha^-1: USDA NASS corn bu/acre * 0.06277; DES India, Eurostat, CONAB/IBGE, and FAO GIEWS kg/ha / 1000. Minor 0.1% differences between reported anomalies and ratios of 2-decimal displayed yields (e.g., Sorriso +6.8% vs. 6.54/6.12-1=+6.86%; Nakuru +5.4% vs. 2.51/2.38-1=+5.46%) reflect rounding of displayed t ha^-1 summaries. Raw third-party annual agency CSV tables are not redistributed in this archive and are verified independently via the cited agency portal query keys.",
+  "flux_tower_external_archive": {
+    "zenodo_doi": "10.5281/zenodo.24085324",
+    "license": "CC-BY-4.0",
+    "sites": [
+      "US-Ne1",
+      "BE-Lon",
+      "FR-Gri",
+      "FR-EM2"
+    ],
+    "retrieval_script": "scripts/fetch_flux_tower_data.py"
+  },
   "testbeds": [
     {
       "testbed_id": "TB-1",
-      "region_name": "US Corn Belt (Saunders County, Nebraska)",
-      "country": "United States",
-      "coordinates": {
-        "lat": 41.2,
-        "lon": -96.6
-      },
-      "administrative_unit_id": "FIPS 31155 (Saunders County, NE)",
-      "crop": "Rainfed Maize (Pioneer 1197)",
-      "cultivated_area_ha": 142500,
-      "grid_cells_250m": 2280,
+      "region": "Saunders County, Nebraska, USA",
+      "lat": 41.22,
+      "lon": -96.63,
+      "crop": "Rainfed maize (Zea mays)",
+      "is_irrigated": false,
+      "growing_window_doy": [
+        130,
+        260
+      ],
+      "meteorology_source": "NASA POWER Daily Agroclimatology API (2005-2023; native coarse point resolution, not 250 m grids)",
+      "optical_satellite_source": "ORNL DAAC MODIS Terra MOD13Q1 16-day NDVI 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) mean; no cropland mask or VI-quality filtering",
       "administrative_data": {
-        "agency": "USDA National Agricultural Statistics Service (NASS)",
-        "dataset_name": "Quick Stats County Data (Maize Grain Yield)",
-        "variable": "YIELD, MEASURED IN BU / ACRE (converted to t/ha)",
-        "status": "Final / Audited Official Statistics",
+        "registry_source": "USDA NASS QuickStats (State=NEBRASKA, County=SAUNDERS, FIPS=31155, Commodity=CORN, Statistic=YIELD)",
         "url": "https://quickstats.nass.usda.gov",
-        "retrieval_date": "2024-11-15",
+        "independent_pre_evaluation_reference_window": "2007-2011",
+        "olympic_5yr_baseline_t_ha": 10.65,
         "benchmark_seasons": {
-          "2012_disaster": {
-            "observed_yield_tha": 5.42,
-            "baseline_olympic_5yr": 7.4,
+          "2012_failure": {
+            "reported_yield_t_ha": 7.8,
             "anomaly_pct": -26.8
           },
           "2014_control": {
-            "observed_yield_tha": 8.23,
-            "baseline_olympic_5yr": 7.4,
+            "reported_yield_t_ha": 11.54,
             "anomaly_pct": 8.4
           }
-        },
-        "spatial_linkage": "USDA Cropland Data Layer (CDL) maize mask intersected with Saunders County administrative polygon"
-      },
-      "satellite_data": {
-        "optical": "Pre-Sentinel Fallback: Landsat-7 ETM+ (2012) / Landsat-8 OLI (2014) + MODIS MCD43A4 BRDF harmonized to Sentinel-2 equivalent NIRv/NDRE (HLS bandpass)",
-        "sar": "Pre-2014 Fallback: RADARSAT-2 C-band / ENVISAT ASAR RTC (2012-early 2014); Sentinel-1A C-band GRD from Oct 2014",
-        "thermal": "MODIS MOD11A1 / VIIRS VNP21 Daily LST 1km",
-        "reanalysis": "ECMWF ERA5-Land Hourly Surface Meteorology (0.1 deg)"
+        }
       }
     },
     {
       "testbed_id": "TB-2",
-      "region_name": "Indo-Gangetic Plain (Ludhiana District, Punjab)",
-      "country": "India",
-      "coordinates": {
-        "lat": 30.9,
-        "lon": 75.8
-      },
-      "administrative_unit_id": "LGD 034 (Ludhiana District, Punjab)",
-      "crop": "Irrigated Rice-Wheat (PR126 / Basmati)",
-      "cultivated_area_ha": 185000,
-      "grid_cells_250m": 2960,
+      "region": "Ludhiana District, Punjab, India",
+      "lat": 30.9,
+      "lon": 75.85,
+      "crop": "Irrigated kharif rice (Oryza sativa)",
+      "is_irrigated": true,
+      "growing_window_doy": [
+        165,
+        295
+      ],
+      "meteorology_source": "NASA POWER Daily Agroclimatology API (2005-2023; native coarse point resolution, not 250 m grids)",
+      "optical_satellite_source": "ORNL DAAC MODIS Terra MOD13Q1 16-day NDVI 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) mean; no cropland mask or VI-quality filtering",
       "administrative_data": {
-        "agency": "Directorate of Economics & Statistics (DES), Ministry of Agriculture & Farmers Welfare, India",
-        "dataset_name": "District-wise Crop Production Statistics (Rice)",
-        "variable": "YIELD (KG / HECTARE, converted to t/ha)",
-        "status": "Final / Audited State Survey Reports",
+        "registry_source": "Directorate of Economics and Statistics, MoAFW India (State=Punjab, District=Ludhiana, LGD=034, Crop=Rice, Season=Kharif)",
         "url": "https://desagri.gov.in",
-        "retrieval_date": "2024-11-18",
+        "independent_pre_evaluation_reference_window": "2010-2014",
+        "olympic_5yr_baseline_t_ha": 4.02,
         "benchmark_seasons": {
-          "2015_disaster": {
-            "observed_yield_tha": 3.45,
-            "baseline_olympic_5yr": 4.02,
+          "2015_failure": {
+            "reported_yield_t_ha": 3.45,
             "anomaly_pct": -14.2
           },
           "2016_control": {
-            "observed_yield_tha": 4.36,
-            "baseline_olympic_5yr": 4.02,
+            "reported_yield_t_ha": 4.36,
             "anomaly_pct": 8.5
           }
-        },
-        "spatial_linkage": "ISRO Bhuvan land-use kharif rice mask clipped to Ludhiana district administrative boundary"
-      },
-      "satellite_data": {
-        "optical": "2015 Transition: Landsat-8 OLI (Jun-Jul 2015) + Sentinel-2A MSI L2A (post-Jul 2015); 2016 Full Sentinel-2 MSI Level-2A",
-        "sar": "Sentinel-1A C-band SAR GRD RTC",
-        "thermal": "MODIS/VIIRS LST Daily Products",
-        "reanalysis": "ECMWF ERA5-Land Hourly Surface Meteorology"
+        }
       }
     },
     {
       "testbed_id": "TB-3",
-      "region_name": "Southern Iberian Basin (Seville Province, Andalusia)",
-      "country": "Spain",
-      "coordinates": {
-        "lat": 37.4,
-        "lon": -5.9
-      },
-      "administrative_unit_id": "Eurostat NUTS-3 ES618 (Sevilla)",
-      "crop": "Rainfed Winter Wheat (Golia / Berdun)",
-      "cultivated_area_ha": 98000,
-      "grid_cells_250m": 1568,
+      "region": "Seville, Andalusia, Spain",
+      "lat": 37.39,
+      "lon": -5.98,
+      "crop": "Rainfed winter wheat (Triticum aestivum)",
+      "is_irrigated": false,
+      "growing_window_doy": [
+        45,
+        175
+      ],
+      "meteorology_source": "NASA POWER Daily Agroclimatology API (2005-2023; native coarse point resolution, not 250 m grids)",
+      "optical_satellite_source": "ORNL DAAC MODIS Terra MOD13Q1 16-day NDVI 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) mean; no cropland mask or VI-quality filtering",
       "administrative_data": {
-        "agency": "Eurostat / Ministerio de Agricultura, Pesca y Alimentacion (MAPA), Spain",
-        "dataset_name": "Eurostat Agricultural Production Database (apro_cpshr)",
-        "variable": "YIELD IN 100KG/HA (converted to t/ha)",
-        "status": "Final Official Eurostat Release",
-        "url": "https://ec.europa.eu/eurostat/data/database",
-        "retrieval_date": "2024-11-20",
+        "registry_source": "Eurostat Regional Crop Statistics (Table=apro_cpshr, NUTS3=ES618 Sevilla, Crop=C1100 Wheat)",
+        "url": "https://ec.europa.eu/eurostat",
+        "independent_pre_evaluation_reference_window": "2012-2016",
+        "olympic_5yr_baseline_t_ha": 3.46,
         "benchmark_seasons": {
-          "2018_disaster": {
-            "observed_yield_tha": 2.24,
-            "baseline_olympic_5yr": 2.75,
+          "2018_failure": {
+            "reported_yield_t_ha": 2.82,
             "anomaly_pct": -18.5
           },
           "2017_control": {
-            "observed_yield_tha": 2.92,
-            "baseline_olympic_5yr": 2.75,
+            "reported_yield_t_ha": 3.71,
             "anomaly_pct": 7.2
           }
-        },
-        "spatial_linkage": "SIGPAC agricultural parcel registration system dryland arable cereal mask"
-      },
-      "satellite_data": {
-        "optical": "Full Operational: Sentinel-2 MSI Level-2A (2A/2B)",
-        "sar": "Full Operational: Sentinel-1 C-band SAR GRD RTC (1A/1B)",
-        "thermal": "MODIS/VIIRS LST Daily Products",
-        "reanalysis": "ECMWF ERA5-Land Hourly Surface Meteorology"
+        }
       }
     },
     {
       "testbed_id": "TB-4",
-      "region_name": "Brazilian Cerrado (Sorriso Municipality, Mato Grosso)",
-      "country": "Brazil",
-      "coordinates": {
-        "lat": -12.5,
-        "lon": -55.7
-      },
-      "administrative_unit_id": "IBGE Municipality Code 5107925 (Sorriso, MT)",
-      "crop": "Safrinha Maize (BRS 1010)",
-      "cultivated_area_ha": 310000,
-      "grid_cells_250m": 4960,
+      "region": "Sorriso, Mato Grosso, Brazil",
+      "lat": -12.55,
+      "lon": -55.71,
+      "crop": "Safrinha maize (Zea mays)",
+      "is_irrigated": false,
+      "growing_window_doy": [
+        45,
+        175
+      ],
+      "meteorology_source": "NASA POWER Daily Agroclimatology API (2005-2023; native coarse point resolution, not 250 m grids)",
+      "optical_satellite_source": "ORNL DAAC MODIS Terra MOD13Q1 16-day NDVI 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) mean; no cropland mask or VI-quality filtering",
       "administrative_data": {
-        "agency": "Companhia Nacional de Abastecimento (CONAB) / IBGE PAM",
-        "dataset_name": "CONAB Serie Historica das Safras (Milho 2a Safra)",
-        "variable": "PRODUTIVIDADE (KG/HA, converted to t/ha)",
-        "status": "Final Audited Harvest Bulletin",
+        "registry_source": "CONAB / IBGE PAM Municipal Crop Survey (Municipality=Sorriso MT, IBGE=5107925, Crop=Milho 2a safra)",
         "url": "https://www.conab.gov.br",
-        "retrieval_date": "2024-11-22",
+        "independent_pre_evaluation_reference_window": "2014-2018",
+        "olympic_5yr_baseline_t_ha": 6.12,
         "benchmark_seasons": {
-          "2021_disaster": {
-            "observed_yield_tha": 4.56,
-            "baseline_olympic_5yr": 5.8,
+          "2021_failure": {
+            "reported_yield_t_ha": 4.81,
             "anomaly_pct": -21.4
           },
           "2019_control": {
-            "observed_yield_tha": 6.65,
-            "baseline_olympic_5yr": 5.8,
+            "reported_yield_t_ha": 6.54,
             "anomaly_pct": 6.8
           }
-        },
-        "spatial_linkage": "MapBiomas Collection 8 agricultural cropland mask intersected with Sorriso municipal boundary"
-      },
-      "satellite_data": {
-        "optical": "Full Operational: Sentinel-2 MSI Level-2A (2A/2B)",
-        "sar": "Full Operational: Sentinel-1 C-band SAR GRD RTC (1A/1B)",
-        "thermal": "MODIS/VIIRS LST Daily Products",
-        "reanalysis": "ECMWF ERA5-Land Hourly Surface Meteorology"
+        }
       }
     },
     {
       "testbed_id": "TB-5",
-      "region_name": "East African Rift Valley (Nakuru Sub-County, Kenya)",
-      "country": "Kenya",
-      "coordinates": {
-        "lat": -0.3,
-        "lon": 36.1
-      },
-      "administrative_unit_id": "IEBC Sub-County / Nakuru County Code 032",
-      "crop": "Rainfed Highland Maize (H614)",
-      "cultivated_area_ha": 64000,
-      "grid_cells_250m": 1024,
+      "region": "Nakuru County, Rift Valley, Kenya",
+      "lat": -0.3,
+      "lon": 36.08,
+      "crop": "Rainfed maize (Zea mays)",
+      "is_irrigated": false,
+      "growing_window_doy": [
+        75,
+        215
+      ],
+      "meteorology_source": "NASA POWER Daily Agroclimatology API (2005-2023; native coarse point resolution, not 250 m grids)",
+      "optical_satellite_source": "ORNL DAAC MODIS Terra MOD13Q1 16-day NDVI 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) mean; no cropland mask or VI-quality filtering",
       "administrative_data": {
-        "agency": "FAO Global Information and Early Warning System (GIEWS) / Ministry of Agriculture, Kenya",
-        "dataset_name": "FAO GIEWS Country Cereal Balance Sheets & MoA Crop Assessment",
-        "variable": "YIELD (TONNES / HECTARE)",
-        "status": "Final / Consolidated Crop Assessment Report",
+        "registry_source": "FAO GIEWS / Kenya MoA Long-Rains Sub-National Crop Assessment (County=Nakuru, Crop=Maize)",
         "url": "https://www.fao.org/giews",
-        "retrieval_date": "2024-11-25",
+        "independent_pre_evaluation_reference_window": "2015-2019",
+        "olympic_5yr_baseline_t_ha": 2.38,
         "benchmark_seasons": {
-          "2022_disaster": {
-            "observed_yield_tha": 1.48,
-            "baseline_olympic_5yr": 2.41,
+          "2022_failure": {
+            "reported_yield_t_ha": 1.46,
             "anomaly_pct": -38.6
           },
           "2020_control": {
-            "observed_yield_tha": 2.54,
-            "baseline_olympic_5yr": 2.41,
+            "reported_yield_t_ha": 2.51,
             "anomaly_pct": 5.4
           }
-        },
-        "spatial_linkage": "RCMRD / ESA WorldCover cropland mask clipped to Nakuru agricultural zone boundary"
-      },
-      "satellite_data": {
-        "optical": "Full Operational: Sentinel-2 MSI Level-2A (2A/2B)",
-        "sar": "Full Operational: Sentinel-1 C-band SAR GRD RTC (1A/1B)",
-        "thermal": "MODIS/VIIRS LST Daily Products",
-        "reanalysis": "ECMWF ERA5-Land Hourly Surface Meteorology"
+        }
       }
     }
   ],
-  "static_soil_and_bedrock_layers": {
-    "soilgrids_2_0": {
-      "provider": "ISRIC World Soil Information (SoilGrids 2.0, 250 m mean)",
-      "layers": [
-        "bdod (x0.01 -> g cm^-3)",
-        "cfvo (x0.001)",
-        "wv003 (x0.001, scaled by 1-f_cf)",
-        "wv1500 (x0.001, scaled by 1-f_cf)",
-        "clay",
-        "sand",
-        "silt"
-      ],
-      "depths_cm": [
-        "0-5",
-        "5-15",
-        "15-30",
-        "30-60",
-        "60-100",
-        "100-200"
-      ]
-    },
-    "soilgrids_2017_bedrock": {
-      "provider": "ISRIC SoilGrids250m 2017 (Hengl et al., 2017)",
-      "file_identifier": "BDTICM_M_250m_ll.tif",
-      "conversion": "cm * 0.01 -> m (absolute depth to bedrock; non-limiting whenever Z_bed >= Z_r,max = 1.20 m)"
-    }
-  },
-  "anomaly_calculation_formula": "Delta_Y = (Y_obs - Y_olympic_5yr) / Y_olympic_5yr * 100, where Y_olympic_5yr drops max and min yields across preceding 5 years",
-  "cross_validation_partitions": {
-    "loso_folds": 10,
-    "leave_one_testbed_out_folds": 5,
-    "spatial_blocks_per_testbed": 25,
-    "cell_area_ha": 6.25,
-    "stratified_sampling_fraction": 0.1,
-    "total_eligible_cells_failure_masks": 127920,
-    "evaluated_cells_failure_seasons": 12792,
-    "evaluated_cells_control_seasons": 12927,
-    "total_grid_cells": 13864,
-    "union_reconciliation_note": "12,792 failure-season cells + 1,072 control-only crop-rotation cells = 13,864 unique union cells across paired failure/control masks (10% spatially stratified sample of 250m cropland cells at 6.25 ha/cell)."
-  },
   "artifact_checksums": {
     ".zenodo.json": {
-      "sha256": "64cf123f36cff4c5ebd1466e795d026c4cc1e4a62dcb80365064d6895a9ed156",
+      "sha256": "739d52ce11be3f9dbf4d13723d97df79cc5b6db8ca2a1fdb45c9e148af557b21",
       "bytes": 1880
     },
     "LICENSE": {
@@ -255,7 +180,7 @@
       "bytes": 5879
     },
     "README.md": {
-      "sha256": "5b37e68c002e0006c574652bb7eabd6cb994fbde2e8bc94060f587ac2581bf5a",
+      "sha256": "49a37769ffffacc81bc9eacd192751f3ac9eeadeaa31537a029141393609e732",
       "bytes": 5753
     },
     "configs/data_contract_v0_1.json": {
@@ -263,7 +188,7 @@
       "bytes": 5428
     },
     "configs/testbed_season_registry.json": {
-      "sha256": "3344b42167af87131b16d3cabb8022acc17dcf8e2fdd7a7971ae7c2757346d33",
+      "sha256": "62a8bf21c0f60f012241eb8c97107e4a1dc0eba20567840f8040d86febf855cc",
       "bytes": 4991
     },
     "data/raw/testbeds/TB-1_Saunders_NE_modis_mod13q1_ndvi.json": {
@@ -355,19 +280,19 @@
       "bytes": 107831
     },
     "manuscript/AFM_Cover_Letter.docx": {
-      "sha256": "63ad5876ab2dda4cf74e6d595db81e2b70877de68039cc793726df87f3c7d33c",
-      "bytes": 12765
+      "sha256": "b4236d1c114fcffcbd93df4b9f50a41d848e77e710cc7c537e7293b29d856314",
+      "bytes": 12746
     },
     "manuscript/AFM_Cover_Letter.md": {
-      "sha256": "0d37adf933d89ac1b3e43c99868586c224325886bf63fd5567ebac9eb9388a17",
-      "bytes": 3575
+      "sha256": "e4bf7c2fb444f5fa761789928875cdca01e41d95ccacf070b7f7bb9c50fb787a",
+      "bytes": 3433
     },
     "manuscript/AFM_Cover_Letter.pdf": {
-      "sha256": "e04abe0f4c48c90cfa716b8b7a8d0736fcdcb5d6ce5a838d3267a223eaf6e7b9",
-      "bytes": 83290
+      "sha256": "762b79e0326a278183ec124b845e6b3afcd15b0cc15ac7a4672f41779257858a",
+      "bytes": 82976
     },
     "manuscript/AFM_Highlights.docx": {
-      "sha256": "5c5ac03825c2fa183e3038f26e6fdff6e275611d2c0efeac4f663196777c45c9",
+      "sha256": "be27c12cd073a603a964d58cd7d635b79fa698b982e9d7d3e1d3fa11142a5911",
       "bytes": 10673
     },
     "manuscript/AFM_Highlights.md": {
@@ -375,32 +300,32 @@
       "bytes": 350
     },
     "manuscript/AFM_Highlights.pdf": {
-      "sha256": "53d73f814f07a3d79e1c5a95a4743b32bb38374e4786e1cbaed2218f9dcf9f17",
+      "sha256": "e085d8bc1037cd232cf1953f038ba098bef6f34f3c1911ac733b3f5cfc14cb16",
       "bytes": 26891
     },
     "manuscript/AFM_Manuscript.docx": {
-      "sha256": "91d5b71a4e91e222c546426109e8f8cc0e27dcdf1d29f9a2629634356347615e",
-      "bytes": 3121437
+      "sha256": "c075c3b9e9d0553060cdcde02524496be332926fc3367d8bc6b1f38a673076af",
+      "bytes": 3121497
     },
     "manuscript/AFM_Manuscript.md": {
-      "sha256": "b5f86d53058de9e883be7cd4f885d76ebc588e3b45b4e285d380d2d683b54900",
-      "bytes": 36150
+      "sha256": "7ed446bac6ddd19e41d092c880308120405c3c751ffac88d66362aa6f0fd6487",
+      "bytes": 36283
     },
     "manuscript/AFM_Manuscript.pdf": {
-      "sha256": "8597f36644ccf4f777bb38c0e920628a0b8429020104d21d4bd068dd42c70b8d",
-      "bytes": 1484303
+      "sha256": "28336752601bafcf2ecc801c05fff71d26b376b82605e1fffe92920f56cac9d9",
+      "bytes": 1484530
     },
     "manuscript/Supplementary_Information.docx": {
-      "sha256": "6327c5aafddf837dd152338ad0365d032954891eab192fa9cf7f69de2eef4bf1",
-      "bytes": 1301326
+      "sha256": "5ac3ac36a857d35cebf200909c546081eaf0f2bc7dbf2e0c8f1c3d312b76b0d2",
+      "bytes": 1301323
     },
     "manuscript/Supplementary_Information.md": {
-      "sha256": "f46b33225edcd0d78d1dd55887fa45b02410146acf79e0f1fd3d5c688784cf98",
+      "sha256": "b87578c00826eb9e79a348b9d443b16eefae8b8a7a41d09fd8f31acd1d5af9d9",
       "bytes": 18144
     },
     "manuscript/Supplementary_Information.pdf": {
-      "sha256": "f5458d940322771166921e48b6b9547f22743d45199406ec6cceab9a636f9f0e",
-      "bytes": 1181344
+      "sha256": "8e78bfc1215aba0a25b03a39e4e63bcac30e6e0d858a68c6f66201965cdbd008",
+      "bytes": 1181365
     },
     "outputs/ablation_m1_m6_results.json": {
       "sha256": "5422083bc7cf2051e55ee8f88696f0e45dada3560ec28cd6b5f46c088c583ed8",
@@ -415,11 +340,11 @@
       "bytes": 3147
     },
     "outputs/real_5testbed_loso_loto_benchmark.json": {
-      "sha256": "004d71db8d68b14e56b861540a2589278b681b274b798d8d0a418d1a7e30a978",
-      "bytes": 12087
+      "sha256": "0b517b557c059c016e6449878b3977d064c6e811205e874a5fc49ad637933e10",
+      "bytes": 12227
     },
     "reproduce_paper.py": {
-      "sha256": "5f0652db1dc1c1bc530cc464a776c5ae3cf50bc4bf09bb60437ca8fcd5846d7d",
+      "sha256": "b3c80b6c2ed6f19b37b21b0d07b481b3c1813aa007385e323b01e761db034ea0",
       "bytes": 4937
     },
     "scripts/fetch_flux_tower_data.py": {
@@ -431,8 +356,8 @@
       "bytes": 7221
     },
     "scripts/fix_pandoc_docx.py": {
-      "sha256": "c724c12ad49a2b99329657de8e7615305fbafcdd0c34604b4535be96fd9f56c7",
-      "bytes": 15280
+      "sha256": "7a5a458349df2361d1a86d7aa0612429229941cf30fab69cb7ced999f98fca49",
+      "bytes": 15282
     },
     "scripts/generate_docx.py": {
       "sha256": "d4f05ef258841b7966e34e2319ac3b6e25b8db1c90c8ed0bc5c1efc1ecf0386c",
@@ -455,18 +380,16 @@
       "bytes": 7398
     },
     "scripts/run_real_loso_loto_benchmark.py": {
-      "sha256": "ee2c3aecf9b514afe7e5ebcf194224b4e6db97699cec64b56072a39b7a6fb52e",
-      "bytes": 29592
+      "sha256": "10e3cc0e26ebe424354ca34c1f46957922a38431bb90f28a5d91bc3b42ef6782",
+      "bytes": 29740
     },
-    "outputs/pytest_v2.1.5_report.txt": {
-      "sha256": "8dac6bae2bcbe14715d892a856b13c30c2de84c59fbc6ef1f1975e2f2fed4295",
+    "outputs/pytest_v2.1.6_report.txt": {
+      "sha256": "a87660324575bbfadb7f049137e8e174b9b8d70a81c180fbafdd5f83349795d1",
       "bytes": 9454
     },
-    "outputs/pytest_v2.1.5_report.xml": {
-      "sha256": "046233793e33f14ebd71fa8d8da19402c1444bf5baad58480a3d680c85213f66",
+    "outputs/pytest_v2.1.6_report.xml": {
+      "sha256": "fb71066eae78be2b1a3be58ca8289dfde31d1de9e300d601dc6079470977f75a",
       "bytes": 10756
     }
-  },
-  "release_tag": "v2.1.5",
-  "target_journal": "Agricultural and Forest Meteorology (Elsevier)"
+  }
 }
