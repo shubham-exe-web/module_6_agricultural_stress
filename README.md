@@ -3,7 +3,7 @@
 [![Target Journal: Agricultural and Forest Meteorology](https://img.shields.io/badge/Target%20Journal-Agricultural%20%26%20Forest%20Meteorology-blue.svg)](manuscript/AFM_Manuscript.md)
 [![Tests](https://img.shields.io/badge/Unit%20Tests-Passing-success.svg)](tests/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.10842911-blue.svg)](https://doi.org/10.5281/zenodo.10842911)
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.25018733-blue.svg)](https://doi.org/10.5281/zenodo.25018733)
 
 **Author:** Shubham Sharma  
 **Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India  

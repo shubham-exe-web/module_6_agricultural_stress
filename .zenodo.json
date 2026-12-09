@@ -25,8 +25,8 @@
   "publication_date": "2026-12-09",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.10842911",
-      "relation": "isVersionOf",
+      "identifier": "10.5281/zenodo.25018733",
+      "relation": "isIdenticalTo",
       "scheme": "doi"
     },
     {
