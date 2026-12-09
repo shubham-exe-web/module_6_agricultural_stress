@@ -29,7 +29,7 @@ class TestRealLOSOLOTOBenchmark(unittest.TestCase):
         panel = rlb.build_real_testbed_panel()
         self.assertGreater(len(panel["rows"]), 1200)
         res = rlb.evaluate_real_loso_loto(panel)
-        self.assertEqual(res["benchmark_version"], "2.1.8")
+        self.assertEqual(res["benchmark_version"], "2.1.9")
         self.assertEqual(len(res["events"]), 10)
         self.assertIn("P30_Anom", res["model_metrics"])
         self.assertIn("Multimodal_LOSO", res["model_metrics"])

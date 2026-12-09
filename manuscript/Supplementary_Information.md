@@ -4,7 +4,7 @@
 **Author:** Shubham Sharma  
 **Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India  
 **Correspondence:** Shubham Sharma (`ss677997@gmail.com`)  
-**Release:** `v2.1.8` (https://github.com/shubham-exe-web/module_6_agricultural_stress)
+**Release:** `v2.1.9` (https://github.com/shubham-exe-web/module_6_agricultural_stress)
 
 ---
 
@@ -23,7 +23,7 @@
 
 Four public CC-BY-4.0 daily agricultural eddy-covariance cropland datasets (`US-Ne1`, `BE-Lon`, `FR-Gri`, `FR-EM2`) are retrieved reproducibly via `scripts/fetch_flux_tower_data.py` from Zenodo DOI `10.5281/zenodo.24085324`. Because `BE-Lon`, `FR-Gri`, and `FR-EM2` are located in Western Europe and `US-Ne1` is in the US Corn Belt, the four towers span **two geographic regions**.
 
-Active-canopy growing-season days (May–September for `US-Ne1`; April–August for European sites) are retained strictly when `LE_F_MDS_QC >= 0.75`, `H_F_MDS_QC >= 0.75`, `NEE_VUT_REF_QC >= 0.75`, $LE > 5\,\text{W m}^{-2}$, $LE + H > 25\,\text{W m}^{-2}$, `GPP_NT_VUT_REF` $> 2.0\,\text{g C m}^{-2}\text{ d}^{-1}$, and $0 \le EF \le 1.2$, yielding $n = 3{,}770$ site-days. Daily radiative surface temperature is inverted from measured longwave fluxes ($\varepsilon = 0.98$, $\sigma = 5.6704 \times 10^{-8}\,\text{W m}^{-2}\text{K}^{-4}$):
+Active-canopy growing-season days (May–September for `US-Ne1`; April–August for European sites) are retained strictly when `LE_F_MDS_QC` ≥ 0.75, `H_F_MDS_QC` ≥ 0.75, `NEE_VUT_REF_QC` ≥ 0.75, LE > 5 W m⁻², LE + H > 25 W m⁻², `GPP_NT_VUT_REF` > 2.0 g C m⁻² d⁻¹, and 0 ≤ EF ≤ 1.2, yielding n = 3,770 site-days. Daily radiative surface temperature is inverted from measured longwave fluxes ($\varepsilon = 0.98$, $\sigma = 5.6704 \times 10^{-8}\,\text{W m}^{-2}\text{K}^{-4}$):
 
 $$T_s(t) = \left(\frac{\text{LW}_{\text{out}}(t) - (1 - \varepsilon)\text{LW}_{\text{in}}(t)}{\varepsilon \sigma}\right)^{1/4} - 273.15, \qquad \Delta T_{s-a}(t) = T_s(t) - T_a(t)$$
 

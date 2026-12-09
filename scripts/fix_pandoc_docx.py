@@ -59,7 +59,7 @@ def _make_sectPr(landscape: bool) -> OxmlElement:
         f'<w:sectPr {nsdecls("w")}>'
         f'  <w:type w:val="nextPage"/>'
         f'  <w:pgSz w:w="{w}" w:h="{h}"{orient}/>'
-        f'  <w:pgMar w:top="960" w:right="1080" w:bottom="960" w:left="1080" '
+        f'  <w:pgMar w:top="864" w:right="1080" w:bottom="864" w:left="1080" '
         f'           w:header="720" w:footer="720" w:gutter="0"/>'
         f'</w:sectPr>'
     )
@@ -353,8 +353,8 @@ def process_docx(in_path: str, out_path: str, landscape_min_cols: int = 7) -> di
     for sec in doc.sections:
         sec.left_margin = Inches(0.75)
         sec.right_margin = Inches(0.75)
-        sec.top_margin = Inches(0.68)
-        sec.bottom_margin = Inches(0.68)
+        sec.top_margin = Inches(0.60)
+        sec.bottom_margin = Inches(0.60)
 
     vml_replaced = replace_vml_horizontal_rules(doc)
     refs_styled = format_references_hanging_indent(doc)
