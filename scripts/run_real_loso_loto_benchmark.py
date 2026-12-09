@@ -303,24 +303,30 @@ def evaluate_real_loso_loto(panel: dict) -> dict:
         loso_weights.append(w.tolist())
         p_tr = _predict_logistic(X_multi[tr], w, b, mu, sd)
         p_loso[te] = _predict_logistic(X_multi[te], w, b, mu, sd)
-        # Season-level threshold: max sustained (3-day) 7-day rolling mean across training control seasons
+        # Cross-fitted maximum training-control threshold: inner leave-one-control-out predictions
         ctrl_season_peaks = []
         for s_tr in range(10):
             if s_tr != s and int(y[s_ids == s_tr][0]) == 0:
-                m_sub = (s_ids[tr] == s_tr)
-                ctrl_season_peaks.append(_max_sustained_score(_rolling_mean(p_tr[m_sub], 7), min_consecutive=3))
+                inner_tr = tr & (s_ids != s_tr)
+                inner_te = (s_ids == s_tr)
+                wi, bi, mui, sdi = _fit_logistic_l2(X_multi[inner_tr], y[inner_tr], reg_lambda=5.0)
+                p_inner = _predict_logistic(X_multi[inner_te], wi, bi, mui, sdi)
+                ctrl_season_peaks.append(_max_sustained_score(_rolling_mean(p_inner, 7), min_consecutive=3))
         loso_event_taus[s] = float(max(ctrl_season_peaks))
 
     for tb in range(5):
         tr, te = (tb_ids != tb), (tb_ids == tb)
         w, b, mu, sd = _fit_logistic_l2(X_multi[tr], y[tr], reg_lambda=5.0)
-        p_tr = _predict_logistic(X_multi[tr], w, b, mu, sd)
         p_loto[te] = _predict_logistic(X_multi[te], w, b, mu, sd)
+        # Cross-fitted maximum training-control threshold: inner leave-one-control-out predictions
         ctrl_season_peaks = []
         for s_tr in range(10):
             if int(tb_ids[s_ids == s_tr][0]) != tb and int(y[s_ids == s_tr][0]) == 0:
-                m_sub = (s_ids[tr] == s_tr)
-                ctrl_season_peaks.append(_max_sustained_score(_rolling_mean(p_tr[m_sub], 7), min_consecutive=3))
+                inner_tr = tr & (s_ids != s_tr)
+                inner_te = (s_ids == s_tr)
+                wi, bi, mui, sdi = _fit_logistic_l2(X_multi[inner_tr], y[inner_tr], reg_lambda=5.0)
+                p_inner = _predict_logistic(X_multi[inner_te], wi, bi, mui, sdi)
+                ctrl_season_peaks.append(_max_sustained_score(_rolling_mean(p_inner, 7), min_consecutive=3))
         loto_event_taus[tb] = float(max(ctrl_season_peaks))
 
     w_arr = np.array(loso_weights)
@@ -458,13 +464,13 @@ def evaluate_real_loso_loto(panel: dict) -> dict:
         return out
 
     return {
-        "benchmark_version": "2.1.2",
+        "benchmark_version": "2.1.3",
         "data_provenance": {
             "registry_file": "configs/testbed_season_registry.json",
             "meteorology": "NASA POWER daily point agroclimatology (2005-2023; native source spatial resolution, not 250 m grids)",
             "optical_satellite": "ORNL DAAC MODIS Terra MOD13Q1 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) 16-day NDVI mean carried forward causally; no cropland mask or VI-quality filtering",
             "loto_geographic_qualification": "Leave-one-testbed-out geographic evaluation with local, unlabeled historical climatology (held-out evaluated year strictly excluded).",
-            "threshold_protocol": "Event-level threshold equals the maximum sustained (3-consecutive-day) 7-day rolling-mean score across training-fold control seasons (zero in-sample control false alarms); with 4-5 control seasons, a 5% event-level FAR cannot be precisely estimated.",
+            "threshold_protocol": "Cross-fitted maximum training-control threshold: inner leave-one-control-out sustained (3-consecutive-day) 7-day rolling-mean score across training-fold control seasons; with 4-5 control seasons, a 5% event-level FAR cannot be precisely estimated.",
             "water_balance_constants": WATER_BALANCE_CONSTANTS,
             "total_growing_season_daily_observations": int(len(rows)),
         },
@@ -490,7 +496,7 @@ def main() -> None:
     out_path = os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=2)
-    print(f"[✓] Saved v2.1.2 real-data 5-testbed LOSO/LOTO benchmark to {out_path}")
+    print(f"[✓] Saved v2.1.3 real-data 5-testbed LOSO/LOTO benchmark to {out_path}")
     print("  Event-level LOSO:", res["event_level_summary"]["loso"], "| detected leads:", res["event_level_summary"]["loso_detected_leads"])
     print("  Event-level LOTO:", res["event_level_summary"]["loto"], "| detected leads:", res["event_level_summary"]["loto_detected_leads"])
     print("  Fitted LOSO weights:", res["loso_fitted_weights"])

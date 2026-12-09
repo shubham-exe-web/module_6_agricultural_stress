@@ -8,13 +8,13 @@
 **Author:** Shubham Sharma  
 **Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India  
 **Correspondence:** `ss677997@gmail.com`  
-**Repository:** https://github.com/shubham-exe-web/module_6_agricultural_stress (release `v2.1.2`)
+**Repository:** https://github.com/shubham-exe-web/module_6_agricultural_stress (release `v2.1.3`)
 
 Reproducible biophysical modeling, eddy-covariance flux-tower evaluation, and real-data NASA POWER + MODIS `MOD13Q1` LOSO/LOTO codebase investigating when coupled land–atmosphere indicators improve agricultural stress detection and when irrigation or wet-spring regimes cause them to decouple.
 
 ---
 
-## Verified Empirical Results (Single Source of Truth — `v2.1.2`)
+## Verified Empirical Results (Single Source of Truth — `v2.1.3`)
 
 ### 1. Four-Tower Eddy-Covariance Cropland Validation (`outputs/event_level_and_independent_validation.json`)
 
@@ -57,7 +57,7 @@ python3 scripts/fetch_real_testbed_observations.py
 python3 reproduce_paper.py --mode quick
 
 # 4. Run pytest with JUnit XML & text execution report
-pytest -v --junitxml=outputs/pytest_v2.1.2_report.xml | tee outputs/pytest_v2.1.2_report.txt
+python3 -m pytest -v --junitxml=outputs/pytest_v2.1.3_report.xml | tee outputs/pytest_v2.1.3_report.txt
 ```
 
 ---
@@ -66,11 +66,11 @@ pytest -v --junitxml=outputs/pytest_v2.1.2_report.xml | tee outputs/pytest_v2.1.
 
 ```text
 module_6_agricultural_stress/
-├── configs/            # Pre-specified testbed_season_registry.json & GeoJSON polygons
+├── configs/            # Canonical testbed_season_registry.json & data_contract_v0_1.json
 ├── data/               # data_provenance_manifest.json (SHA-256) & raw NASA POWER/MODIS inputs
 ├── figures/            # 11 publication-grade 300-DPI empirical figures (Fig1-Fig5 & FigS1-FigS6)
 ├── manuscript/         # AFM_Manuscript, AFM_Highlights, AFM_Cover_Letter, Supplementary_Information (.md/.docx/.pdf)
-├── outputs/            # Machine-readable JSON benchmarks & pytest v2.1.2 execution reports
+├── outputs/            # Machine-readable JSON benchmarks & pytest v2.1.3 execution reports
 ├── scripts/            # Data retrieval, real LOSO/LOTO, 4-tower validation, synthetic ablation, figure & DOCX builders
 ├── src/earth_one_agri/ # Mass-conservative FAO-56 water balance, observability Kalman fusion, validation metrics
 └── tests/              # Automated unit tests verifying physics, real-data LOSO/LOTO, flux towers, and checksums

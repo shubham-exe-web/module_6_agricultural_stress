@@ -4,7 +4,7 @@
 **Author:** Shubham Sharma  
 **Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India  
 **Correspondence:** Shubham Sharma (`ss677997@gmail.com`)  
-**Release:** `v2.1.2` (https://github.com/shubham-exe-web/module_6_agricultural_stress)
+**Release:** `v2.1.3` (https://github.com/shubham-exe-web/module_6_agricultural_stress)
 
 ---
 
@@ -80,24 +80,24 @@ Both the tower-scale evaluation and the regional testbed benchmark step `step_ro
 
 ## Supplementary Note S4: Fold-Excluded Real-Data LOSO/LOTO Event-Level Results
 
-All event-level metrics in Table S4 are computed directly by `scripts/run_real_loso_loto_benchmark.py` (`outputs/real_5testbed_loso_loto_benchmark.json`) using fold-excluded climatologies (LOTO represents leave-one-testbed-out geographic evaluation with local, unlabeled historical climatology) and a unified **3-consecutive-day sustained exceedance** rule on 7-day trailing rolling-mean probabilities for both event classification and alert timing. The threshold in each fold is calibrated conservatively as the maximum sustained (3-day) 7-day rolling-mean score across training-fold control seasons (zero in-sample control false alarms; with 4–5 control seasons per fold, a 5% event-level FAR cannot be precisely estimated). Missed failure events are recorded as `—` (never 0 days).
+All event-level metrics in Table S4 are computed directly by `scripts/run_real_loso_loto_benchmark.py` (`outputs/real_5testbed_loso_loto_benchmark.json`) using fold-excluded climatologies (LOTO represents leave-one-testbed-out geographic evaluation with local, unlabeled historical climatology) and a unified **3-consecutive-day sustained exceedance** rule on 7-day trailing rolling-mean probabilities for both event classification and alert timing. The threshold in each fold is a **cross-fitted maximum training-control threshold** (computed via inner leave-one-control-out predictions across training-fold control seasons; with 4–5 control seasons per fold, a 5% event-level FAR cannot be precisely estimated). Missed failure events are recorded as `—` (never 0 days). Note that in `TB-3` (Seville) and `TB-4` (Mato Grosso), the first sustained VCI stress day occurs on DOY 45, coinciding with the start of the prescribed evaluation window rather than indicating observed biological onset on DOY 45.
 
 ### Table S4 — Real-Data 10-Season Event-Level LOSO & LOTO Evaluation (`outputs/real_5testbed_loso_loto_benchmark.json`)
 
-| Event ID | Testbed & Year | Role (Yield Anomaly) | Days | Real MODIS VCI Onset DOY | LOSO Sustained $\tau$ | Peak 3-d Prob (LOSO / LOTO) | Detected Lead (LOSO / LOTO, d) | Status (LOSO / LOTO) |
+| Event ID | Testbed & Year | Role (Yield Anomaly) | Days | First Sustained VCI Stress Day in Window (DOY) | Cross-Fitted Max-Control $\tau$ (LOSO) | Peak 3-d Prob (LOSO / LOTO) | Detected Lead (LOSO / LOTO, d) | Status (LOSO / LOTO) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **E1_2012_NE** | TB-1 Nebraska (2012) | Failure (−26.8%) | 131 | 193 | 0.9064 | 0.981 / 0.978 | −5.0 / −5.0 | Hit / Hit |
-| **C1_2014_NE** | TB-1 Nebraska (2014) | Control (+8.4%) | 131 | — | 0.8034 | 0.650 / 0.687 | — / — | TN / TN |
-| **E2_2015_PB** | TB-2 Punjab (2015) | Failure (−14.2%) | 131 | 177 | 0.8420 | 0.740 / 0.861 | — / −51.0 | Miss / Hit |
-| **C2_2016_PB** | TB-2 Punjab (2016) | Control (+8.5%) | 131 | — | 0.7789 | 0.931 / 0.941 | — / — | FP / FP |
-| **E3_2018_ES** | TB-3 Seville (2018) | Failure (−18.5%) | 131 | 45 | 0.8300 | 0.671 / 0.637 | — / — | Miss / Miss |
-| **C3_2017_ES** | TB-3 Seville (2017) | Control (+7.2%) | 131 | — | 0.7745 | 0.493 / 0.528 | — / — | TN / TN |
-| **E4_2021_MT** | TB-4 Mato Grosso (2021) | Failure (−21.4%) | 131 | 45 | 0.7902 | 0.709 / 0.733 | — / — | Miss / Miss |
-| **C4_2019_MT** | TB-4 Mato Grosso (2019) | Control (+6.8%) | 131 | — | 0.8123 | 0.785 / 0.749 | — / — | TN / TN |
-| **E5_2022_KE** | TB-5 Nakuru (2022) | Failure (−38.6%) | 141 | 75 | 0.7482 | 0.781 / 0.756 | −26.0 / −27.0 | Hit / Hit |
-| **C5_2020_KE** | TB-5 Nakuru (2020) | Control (+5.4%) | 141 | — | 0.7993 | 0.543 / 0.521 | — / — | TN / TN |
+| **E1_2012_NE** | TB-1 Nebraska (2012) | Failure (−26.8%) | 131 | 193 | 0.9800 | 0.981 / 0.978 | −37.0 / — | Hit / Miss |
+| **C1_2014_NE** | TB-1 Nebraska (2014) | Control (+8.4%) | 131 | — | 0.9448 | 0.650 / 0.687 | — / — | TN / TN |
+| **E2_2015_PB** | TB-2 Punjab (2015) | Failure (−14.2%) | 131 | 177 | 0.9413 | 0.740 / 0.861 | — / — | Miss / Miss |
+| **C2_2016_PB** | TB-2 Punjab (2016) | Control (+8.5%) | 131 | — | 0.9186 | 0.931 / 0.941 | — / — | FP / FP |
+| **E3_2018_ES** | TB-3 Seville (2018) | Failure (−18.5%) | 131 | 45 (window start) | 0.9176 | 0.671 / 0.637 | — / — | Miss / Miss |
+| **C3_2017_ES** | TB-3 Seville (2017) | Control (+7.2%) | 131 | — | 0.9044 | 0.492 / 0.528 | — / — | TN / TN |
+| **E4_2021_MT** | TB-4 Mato Grosso (2021) | Failure (−21.4%) | 131 | 45 (window start) | 0.9056 | 0.709 / 0.733 | — / — | Miss / Miss |
+| **C4_2019_MT** | TB-4 Mato Grosso (2019) | Control (+6.8%) | 131 | — | 0.9579 | 0.784 / 0.749 | — / — | TN / TN |
+| **E5_2022_KE** | TB-5 Nakuru (2022) | Failure (−38.6%) | 141 | 75 | 0.8850 | 0.781 / 0.756 | — / — | Miss / Miss |
+| **C5_2020_KE** | TB-5 Nakuru (2020) | Control (+5.4%) | 141 | — | 0.9239 | 0.543 / 0.521 | — / — | TN / TN |
 
-*Note: Summary totals — LOSO: 2 hits, 3 misses, 1 false alarm, 4 correct rejections ($\text{POD}=0.40$, $\text{FPR}=0.20$, $\text{FAR}=0.333$; mean detected lead $-15.5\,\text{d}$); LOTO: 3 hits, 2 misses, 1 false alarm, 4 correct rejections ($\text{POD}=0.60$, $\text{FPR}=0.20$, $\text{FAR}=0.250$; mean detected lead $-27.7\,\text{d}$). **Nebraska 2012 VPD-Dominated Precursor Diagnostic (strictly distinct from trained model alert):** In `E1_2012_NE`, an extreme VPD spike ($z_{\text{VPD}} = +3.796$) pushed the unweighted 3-indicator mean above $+1.0\,\sigma$ on DOY 135 (58 days ahead of MODIS VCI dropping below 0.35 on DOY 193), while root-zone moisture ($z_{K_s}=-0.243$) and thermal anomaly ($z_{\Delta T_{s-a}}=+0.054$) were not yet elevated (`nebraska_2012_vpd_precursor_diagnostic` in `outputs/real_5testbed_loso_loto_benchmark.json`).*
+*Note: Summary totals — LOSO: 1 hit (`E1_2012_NE`, detected lead $-37.0\,\text{d}$), 4 misses, 1 false alarm (`C2_2016_PB`), 4 correct rejections ($\text{POD}=0.20$, $\text{FPR}=0.20$, $\text{FAR}=0.500$); LOTO: 0 hits, 5 misses, 1 false alarm, 4 correct rejections ($\text{POD}=0.00$, $\text{FPR}=0.20$). Elevated meteorological drought scores during the irrigated Punjab control season (`C2_2016_PB`) raise the pooled cross-fitted threshold across all folds (0.885–0.980), underscoring the need for regime-conditioned thresholding. **Nebraska 2012 VPD-Dominated Precursor Diagnostic (strictly distinct from trained model alert):** In `E1_2012_NE`, an extreme VPD spike ($z_{\text{VPD}} = +3.796$) pushed the unweighted 3-indicator mean above $+1.0\,\sigma$ on DOY 135 (58 days ahead of MODIS VCI dropping below 0.35 on DOY 193), while root-zone moisture ($z_{K_s}=-0.243$) and thermal anomaly ($z_{\Delta T_{s-a}}=+0.054$) were not yet elevated (`nebraska_2012_vpd_precursor_diagnostic` in `outputs/real_5testbed_loso_loto_benchmark.json`).*
 
 ---
 
