@@ -55,14 +55,15 @@ def main() -> None:
     args = parser.parse_args()
 
     py = sys.executable
-    run_step("1. M1-M6 Observability-Modulated Fusion Ablation Benchmark", [py, "scripts/run_ablation_benchmark.py"])
-    run_step("2. Event-Level LOSO/LOTO & Independent Post-2022 / Flux-Tower Validation", [py, "scripts/run_event_validation.py"])
-    run_step("3. STAC & ERA5-Land Historical Sensor Fallback Plan (Dry-Run)", [py, "scripts/fetch_stac_and_era5.py", "--dry-run"])
+    run_step("1. Real-Data 5-Testbed (10-Season) NASA POWER + MODIS LOSO/LOTO Benchmark", [py, "scripts/run_real_loso_loto_benchmark.py"])
+    run_step("2. Real 4-Tower AmeriFlux/ICOS Empirical Flux Validation", [py, "scripts/run_event_validation.py"])
+    run_step("3. Controlled Synthetic 20-Day Cloud-Occlusion Simulation (M1-M6)", [py, "scripts/run_ablation_benchmark.py"])
 
     if args.mode == "full":
-        run_step("4. Regenerate Word (.docx) Submission Manuscripts", [py, "scripts/generate_docx.py"])
+        run_step("4. Regenerate 300-DPI Figures & Word (.docx) Submission Manuscripts", [py, "scripts/generate_figures.py"])
+        run_step("5. Rebuild OMML Word (.docx) Deliverables", [py, "scripts/generate_docx.py"])
 
-    run_step("5. Run Complete Automated Test Suite", [py, "-m", "unittest", "discover", "tests"])
+    run_step("6. Run Complete Automated Test Suite", [py, "-m", "unittest", "discover", "tests"])
     verify_manifest_checksums()
     print(f"\n[reproduce_paper] SUCCESS — Completed in --mode {args.mode}.")
 

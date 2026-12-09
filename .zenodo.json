@@ -1,7 +1,7 @@
 {
-  "title": "Land–atmosphere coupling signals reveal crop water stress before optical canopy decline — Replication Archive and Empirical Flux-Tower Validation",
+  "title": "Regime-dependent performance of land–atmosphere indicators for detecting crop stress before optical decline — Replication Archive",
   "description": "Complete reproducible software, empirical eddy-covariance cropland validation (4 CC-BY-4.0 AmeriFlux/ICOS towers across North America and Western Europe; n = 3,770 quality-controlled growing-season days), out-of-sample LOSO/LOTO benchmarks, controlled M1-M6 cloud-occlusion ablations, 12 publication-grade 300 DPI figures, 91 automated unit tests, cryptographic SHA-256 provenance manifest, and submission manuscripts prepared for Agricultural and Forest Meteorology.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "creators": [
     {
       "name": "Sharma, Shubham",
@@ -35,12 +35,12 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/tree/v2.1.0",
+      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/tree/v2.1.1",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/releases/tag/v2.1.0",
+      "identifier": "https://github.com/shubham-exe-web/module_6_agricultural_stress/releases/tag/v2.1.1",
       "relation": "isDerivedFrom",
       "scheme": "url"
     }

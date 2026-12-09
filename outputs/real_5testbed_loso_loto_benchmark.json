@@ -1,111 +1,187 @@
 {
+  "benchmark_version": "2.1.1",
   "data_provenance": {
-    "meteorology": "NASA POWER Daily Agroclimatology (2005-2023, 34,695 site-days across 5 testbeds)",
-    "optical_satellite": "NASA ORNL DAAC MODIS Terra MOD13Q1 250 m 16-day NDVI (335 scenes, 81 pixels/scene)",
+    "registry_file": "configs/testbed_season_registry.json",
+    "meteorology": "NASA POWER daily point agroclimatology (2005-2023; native source spatial resolution, not 250 m grids)",
+    "optical_satellite": "ORNL DAAC MODIS Terra MOD13Q1 9x9 pixel (~2.1 x 2.1 km; 231.656 m cell) 16-day NDVI average carried forward causally to daily steps; no pixel-level cropland mask or VI-quality filtering applied",
+    "modis_reference_years_per_testbed": {
+      "TB-1": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2018,
+        2020
+      ],
+      "TB-2": [
+        2013,
+        2015,
+        2016,
+        2018,
+        2020
+      ],
+      "TB-3": [
+        2013,
+        2015,
+        2017,
+        2018,
+        2020
+      ],
+      "TB-4": [
+        2013,
+        2015,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "TB-5": [
+        2013,
+        2015,
+        2018,
+        2020,
+        2022
+      ]
+    },
+    "climatology_leakage_guard": "Held-out evaluated year is strictly excluded from both NASA POWER and MODIS DOY climatologies in every fold.",
+    "water_balance_constants": {
+      "W_init_mm": 120.0,
+      "Z_r_m": 1.0,
+      "theta_fc": 0.32,
+      "theta_wp": 0.14,
+      "theta_sat": 0.45,
+      "p_depletion": 0.55,
+      "K_c_growing_season": 1.05,
+      "K_c_off_season": 0.3,
+      "R_n_approximation": "R_n = 0.58 * ALLSKY_SFC_SW_DWN (shortwave proxy, MJ m-2 d-1)",
+      "punjab_irrigation_rule": "Prescribed 7-day rotational refill (I_max=25 mm; f_sup=0.50 when 30-day rainfall < 80 mm, else 1.00); not metered canal/groundwater delivery."
+    },
     "total_growing_season_daily_observations": 1330,
-    "training_method": "L2-regularized logistic regression (lambda=5.0) fitted strictly on training folds with training-fold standardization and FAR=0.05 threshold calibration"
+    "primary_labeled_outcome_groups": "10 historical seasons paired within 5 testbeds",
+    "threshold_calibration": "7-day trailing rolling-mean FAR=0.05 threshold calibrated strictly on training-fold control seasons (matching event classification statistic)."
   },
   "model_metrics": {
-    "SPI-30": {
-      "auroc": 0.6356,
-      "block_ci_95": [
-        0.5426,
-        0.7228
+    "P30_Anom": {
+      "daily_auroc": 0.6356,
+      "testbed_cluster_ci_95": [
+        0.3664,
+        0.8553
       ],
-      "brier_score": 0.2448,
-      "daily_fpr_at_far05_target": 0.0602
+      "season_level_10group_auroc": 0.68,
+      "brier_score": 0.2475
     },
-    "VCI_MODIS_250m": {
-      "auroc": 0.6952,
-      "block_ci_95": [
-        0.6088,
-        0.78
+    "VCI_MODIS_9x9": {
+      "daily_auroc": 0.6952,
+      "testbed_cluster_ci_95": [
+        0.4875,
+        0.8534
       ],
-      "brier_score": 0.2864,
-      "daily_fpr_at_far05_target": 0.0
+      "season_level_10group_auroc": 0.7,
+      "brier_score": 0.2864
     },
     "TCI_NASA_POWER": {
-      "auroc": 0.5325,
-      "block_ci_95": [
-        0.4515,
-        0.6002
+      "daily_auroc": 0.5325,
+      "testbed_cluster_ci_95": [
+        0.3067,
+        0.7358
       ],
-      "brier_score": 0.3079,
-      "daily_fpr_at_far05_target": 0.0602
+      "season_level_10group_auroc": 0.64,
+      "brier_score": 0.3079
     },
     "VHI_MODIS_POWER": {
-      "auroc": 0.6489,
-      "block_ci_95": [
-        0.5678,
-        0.7292
+      "daily_auroc": 0.6489,
+      "testbed_cluster_ci_95": [
+        0.443,
+        0.8266
       ],
-      "brier_score": 0.2467,
-      "daily_fpr_at_far05_target": 0.0782
+      "season_level_10group_auroc": 0.6,
+      "brier_score": 0.2467
     },
     "Multimodal_LOSO": {
-      "auroc": 0.5675,
-      "block_ci_95": [
-        0.4699,
-        0.6585
+      "daily_auroc": 0.5576,
+      "testbed_cluster_ci_95": [
+        0.3316,
+        0.7959
       ],
-      "brier_score": 0.2721,
-      "daily_fpr_at_far05_target": 0.0827
+      "season_level_10group_auroc": 0.68,
+      "brier_score": 0.2739
     },
     "Multimodal_LOTO": {
-      "auroc": 0.6052,
-      "block_ci_95": [
-        0.5108,
-        0.6932
+      "daily_auroc": 0.5964,
+      "testbed_cluster_ci_95": [
+        0.4164,
+        0.7888
       ],
-      "brier_score": 0.2598,
-      "daily_fpr_at_far05_target": 0.0917
+      "season_level_10group_auroc": 0.72,
+      "brier_score": 0.2612
     }
   },
   "regional_auroc_vs_vci": {
     "TB-1": {
-      "multimodal_loso_auroc": 0.6912,
+      "region": "Saunders County, Nebraska, USA",
+      "multimodal_loso_auroc": 0.7013,
+      "multimodal_loto_auroc": 0.7351,
       "vci_auroc": 0.6699,
-      "delta_auroc": 0.0213
+      "delta_loso_vs_vci": 0.0314
     },
     "TB-2": {
-      "multimodal_loso_auroc": 0.2214,
+      "region": "Ludhiana District, Punjab, India",
+      "multimodal_loso_auroc": 0.2185,
+      "multimodal_loto_auroc": 0.3282,
       "vci_auroc": 0.2876,
-      "delta_auroc": -0.0663
+      "delta_loso_vs_vci": -0.0692
     },
     "TB-3": {
-      "multimodal_loso_auroc": 0.3412,
+      "region": "Seville, Andalusia, Spain",
+      "multimodal_loso_auroc": 0.296,
+      "multimodal_loto_auroc": 0.4523,
       "vci_auroc": 0.9254,
-      "delta_auroc": -0.5842
+      "delta_loso_vs_vci": -0.6293
     },
     "TB-4": {
-      "multimodal_loso_auroc": 0.4197,
+      "region": "Sorriso, Mato Grosso, Brazil",
+      "multimodal_loso_auroc": 0.3449,
+      "multimodal_loto_auroc": 0.4881,
       "vci_auroc": 0.7389,
-      "delta_auroc": -0.3193
+      "delta_loso_vs_vci": -0.3941
     },
     "TB-5": {
-      "multimodal_loso_auroc": 0.9753,
+      "region": "Nakuru County, Rift Valley, Kenya",
+      "multimodal_loso_auroc": 0.987,
+      "multimodal_loto_auroc": 0.9779,
       "vci_auroc": 0.8588,
-      "delta_auroc": 0.1165
+      "delta_loso_vs_vci": 0.1282
     }
   },
   "lead_time_summary": {
-    "multimodal_loso_mean_lead_days": -4.4,
-    "multimodal_loso_sd_lead_days": 9.84,
-    "multimodal_loto_mean_lead_days": -13.8,
-    "multimodal_loto_sd_lead_days": 21.17,
-    "tci_mean_lead_days": -21.6
+    "multimodal_loso_mean_lead_days": -16.0,
+    "multimodal_loso_sd_lead_days": 23.54,
+    "multimodal_loto_mean_lead_days": -12.0,
+    "multimodal_loto_sd_lead_days": 21.01
+  },
+  "nebraska_2012_standalone_precursor_diagnostic": {
+    "note": "Standalone 3-indicator physical precursor threshold crossing (mean of z_Ks, z_dT_sa, z_VPD > +1.0 sigma for >=3 consecutive days); strictly distinct from the trained logistic model's FAR-matched alert.",
+    "standalone_precursor_onset_doy": 135,
+    "real_modis_vci_onset_doy": 193,
+    "standalone_precursor_lead_days": 58,
+    "onset_day_values": {
+      "z_ks": -0.243,
+      "z_dt_sa": 0.054,
+      "z_vpd": 3.796,
+      "three_indicator_mean": 1.202
+    }
   },
   "event_level_contingency": {
     "loso": {
-      "POD": 0.4,
-      "FAR": 0.5,
-      "CSI": 0.2857142857142857,
+      "POD": 0.8,
+      "FAR": 0.3333333333333333,
+      "CSI": 0.5714285714285714,
       "FPR": 0.4
     },
     "loto": {
-      "POD": 0.6,
-      "FAR": 0.4,
-      "CSI": 0.42857142857142855,
+      "POD": 0.8,
+      "FAR": 0.3333333333333333,
+      "CSI": 0.5714285714285714,
       "FPR": 0.4
     }
   },
@@ -113,170 +189,180 @@
     {
       "event_id": "E1_2012_NE",
       "testbed_id": "TB-1",
-      "region": "Saunders Co., Nebraska (USA)",
+      "region": "Saunders County, Nebraska, USA",
       "year": 2012,
       "role": "failure_event",
       "yield_anomaly_pct": -26.8,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": 193,
-      "loso_far05_lead_days": 0.0,
-      "loto_far05_lead_days": 0.0,
-      "tci_far05_lead_days": 55.0,
-      "peak_7d_prob_loso": 0.9538,
-      "peak_7d_prob_loto": 0.9517,
+      "loso_7d_tau_far05": 0.7578,
+      "loto_7d_tau_far05": 0.7553,
+      "peak_7d_prob_loso": 0.9814,
+      "peak_7d_prob_loto": 0.9778,
+      "loso_far05_lead_days": -2.0,
+      "loto_far05_lead_days": -2.0,
       "loso_status": "Hit (TP)",
       "loto_status": "Hit (TP)"
     },
     {
       "event_id": "C1_2014_NE",
       "testbed_id": "TB-1",
-      "region": "Saunders Co., Nebraska (USA)",
+      "region": "Saunders County, Nebraska, USA",
       "year": 2014,
       "role": "control_season",
       "yield_anomaly_pct": 8.4,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": null,
+      "loso_7d_tau_far05": 0.7249,
+      "loto_7d_tau_far05": 0.7553,
+      "peak_7d_prob_loso": 0.6581,
+      "peak_7d_prob_loto": 0.6929,
       "loso_far05_lead_days": null,
       "loto_far05_lead_days": null,
-      "tci_far05_lead_days": null,
-      "peak_7d_prob_loso": 0.6843,
-      "peak_7d_prob_loto": 0.7134,
       "loso_status": "Correct Rej. (TN)",
       "loto_status": "Correct Rej. (TN)"
     },
     {
       "event_id": "E2_2015_PB",
       "testbed_id": "TB-2",
-      "region": "Ludhiana, Punjab (India)",
+      "region": "Ludhiana District, Punjab, India",
       "year": 2015,
       "role": "failure_event",
       "yield_anomaly_pct": -14.2,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": 177,
-      "loso_far05_lead_days": 0.0,
-      "loto_far05_lead_days": -48.0,
-      "tci_far05_lead_days": -107.0,
-      "peak_7d_prob_loso": 0.7549,
-      "peak_7d_prob_loto": 0.8609,
-      "loso_status": "Miss (FN)",
+      "loso_7d_tau_far05": 0.7303,
+      "loto_7d_tau_far05": 0.6939,
+      "peak_7d_prob_loso": 0.7537,
+      "peak_7d_prob_loto": 0.8713,
+      "loso_far05_lead_days": -54.0,
+      "loto_far05_lead_days": -49.0,
+      "loso_status": "Hit (TP)",
       "loto_status": "Hit (TP)"
     },
     {
       "event_id": "C2_2016_PB",
       "testbed_id": "TB-2",
-      "region": "Ludhiana, Punjab (India)",
+      "region": "Ludhiana District, Punjab, India",
       "year": 2016,
       "role": "control_season",
       "yield_anomaly_pct": 8.5,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": null,
+      "loso_7d_tau_far05": 0.7011,
+      "loto_7d_tau_far05": 0.6939,
+      "peak_7d_prob_loso": 0.9369,
+      "peak_7d_prob_loto": 0.9464,
       "loso_far05_lead_days": null,
       "loto_far05_lead_days": null,
-      "tci_far05_lead_days": null,
-      "peak_7d_prob_loso": 0.8996,
-      "peak_7d_prob_loto": 0.9109,
       "loso_status": "False Alarm (FP)",
       "loto_status": "False Alarm (FP)"
     },
     {
       "event_id": "E3_2018_ES",
       "testbed_id": "TB-3",
-      "region": "Seville, Andalusia (Spain)",
+      "region": "Seville, Andalusia, Spain",
       "year": 2018,
       "role": "failure_event",
       "yield_anomaly_pct": -18.5,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": 45,
+      "loso_7d_tau_far05": 0.7385,
+      "loto_7d_tau_far05": 0.7085,
+      "peak_7d_prob_loso": 0.683,
+      "peak_7d_prob_loto": 0.6484,
       "loso_far05_lead_days": 0.0,
       "loto_far05_lead_days": 0.0,
-      "tci_far05_lead_days": 0.0,
-      "peak_7d_prob_loso": 0.7055,
-      "peak_7d_prob_loto": 0.6646,
       "loso_status": "Miss (FN)",
       "loto_status": "Miss (FN)"
     },
     {
       "event_id": "C3_2017_ES",
       "testbed_id": "TB-3",
-      "region": "Seville, Andalusia (Spain)",
+      "region": "Seville, Andalusia, Spain",
       "year": 2017,
       "role": "control_season",
       "yield_anomaly_pct": 7.2,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": null,
+      "loso_7d_tau_far05": 0.6974,
+      "loto_7d_tau_far05": 0.7085,
+      "peak_7d_prob_loso": 0.5077,
+      "peak_7d_prob_loto": 0.5392,
       "loso_far05_lead_days": null,
       "loto_far05_lead_days": null,
-      "tci_far05_lead_days": null,
-      "peak_7d_prob_loso": 0.5004,
-      "peak_7d_prob_loto": 0.5308,
       "loso_status": "Correct Rej. (TN)",
       "loto_status": "Correct Rej. (TN)"
     },
     {
       "event_id": "E4_2021_MT",
       "testbed_id": "TB-4",
-      "region": "Sorriso, Mato Grosso (Brazil)",
+      "region": "Sorriso, Mato Grosso, Brazil",
       "year": 2021,
       "role": "failure_event",
       "yield_anomaly_pct": -21.4,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": 45,
+      "loso_7d_tau_far05": 0.7108,
+      "loto_7d_tau_far05": 0.7524,
+      "peak_7d_prob_loso": 0.7256,
+      "peak_7d_prob_loto": 0.7911,
       "loso_far05_lead_days": 0.0,
       "loto_far05_lead_days": 0.0,
-      "tci_far05_lead_days": 0.0,
-      "peak_7d_prob_loso": 0.7425,
-      "peak_7d_prob_loto": 0.7638,
-      "loso_status": "Miss (FN)",
-      "loto_status": "Miss (FN)"
+      "loso_status": "Hit (TP)",
+      "loto_status": "Hit (TP)"
     },
     {
       "event_id": "C4_2019_MT",
       "testbed_id": "TB-4",
-      "region": "Sorriso, Mato Grosso (Brazil)",
+      "region": "Sorriso, Mato Grosso, Brazil",
       "year": 2019,
       "role": "control_season",
       "yield_anomaly_pct": 6.8,
       "n_growing_days": 131,
       "real_modis_vci_onset_doy": null,
+      "loso_7d_tau_far05": 0.7679,
+      "loto_7d_tau_far05": 0.7524,
+      "peak_7d_prob_loso": 0.7917,
+      "peak_7d_prob_loto": 0.7654,
       "loso_far05_lead_days": null,
       "loto_far05_lead_days": null,
-      "tci_far05_lead_days": null,
-      "peak_7d_prob_loso": 0.8132,
-      "peak_7d_prob_loto": 0.7785,
       "loso_status": "False Alarm (FP)",
       "loto_status": "False Alarm (FP)"
     },
     {
       "event_id": "E5_2022_KE",
       "testbed_id": "TB-5",
-      "region": "Nakuru, Rift Valley (Kenya)",
+      "region": "Nakuru County, Rift Valley, Kenya",
       "year": 2022,
       "role": "failure_event",
       "yield_anomaly_pct": -38.6,
       "n_growing_days": 141,
       "real_modis_vci_onset_doy": 75,
-      "loso_far05_lead_days": -22.0,
-      "loto_far05_lead_days": -21.0,
-      "tci_far05_lead_days": -56.0,
-      "peak_7d_prob_loso": 0.7605,
-      "peak_7d_prob_loto": 0.7242,
+      "loso_7d_tau_far05": 0.695,
+      "loto_7d_tau_far05": 0.6123,
+      "peak_7d_prob_loso": 0.7904,
+      "peak_7d_prob_loto": 0.7649,
+      "loso_far05_lead_days": -24.0,
+      "loto_far05_lead_days": -9.0,
       "loso_status": "Hit (TP)",
       "loto_status": "Hit (TP)"
     },
     {
       "event_id": "C5_2020_KE",
       "testbed_id": "TB-5",
-      "region": "Nakuru, Rift Valley (Kenya)",
+      "region": "Nakuru County, Rift Valley, Kenya",
       "year": 2020,
       "role": "control_season",
       "yield_anomaly_pct": 5.4,
       "n_growing_days": 141,
       "real_modis_vci_onset_doy": null,
+      "loso_7d_tau_far05": 0.6532,
+      "loto_7d_tau_far05": 0.6123,
+      "peak_7d_prob_loso": 0.5456,
+      "peak_7d_prob_loto": 0.5257,
       "loso_far05_lead_days": null,
       "loto_far05_lead_days": null,
-      "tci_far05_lead_days": null,
-      "peak_7d_prob_loso": 0.5807,
-      "peak_7d_prob_loto": 0.5521,
       "loso_status": "Correct Rej. (TN)",
       "loto_status": "Correct Rej. (TN)"
     }

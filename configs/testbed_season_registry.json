@@ -1,0 +1,81 @@
+{
+  "registry_version": "2.1.1",
+  "description": "Pre-specified external administrative yield registry and growing-season definitions for the five regional agricultural testbeds (10 historical seasons: 5 failure, 5 favorable control).",
+  "testbeds": [
+    {
+      "testbed_id": "TB-1",
+      "slug": "Saunders_NE",
+      "region": "Saunders County, Nebraska, USA",
+      "lat": 41.22,
+      "lon": -96.63,
+      "crop": "Rainfed maize (Zea mays)",
+      "is_irrigated": false,
+      "gs_start_doy": 130,
+      "gs_end_doy": 260,
+      "failure_season": {"year": 2012, "yield_anomaly_pct": -26.8},
+      "control_season": {"year": 2014, "yield_anomaly_pct": 8.4},
+      "registry_source": "USDA NASS QuickStats (FIPS 31155)",
+      "registry_url": "https://quickstats.nass.usda.gov"
+    },
+    {
+      "testbed_id": "TB-2",
+      "slug": "Ludhiana_PB",
+      "region": "Ludhiana District, Punjab, India",
+      "lat": 30.90,
+      "lon": 75.85,
+      "crop": "Irrigated kharif rice (Oryza sativa)",
+      "is_irrigated": true,
+      "gs_start_doy": 165,
+      "gs_end_doy": 295,
+      "failure_season": {"year": 2015, "yield_anomaly_pct": -14.2},
+      "control_season": {"year": 2016, "yield_anomaly_pct": 8.5},
+      "registry_source": "Directorate of Economics and Statistics (DES India, LGD 034)",
+      "registry_url": "https://desagri.gov.in"
+    },
+    {
+      "testbed_id": "TB-3",
+      "slug": "Seville_ES",
+      "region": "Seville, Andalusia, Spain",
+      "lat": 37.39,
+      "lon": -5.98,
+      "crop": "Rainfed winter wheat (Triticum aestivum)",
+      "is_irrigated": false,
+      "gs_start_doy": 45,
+      "gs_end_doy": 175,
+      "failure_season": {"year": 2018, "yield_anomaly_pct": -18.5},
+      "control_season": {"year": 2017, "yield_anomaly_pct": 7.2},
+      "registry_source": "Eurostat Regional Crop Statistics (NUTS ES618)",
+      "registry_url": "https://ec.europa.eu/eurostat"
+    },
+    {
+      "testbed_id": "TB-4",
+      "slug": "Sorriso_MT",
+      "region": "Sorriso, Mato Grosso, Brazil",
+      "lat": -12.55,
+      "lon": -55.71,
+      "crop": "Safrinha maize (Zea mays)",
+      "is_irrigated": false,
+      "gs_start_doy": 45,
+      "gs_end_doy": 175,
+      "failure_season": {"year": 2021, "yield_anomaly_pct": -21.4},
+      "control_season": {"year": 2019, "yield_anomaly_pct": 6.8},
+      "registry_source": "CONAB / IBGE Municipal Production (IBGE 5107925)",
+      "registry_url": "https://www.conab.gov.br"
+    },
+    {
+      "testbed_id": "TB-5",
+      "slug": "Nakuru_KE",
+      "region": "Nakuru County, Rift Valley, Kenya",
+      "lat": -0.30,
+      "lon": 36.08,
+      "crop": "Rainfed maize (Zea mays)",
+      "is_irrigated": false,
+      "gs_start_doy": 75,
+      "gs_end_doy": 215,
+      "failure_season": {"year": 2022, "yield_anomaly_pct": -38.6},
+      "control_season": {"year": 2020, "yield_anomaly_pct": 5.4},
+      "registry_source": "FAO GIEWS / Kenya MoA Sub-National Reports",
+      "registry_url": "https://www.fao.org/giews"
+    }
+  ]
+}

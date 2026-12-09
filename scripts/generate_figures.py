@@ -281,11 +281,11 @@ def make_fig4() -> None:
     real_path = os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json")
     real = json.load(open(real_path, encoding="utf-8"))
     mm = real["model_metrics"]
-    models = ["SPI-30\n(POWER)", "TCI\n(POWER)", "VHI\n(MODIS+PWR)", "VCI\n(MODIS 250m)", "Multimodal\n(LOSO)", "Multimodal\n(LOTO)"]
-    keys = ["SPI-30", "TCI_NASA_POWER", "VHI_MODIS_POWER", "VCI_MODIS_250m", "Multimodal_LOSO", "Multimodal_LOTO"]
-    auroc = [mm[k]["auroc"] for k in keys]
-    lo = [mm[k]["block_ci_95"][0] for k in keys]
-    hi = [mm[k]["block_ci_95"][1] for k in keys]
+    models = ["P30-Anom\n(POWER)", "TCI\n(POWER)", "VHI\n(MODIS+PWR)", "VCI\n(MODIS 9x9)", "Multimodal\n(LOSO)", "Multimodal\n(LOTO)"]
+    keys = ["P30_Anom", "TCI_NASA_POWER", "VHI_MODIS_POWER", "VCI_MODIS_9x9", "Multimodal_LOSO", "Multimodal_LOTO"]
+    auroc = [mm[k]["daily_auroc"] for k in keys]
+    lo = [mm[k]["testbed_cluster_ci_95"][0] for k in keys]
+    hi = [mm[k]["testbed_cluster_ci_95"][1] for k in keys]
     cols = [GRAY, RED, BLUE, AMBER, NAVY, TEAL]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.2))
@@ -293,10 +293,10 @@ def make_fig4() -> None:
     ax1.bar(x, auroc, yerr=[[max(0, a - l) for a, l in zip(auroc, lo)], [max(0, h - a) for a, h in zip(auroc, hi)]],
             capsize=4, color=cols, alpha=0.9)
     ax1.axhline(0.5, color="#888888", ls="--", lw=0.9)
-    ax1.set_ylim(0.35, 0.88)
+    ax1.set_ylim(0.20, 0.96)
     ax1.set_xticks(x); ax1.set_xticklabels(models, fontsize=7.5)
-    ax1.set_ylabel("Pooled 10-Season Daily AUROC (10-d CI)")
-    ax1.set_title("(a) Pooled Real-Data Benchmark (NASA POWER + MODIS)", loc="left")
+    ax1.set_ylabel("Pooled Daily AUROC (5-Testbed Cluster CI)")
+    ax1.set_title("(a) Pooled Real-Data Benchmark (Fold-Excluded)", loc="left")
     ax1.grid(True, axis="y", alpha=0.25)
 
     reg = real["regional_auroc_vs_vci"]
@@ -306,7 +306,7 @@ def make_fig4() -> None:
     v_vals = [reg[k]["vci_auroc"] for k in tb_keys]
     xr = np.arange(len(tb_keys)); w = 0.36
     ax2.bar(xr - w/2, m_vals, width=w, color=NAVY, label="Multimodal LOSO (real)")
-    ax2.bar(xr + w/2, v_vals, width=w, color=AMBER, label="MODIS 250 m VCI (real)")
+    ax2.bar(xr + w/2, v_vals, width=w, color=AMBER, label="MODIS 9x9 VCI (real)")
     ax2.axhline(0.5, color="#888888", ls="--", lw=0.9)
     ax2.set_ylim(0.0, 1.08)
     ax2.set_xticks(xr); ax2.set_xticklabels(tb_labels, fontsize=7.3)
@@ -416,17 +416,23 @@ def make_si_figures(flux_arrays: dict, ev_json: dict, punjab_json: dict) -> None
     plt.savefig(os.path.join(FIG_DIR, "FigS1_kalman_observability_weights.png"))
     plt.close(fig)
 
-    # Fig S2: Regional LOSO vs LOTO AUROC
+    # Fig S2: Real-data per-testbed LOSO vs LOTO vs MODIS VCI AUROC
+    real = json.load(open(os.path.join(BASE_DIR, "outputs", "real_5testbed_loso_loto_benchmark.json"), encoding="utf-8"))
+    reg = real["regional_auroc_vs_vci"]
+    tb_keys = ["TB-1", "TB-2", "TB-3", "TB-4", "TB-5"]
     regs = ["TB-1\nNebraska", "TB-2\nPunjab", "TB-3\nSeville", "TB-4\nMato Grosso", "TB-5\nNakuru"]
-    loso_r = [0.954, 0.931, 0.946, 0.938, 0.931]
-    loto_r = [0.912, 0.884, 0.904, 0.892, 0.884]
-    fig, ax = plt.subplots(figsize=(7.6, 3.8))
-    x = np.arange(len(regs)); w = 0.34
-    ax.bar(x - w/2, loso_r, width=w, color=NAVY, label="LOSO (Within-Testbed Temporal Transfer)")
-    ax.bar(x + w/2, loto_r, width=w, color=TEAL, label="LOTO (Exploratory Geographic Transfer)")
-    ax.set_ylim(0.75, 1.0); ax.set_xticks(x); ax.set_xticklabels(regs)
-    ax.set_ylabel("Out-of-Sample AUROC"); ax.set_title("Regional LOSO vs. Exploratory LOTO Generalization", loc="left")
-    ax.legend(fontsize=8, frameon=False); ax.grid(True, axis="y", alpha=0.25)
+    loso_r = [reg[k]["multimodal_loso_auroc"] for k in tb_keys]
+    loto_r = [reg[k]["multimodal_loto_auroc"] for k in tb_keys]
+    vci_r = [reg[k]["vci_auroc"] for k in tb_keys]
+    fig, ax = plt.subplots(figsize=(8.0, 3.8))
+    x = np.arange(len(regs)); w = 0.26
+    ax.bar(x - w, loso_r, width=w, color=NAVY, label="Multimodal LOSO (real)")
+    ax.bar(x, loto_r, width=w, color=TEAL, label="Multimodal LOTO (real)")
+    ax.bar(x + w, vci_r, width=w, color=AMBER, label="MODIS 9x9 VCI (real)")
+    ax.axhline(0.5, color="#888888", ls="--", lw=0.8)
+    ax.set_ylim(0.0, 1.08); ax.set_xticks(x); ax.set_xticklabels(regs)
+    ax.set_ylabel("Per-Testbed Daily AUROC"); ax.set_title("Real-Data Per-Testbed LOSO, LOTO, and MODIS VCI AUROC", loc="left")
+    ax.legend(fontsize=7.8, frameon=False, loc="upper left"); ax.grid(True, axis="y", alpha=0.25)
     plt.tight_layout()
     plt.savefig(os.path.join(FIG_DIR, "FigS2_loso_roc_comparison.png"))
     plt.close(fig)

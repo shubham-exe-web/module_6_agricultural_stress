@@ -77,15 +77,25 @@ def _insert_section_break_paragraph(body, insert_idx: int, landscape_prev: bool)
     body.insert(insert_idx, p)
 
 
+def _attach_sectPr_to_paragraph(p_el: OxmlElement, landscape_prev: bool) -> None:
+    """Attach <w:sectPr> directly to an existing paragraph's <w:pPr> (zero blank pages)."""
+    pPr = p_el.find(qn("w:pPr"))
+    if pPr is None:
+        pPr = OxmlElement("w:pPr")
+        p_el.insert(0, pPr)
+    for old in pPr.findall(qn("w:sectPr")):
+        pPr.remove(old)
+    pPr.append(_make_sectPr(landscape=landscape_prev))
+
+
 def wrap_wide_tables_in_landscape(doc: Document, min_cols: int = 7) -> int:
     """
     Wrap every table with >= min_cols columns (along with its preceding caption
-    paragraph and immediately following Note paragraph, if present) in a Word
-    Landscape section so wide tables have 9.50 in (13,680 dxa) usable width.
-    Returns the number of tables wrapped in landscape sections.
+    and immediately following Note) in a Word Landscape section by attaching
+    <w:sectPr> directly to existing paragraphs — preventing blank separator pages
+    in LibreOffice and Microsoft Word.
     """
     body = doc.element.body
-    # Identify wide <w:tbl> elements first (snapshot before mutating body)
     wide_tbls = []
     for tbl in doc.tables:
         n_cols = len(tbl.columns) if tbl.rows else 0
@@ -95,7 +105,6 @@ def wrap_wide_tables_in_landscape(doc: Document, min_cols: int = 7) -> int:
     if not wide_tbls:
         return 0
 
-    # Process from bottom to top so insertion indices stay valid
     wrapped = 0
     for tbl_el in reversed(wide_tbls):
         children = list(body)
@@ -103,27 +112,36 @@ def wrap_wide_tables_in_landscape(doc: Document, min_cols: int = 7) -> int:
             continue
         t_idx = children.index(tbl_el)
 
-        # Include immediately preceding caption paragraph (e.g. "Table 1 — ...", "### Table S6b...")
         start_idx = t_idx
         if t_idx > 0 and children[t_idx - 1].tag == qn("w:p"):
             prev_txt = "".join(children[t_idx - 1].itertext()).strip()
             if prev_txt.startswith("Table ") or prev_txt.startswith("Supplementary Table"):
                 start_idx = t_idx - 1
 
-        # Include immediately following Note paragraph (e.g. "Note: ...")
         end_idx = t_idx
         if t_idx + 1 < len(children) and children[t_idx + 1].tag == qn("w:p"):
             next_txt = "".join(children[t_idx + 1].itertext()).strip()
             if next_txt.startswith("Note:") or next_txt.startswith("*Note:"):
                 end_idx = t_idx + 1
 
-        # Insert closing break (ends Landscape section, resumes Portrait) right AFTER end_idx
-        _insert_section_break_paragraph(body, end_idx + 1, landscape_prev=True)
-        # Insert opening break (ends preceding Portrait section, starts Landscape) right BEFORE start_idx
-        _insert_section_break_paragraph(body, start_idx, landscape_prev=False)
+        # Closing break (ends Landscape section): attach to Note paragraph if present, else insert minimal break
+        if children[end_idx].tag == qn("w:p"):
+            _attach_sectPr_to_paragraph(children[end_idx], landscape_prev=True)
+        else:
+            _insert_section_break_paragraph(body, end_idx + 1, landscape_prev=True)
+
+        # Opening break (ends preceding Portrait section): attach to preceding content paragraph
+        if start_idx > 0 and children[start_idx - 1].tag == qn("w:p"):
+            # Only attach if preceding paragraph doesn't already carry a landscape closing break
+            prev_pPr = children[start_idx - 1].find(qn("w:pPr"))
+            prev_sect = prev_pPr.find(qn("w:sectPr")) if prev_pPr is not None else None
+            if prev_sect is None:
+                _attach_sectPr_to_paragraph(children[start_idx - 1], landscape_prev=False)
+        else:
+            _insert_section_break_paragraph(body, start_idx, landscape_prev=False)
+
         wrapped += 1
 
-    # Ensure final document sectPr is Portrait with 0.75 in margins
     final_sect = body.find(qn("w:sectPr"))
     if final_sect is not None:
         body.remove(final_sect)
