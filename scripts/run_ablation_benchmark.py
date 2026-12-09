@@ -337,12 +337,26 @@ def evaluate_ablation_ladder(data: Dict[str, np.ndarray], n_boot: int = 1000) ->
     }
 
 
+def _canonicalize_floats(obj, sig_figs: int = 10):
+    """Canonicalize floating-point values to fixed significant digits for cross-platform byte-identical JSON."""
+    if isinstance(obj, bool):
+        return obj
+    if isinstance(obj, (float, np.floating)):
+        v = float(obj)
+        return 0.0 if v == 0.0 else float(f"{v:.{sig_figs}g}")
+    if isinstance(obj, dict):
+        return {k: _canonicalize_floats(v, sig_figs) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_canonicalize_floats(v, sig_figs) for v in obj]
+    return obj
+
+
 def main() -> None:
     npz_path = os.path.join(BASE_DIR, "data", "sample_quick_benchmark.npz")
     out_path = os.path.join(BASE_DIR, "outputs", "ablation_m1_m6_results.json")
     force = "--rebuild-fixture" in sys.argv
     data = build_or_load_benchmark_fixture(npz_path, force_rebuild=force)
-    report = evaluate_ablation_ladder(data, n_boot=1000)
+    report = _canonicalize_floats(evaluate_ablation_ladder(data, n_boot=1000), sig_figs=10)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)

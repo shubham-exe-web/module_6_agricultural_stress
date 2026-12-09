@@ -4,7 +4,7 @@
 **Author:** Shubham Sharma  
 **Affiliation:** School of Studies in Environmental Science, Pandit Ravishankar Shukla University, Raipur, Chhattisgarh, India  
 **Correspondence:** Shubham Sharma (`ss677997@gmail.com`)  
-**Release:** `v2.1.7` (https://github.com/shubham-exe-web/module_6_agricultural_stress)
+**Release:** `v2.1.8` (https://github.com/shubham-exe-web/module_6_agricultural_stress)
 
 ---
 

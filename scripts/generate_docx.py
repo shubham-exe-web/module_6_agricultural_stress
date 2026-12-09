@@ -62,8 +62,8 @@ def ensure_reference_style_docx(ref_path: str) -> str:
         doc = Document()
 
     for section in doc.sections:
-        section.top_margin = Inches(0.75)
-        section.bottom_margin = Inches(0.75)
+        section.top_margin = Inches(0.68)
+        section.bottom_margin = Inches(0.68)
         section.left_margin = Inches(0.75)
         section.right_margin = Inches(0.75)
 
@@ -71,8 +71,10 @@ def ensure_reference_style_docx(ref_path: str) -> str:
         if style_name in doc.styles:
             st = doc.styles[style_name]
             st.font.name = "Times New Roman"
-            st.font.size = Pt(11)
+            st.font.size = Pt(10.5)
             st.font.color.rgb = RGBColor(0x1F, 0x23, 0x28)
+            st.paragraph_format.space_after = Pt(4)
+            st.paragraph_format.line_spacing = 1.08
 
     heading_specs = [
         ("Heading 1", 15, RGBColor(0x1B, 0x36, 0x5D), 14, 6),
