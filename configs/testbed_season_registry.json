@@ -1,5 +1,5 @@
 {
-  "registry_version": "2.1.6",
+  "registry_version": "2.1.7",
   "description": "Canonical pre-specified external administrative yield registry and growing-season definitions for the five regional agricultural testbeds (10 historical seasons: 5 failure, 5 favorable control). Sole authoritative regional configuration for all AFM analyses.",
   "baseline_formula": "olympic_5yr_baseline_t_ha denotes the 5-year Olympic trimmed mean (dropping the highest and lowest of the 5 annual yields) over the common independent pre-evaluation reference window strictly preceding BOTH evaluated seasons (so neither failure nor control yield ever contributes to its own baseline). Unit conversions to t ha^-1: USDA NASS corn bu/acre * 0.06277; DES India, Eurostat, CONAB/IBGE, and FAO GIEWS kg/ha / 1000. Minor 0.1% differences between reported anomalies and ratios of 2-decimal displayed yields (e.g., Sorriso +6.8% vs. 6.54/6.12-1=+6.86%; Nakuru +5.4% vs. 2.51/2.38-1=+5.46%) reflect rounding of displayed t ha^-1 summaries. Raw third-party annual agency CSV tables are not redistributed in this archive and are verified independently via the cited agency portal query keys.",
   "testbeds": [
